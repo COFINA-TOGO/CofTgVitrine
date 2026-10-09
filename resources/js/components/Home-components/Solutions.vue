@@ -2,6 +2,7 @@
 import { ref, computed, onMounted } from 'vue'
 import api from '@/utils/api'
 import ScrollReveal from '@/components/ScrollReveal.vue'
+import { displayName } from '@/composables/useCatalog'
 
 // Toutes les services chargées depuis l'API
 const services = ref([])
@@ -222,7 +223,7 @@ onMounted(async () => {
                         <!-- Icône -->
             <!-- Nom -->
             <h3 class="text-primary  text-xl font-bold mb-3">
-              {{ product.name }}
+              {{ displayName(product.name) }}
             </h3>
 
             <!-- Avantage -->
