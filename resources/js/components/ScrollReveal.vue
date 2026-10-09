@@ -9,6 +9,8 @@ const props = withDefaults(defineProps<{
   threshold?: number
   stagger?: boolean
   staggerDelay?: number
+  // false : l'élément se masque en sortant de l'écran et se ré-anime à son retour
+  once?: boolean
 }>(), {
   animation: 'fade-up',
   delay: 0,
@@ -16,6 +18,7 @@ const props = withDefaults(defineProps<{
   threshold: 0.1,
   stagger: false,
   staggerDelay: 80,
+  once: true,
 })
 
 const elRef = ref<HTMLElement | null>(null)
@@ -38,6 +41,10 @@ onMounted(() => {
       }
 
       const observer = new IntersectionObserver(([entry]) => {
+        if (!props.once && !props.stagger) {
+          isVisible.value = entry.isIntersecting
+          return
+        }
         if (entry.isIntersecting) {
           if (props.stagger && elRef.value) {
             const children = Array.from(elRef.value.children) as HTMLElement[]

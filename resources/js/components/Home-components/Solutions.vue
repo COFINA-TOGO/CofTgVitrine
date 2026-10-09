@@ -157,25 +157,18 @@ onMounted(async () => {
 </script>
 
 <template>
-  <section class="py-8 md:py-6 bg-gray-50">
+  <section class="py-12 md:py-16 bg-gray-50">
     <div class="max-w-350 mx-auto px-4 lg:px-14">
 
       <!-- ===================== SOLUTIONS FINANCIÈRES ===================== -->
 
 
-    <div class="ticker-wrapper overflow-hidden py-4 mb-8 md:mb-10">
-    <div class="ticker-track flex whitespace-nowrap">
-        <span
-        v-for="i in 20"
-        :key="i"
-        class="inline-flex items-center gap-5 px-8 text-gray-900 font-black text-sm md:text-xs uppercase tracking-[0.2em] select-none"
-        >
-        Nos produits & services
-        <span class="w-2 h-2 rounded-full bg-primary inline-block shrink-0" />
-        </span>
-    </div>
-    </div>
-
+      <div class="text-center mb-8 md:mb-10">
+        <h2 class="text-gray-900 text-2xl md:text-3xl font-black uppercase">
+          Nos Produits <span class="text-primary">&amp; Services</span>
+        </h2>
+        <div class="w-16 h-1 bg-primary mx-auto mt-4" />
+      </div>
 
      <!--  <div class="text-center mb-8 md:mb-10">
         <h2 class="text-gray-900 text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
@@ -233,9 +226,6 @@ onMounted(async () => {
             </h3>
 
             <!-- Avantage -->
-            <p v-if="product.credit_access" class="text-gray-600 font-bold text-sm mb-2">
-              Taux de rémunération : {{ product.credit_access }}
-            </p>
             <p class="text-gray-600 text-sm leading-relaxed mb-4 flex-1">
               {{ product.advantage }}
             </p>
@@ -264,6 +254,15 @@ onMounted(async () => {
             </router-link>
           </div>
       </ScrollReveal>
+
+      <div v-if="displayedFinancialTabs.length > 0" class="text-center -mt-6 mb-4">
+        <RouterLink
+          to="/services"
+          class="inline-flex items-center gap-2 bg-primary text-white px-8 py-3 rounded-full font-bold hover:bg-secondary transition-all duration-300 shadow-md"
+        >
+          Découvrir toutes nos offres →
+        </RouterLink>
+      </div>
 
       <!-- État vide solutions -->
       <div v-else-if="displayedFinancialTabs.length > 0" class="text-center py-12 mb-16">
@@ -487,22 +486,4 @@ onMounted(async () => {
   animation: fadeIn 0.5s ease-out;
 }
 
-.ticker-wrapper {
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
-}
-
-.ticker-track {
-  animation: ticker-scroll 35s linear infinite;
-  will-change: transform;
-}
-
-.ticker-wrapper:hover .ticker-track {
-  animation-play-state: paused;
-}
-
-@keyframes ticker-scroll {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
 </style>

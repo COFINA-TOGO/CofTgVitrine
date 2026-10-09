@@ -4,6 +4,7 @@ import identity from '../../assets/images/accueil/27.jpg'
 import realization from '../../assets/images/accueil/11.jpg'
 import joinUs from '../../assets/images/accueil/4.jpg'
 import group from '../../assets/logo-groupe.svg'
+import ScrollReveal from '../ScrollReveal.vue'
 
 const router = useRouter()
 
@@ -26,7 +27,7 @@ const blocks = [
   },
   {
     id: 3,
-    title: 'Nous rejoindre',
+    title: 'Devenir Cofinois.e',
     image: joinUs,
     link: '/carrieres',
     isExternal: false,
@@ -42,8 +43,6 @@ const blocks = [
   },
 ]
 
-const tickerItems = Array(12).fill('Nous connaître')
-
 const navigate = (block) => {
   if (block.isExternal) {
     window.open(block.link, '_blank')
@@ -58,25 +57,18 @@ const navigate = (block) => {
 </script>
 
 <template>
-  <section class="nous-connaitre-section bg-gray-50 py-16 md:py-10 overflow-hidden">
+  <section class="nous-connaitre-section bg-gray-50 py-12 md:py-16 overflow-hidden">
 
-    <!-- ===== TICKER / TEXTE DÉFILANT ===== -->
-    <div class="ticker-wrapper overflow-hidden bg-white py-3 mb-12">
-      <div class="ticker-track flex gap-0 whitespace-nowrap">
-        <span
-          v-for="(item, i) in [...tickerItems, ...tickerItems]"
-          :key="i"
-          class="ticker-item inline-flex items-center gap-4 px-6 text-primary font-extrabold text-xs md:text-xs uppercase tracking-widest select-none"
-        >
-          {{ item }}
-          <span class="text-primary/30 font-light text-xl">✦</span>
-        </span>
-      </div>
+    <div class="text-center mb-10">
+      <h2 class="text-gray-900 text-2xl md:text-3xl font-black uppercase">
+        Nous <span class="text-primary">connaître</span>
+      </h2>
+      <div class="w-16 h-1 bg-primary mx-auto mt-4" />
     </div>
 
     <!-- ===== GRILLE 4 BLOCS ===== -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <ScrollReveal :stagger="true" :stagger-delay="120" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <div
           v-for="block in blocks"
           :key="block.id"
@@ -104,26 +96,12 @@ const navigate = (block) => {
           <!-- Bordure bas colorée -->
           <div class="h-1 bg-primary transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
         </div>
-      </div>
+      </ScrollReveal>
     </div>
   </section>
 </template>
 
 <style scoped>
-.ticker-track {
-  animation: ticker-scroll 30s linear infinite;
-  will-change: transform;
-}
-
-.ticker-wrapper:hover .ticker-track {
-  animation-play-state: paused;
-}
-
-@keyframes ticker-scroll {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
 .block-card {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }

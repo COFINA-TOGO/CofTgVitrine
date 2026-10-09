@@ -180,7 +180,7 @@ const prevSlide = () => {
             <!-- Texte -->
  <!--            <div class="text-center lg:text-left">
               <h2 class="text-white text-3xl md:text-4xl font-bold mb-3">
-                Devenir Cofinois ?
+                Devenir Cofinois.e
               </h2>
               <p class="text-white/90 text-base md:text-lg">
                 Découvrez nos offres d'emploi ou déposez une candidature spontanée.
