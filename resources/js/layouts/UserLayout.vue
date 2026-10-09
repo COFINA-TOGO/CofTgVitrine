@@ -10,30 +10,26 @@ import logoGroup from '../assets/logo-groupe.svg'
 
 const mobileMenuOpen = ref(false)
 const simulateursDropdownOpen = ref(false)
-const joinUsDropdownOpen = ref(false)
 const mobileSimulateursOpen = ref(false)
-const mobileJoinUsOpen = ref(false)
 const route = useRoute()
 
 const filiales = [
   { name: 'Groupe COFINA', flag: logoGroup, label: 'G', url: 'https://www.groupecofina.com' },
-  { name: 'COFINA Togo', flag: 'https://flagcdn.com/w80/tg.png', url: 'https://www.cofinatogo.com' },
+  // Entités classées par ordre alphabétique
   { name: 'COFINA Burkina', flag: 'https://flagcdn.com/w80/bf.png', url: 'https://www.cofinaburkina.com' },
-  { name: 'COFINA Côte d\'Ivoire', flag: 'https://flagcdn.com/w80/ci.png', url: 'https://www.cofinacotedivoire.com' },
   { name: 'COFINA Congo', flag: 'https://flagcdn.com/w80/cg.png', url: 'https://www.cofinacongo.com' },
+  { name: 'COFINA Côte d\'Ivoire', flag: 'https://flagcdn.com/w80/ci.png', url: 'https://www.cofinacotedivoire.com' },
   { name: 'COFINA Gabon', flag: 'https://flagcdn.com/w80/ga.png', url: 'https://www.cofinagabon.com' },
   { name: 'COFINA Guinée', flag: 'https://flagcdn.com/w80/gn.png', url: 'https://www.cofinaguinee.com' },
   { name: 'COFINA Mali', flag: 'https://flagcdn.com/w80/ml.png', url: 'https://www.cofinamali.com' },
   { name: 'COFINA Sénégal', flag: 'https://flagcdn.com/w80/sn.png', url: 'https://www.cofinasenegal.com' },
-  { name: 'COFINA France', flag: 'https://flagcdn.com/w80/fr.png', url: 'https://www.cofinaservicesfrance.com/' },
+  { name: 'COFINA Services France', flag: 'https://flagcdn.com/w80/fr.png', url: 'https://www.cofinaservicesfrance.com/' },
+  { name: 'COFINA Togo', flag: 'https://flagcdn.com/w80/tg.png', url: 'https://www.cofinatogo.com' },
 ]
 
 // Fermer le dropdown
 const closeDropdown = () => {
   simulateursDropdownOpen.value = false
-}
-const closeJoinUsDropdown = () => {
-  joinUsDropdownOpen.value = false
 }
 
 // Annonce defilante
@@ -109,7 +105,7 @@ onMounted(async () => {
     <a href="https://play.google.com/store/apps/details?id=com.smartsolutionomb.app&hl=fr" target="_blank"
         class="hover:scale-110 transition-transform duration-200 inline-flex items-center gap-2">
         <img src="../assets/cofina-mobile+.webp" alt="Cofina" class="h-5 w-5 rounded-[30%]">
-        <p class="text-xs">Cofina mobile+</p>
+        <p class="text-xs">Cofina Mobile+</p>
     </a>
 </div>
 
@@ -118,16 +114,17 @@ onMounted(async () => {
 
   <!-- Bande principale -->
   <div class="bg-primary">
-    <div class=" mx-auto lg:pr-8">
-      <div class="flex items-center justify-between pb-2 ">
+    <div class="mx-auto px-4 lg:px-8">
+      <div class="flex items-center justify-between py-2">
         <!-- Logo -->
-        <a class="shrink-0 bg-white px-1 py-1 rounded-br-3xl shadow-md cursor-pointer" href="/">
+        <!-- Logo : zone de protection blanche, centré verticalement dans la barre (charte) -->
+        <RouterLink class="shrink-0 bg-white px-4 py-2 rounded-lg shadow-md cursor-pointer" to="/">
           <img
             src="../assets/images/accueil/COFINA Logo.png"
-            alt="Cofina Togo"
-            class="h-10 lg:h-14 w-auto"
+            alt="COFINA Togo"
+            class="h-8 lg:h-10 w-auto"
           />
-        </a>
+        </RouterLink>
 
         <!-- Navigation Desktop -->
         <nav class="hidden lg:flex items-center gap-1 xl:gap-1 flex-1 justify-center">
@@ -146,69 +143,8 @@ onMounted(async () => {
             class="text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-white hover:text-primary transition-all duration-300"
             active-class="bg-white !text-primary"
           >
-            A propos
+            Nous connaître
           </RouterLink>
-
-
-              <div
-            class="relative"
-            @mouseenter="joinUsDropdownOpen = true"
-            @mouseleave="joinUsDropdownOpen = false"
-          >
-            <button
-              class="text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-white hover:text-primary transition-all duration-300 flex items-center gap-1"
-              :class="{ 'bg-white! text-primary!': route.path.startsWith('/join-us') }"
-            >
-              Nous rejoindre
-              <ChevronDown :size="16" :class="{'rotate-180': joinUsDropdownOpen}" class="transition-transform duration-300" />
-            </button>
-
-            <!-- Dropdown menu - conteneur avec padding pour éviter le gap -->
-            <div
-              v-show="joinUsDropdownOpen"
-              class="absolute top-full left-0 pt-2 z-50"
-            >
-              <div class="w-56 bg-white rounded-lg shadow-xl border border-gray-200 py-2 animate-dropdown">
-                <RouterLink
-                  to="/services"
-                  class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-primary transition-colors"
-                  @click="closeJoinUsDropdown"
-                >
-                  <div class="font-medium"> Devenir client </div>
-                </RouterLink>
-
-                <div class="border-t border-gray-100 my-1"></div>
-
-                <RouterLink
-                  to="/carrieres"
-                  class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-primary transition-colors"
-                  @click="closeJoinUsDropdown"
-                >
-                  <div class="font-medium">Devenir cofinois</div>
-                </RouterLink>
-
-
-
-              </div>
-            </div>
-          </div>
-
-
-        <!--   <RouterLink
-            to="/services"
-            class="text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-white hover:text-primary transition-all duration-300"
-            active-class="bg-white !text-primary"
-          >
-            Devenir client
-          </RouterLink>
-
-          <RouterLink
-            to="/carrieres"
-            class="text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-white hover:text-primary transition-all duration-300"
-            active-class="bg-white !text-primary"
-          >
-            Devenir cofinois
-          </RouterLink> -->
 
           <!-- Menu déroulant Simulateurs -->
           <div
@@ -280,11 +216,17 @@ onMounted(async () => {
 
         </nav>
 
-        <!-- Contact Button -->
-        <div class="hidden lg:flex shrink-0">
+        <!-- Boutons Devenir client + Contact -->
+        <div class="hidden lg:flex shrink-0 items-center gap-2">
+          <RouterLink
+            to="/services"
+            class="inline-block text-primary bg-white px-5 py-1.5 rounded-full text-sm font-bold uppercase hover:bg-gray-100 hover:shadow-xl transition-all duration-300"
+          >
+            Devenir client
+          </RouterLink>
           <RouterLink
             to="/contact"
-            class="inline-block text-primary bg-white px-6 py-1.5 rounded-full text-sm font-bold hover:bg-gray-100 hover:shadow-xl transition-all duration-300"
+            class="inline-block text-white border-2 border-white px-5 py-1 rounded-full text-sm font-bold hover:bg-white hover:text-primary transition-all duration-300"
           >
             Contact
           </RouterLink>
@@ -338,31 +280,7 @@ onMounted(async () => {
           active-class="bg-white !text-primary"
           @click="mobileMenuOpen = false"
         >
-          A propos
-        </RouterLink>
-
-
-
-
-
-
-        <RouterLink
-          to="/services"
-          class="block text-white text-sm font-medium py-2 px-4 rounded hover:bg-white hover:text-primary transition-all"
-          active-class="bg-white !text-primary"
-          @click="mobileMenuOpen = false"
-        >
-          Devenir client
-        </RouterLink>
-
-        <RouterLink
-          to="/carrieres"
-          class="block text-white text-sm font-medium py-2 px-4 rounded hover:bg-white hover:text-primary transition-all"
-          active-class="bg-white !text-primary"
-          @click="mobileMenuOpen = false"
-        >
-
-          Devenir cofinois
+          Nous connaître
         </RouterLink>
 
         <div>
@@ -425,8 +343,16 @@ onMounted(async () => {
 
 
         <RouterLink
+          to="/services"
+          class="block text-primary text-sm font-bold uppercase py-2 px-4 bg-white rounded-full text-center mt-4"
+          @click="mobileMenuOpen = false"
+        >
+          Devenir client
+        </RouterLink>
+
+        <RouterLink
           to="/contact"
-          class="block text-primary text-sm font-bold py-2 px-4 bg-white rounded-full text-center mt-4"
+          class="block text-white text-sm font-bold py-2 px-4 border-2 border-white rounded-full text-center mt-2 mb-4"
           @click="mobileMenuOpen = false"
         >
           Contact
@@ -454,12 +380,12 @@ onMounted(async () => {
         <div class="max-w-350 mx-auto px-4 lg:px-8 py-8 lg:py-10">
             <!-- Contenu principal du footer -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-11">
-                <!-- Colonne 1: Cofina TOGO -->
+                <!-- Colonne 1: COFINA Togo -->
                 <div>
-                   <img src="../assets/images/accueil/loge_dark.png" alt="Logo Cofina" class="w-48 mb-4" />
-                 <!--   <p class="text-gray-400 text-sm leading-relaxed">
-                        COFINA, Compagnie Financière Africaine crée en 2014, est une institution opérant dans le secteur de la méso finance.
-                    </p> -->
+                   <img src="../assets/images/accueil/loge_dark.png" alt="Logo COFINA Togo" class="w-48 mb-4" />
+                   <p class="text-gray-400 text-sm leading-relaxed">
+                        COFINA, Compagnie Financière Africaine créée en 2014, est une institution opérant dans le secteur de la mésofinance.
+                   </p>
                 </div>
 
                 <!-- Colonne 2: Navigation -->
@@ -475,7 +401,7 @@ onMounted(async () => {
                         </li>
                         <li>
                             <a href="/a-propos" class="text-white text-sm hover:text-accent transition-colors duration-300">
-                                A propos
+                                Nous connaître
                             </a>
                         </li>
                         <li>
@@ -488,22 +414,27 @@ onMounted(async () => {
                                 Simulateurs
                             </a>
                         </li>
+                        <li>
+                            <a href="/carrieres" class="text-white text-sm hover:text-accent transition-colors duration-300">
+                                Devenir Cofinois.e
+                            </a>
+                        </li>
                     </ul>
                 </div>
 
                 <!-- Colonne 3: Légal -->
                 <div>
                     <h3 class="text-white text-base font-bold mb-4 uppercase">
-                       Vous êtes ?
+                       Vous êtes
                     </h3>
                     <ul class="space-y-2.5">
                         <li>
-                            <a href="/services" class="text-white text-sm hover:text-accent transition-colors duration-300">
+                            <a href="/services/particuliers" class="text-white text-sm hover:text-accent transition-colors duration-300">
                                 Particulier
                             </a>
                         </li>
                         <li>
-                            <a href="/services" class="text-white text-sm hover:text-accent transition-colors duration-300">
+                            <a href="/services/entreprises" class="text-white text-sm hover:text-accent transition-colors duration-300">
                                 Entrepreneur
                             </a>
                         </li>
@@ -552,14 +483,14 @@ onMounted(async () => {
                         </a>
                         </li>
                         <li class="text-gray-400 text-sm">
-                            <span class="font-medium text-white">Tèl :</span>
+                            <span class="font-medium text-white">Tél. :</span>
                         <a href="tel:+22892686060"  class="hover:text-accent transition-colors duration-300">
                             +228 92 68 60 60
                         </a>
                         </li>
-                        <li class="text-gray-400 text-sm">
+                        <li class="text-gray-400 text-sm whitespace-nowrap">
                             <span class="font-medium text-white">Mail :</span>
-                            <a href="mailto:info@cofinatogo.com" class="hover:text-accent transition-colors duration-300">
+                            <a href="mailto:service-client.tg@cofinacorp.com" class="hover:text-accent transition-colors duration-300">
                                 service-client.tg@cofinacorp.com
                             </a>
                         </li>
@@ -618,7 +549,7 @@ onMounted(async () => {
             <!-- Ligne de séparation et copyright -->
             <div class="border-t border-gray-800 mt-4 pt-6">
                 <p class="text-gray-500 text-sm text-center">
-                    © 2026 Cofina Togo. Tous droits réservés.
+                    © {{ new Date().getFullYear() }} COFINA Togo. Tous droits réservés.
                 </p>
             </div>
         </div>

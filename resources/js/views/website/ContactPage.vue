@@ -391,7 +391,7 @@ const socialLinks = [
           <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
             <div>
               <h2 class="text-gray-900 text-2xl md:text-3xl font-bold mb-2">
-                Agences Cofina Togo
+                Agences COFINA Togo
               </h2>
               <p class="text-gray-600 text-sm md:text-base">Retrouvez toutes nos agences à Lomé</p>
             </div>
@@ -426,7 +426,7 @@ const socialLinks = [
               >
                 <div class="flex items-center gap-2">
                   <div class="w-14 h-14">
-                    <img :src="cofina_logo" alt="Petit logo de confina TOGO" width="60">
+                    <img :src="cofina_logo" alt="Logo COFINA Togo" width="60">
                   </div>
                   <div>
                     <div class="text-gray-900 font-bold text-sm whitespace-nowrap">
@@ -498,13 +498,9 @@ const socialLinks = [
                   <span class="text-gray-700 font-medium">Lundi - Vendredi</span>
                   <span class="text-gray-900 font-semibold">8h00 - 16h00</span>
                 </div>
-                <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                <div class="flex justify-between items-center py-2">
                   <span class="text-gray-700 font-medium">Samedi</span>
                   <span class="text-gray-900 font-semibold">9h00 - 12h00</span>
-                </div>
-                <div class="flex justify-between items-center py-2">
-                  <span class="text-gray-700 font-medium">Dimanche</span>
-                  <span class="text-red-600 font-semibold">Fermé</span>
                 </div>
               </div>
             </div>

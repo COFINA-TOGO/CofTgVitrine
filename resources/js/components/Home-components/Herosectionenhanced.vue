@@ -14,7 +14,7 @@ const fetchSlides = async () => {
       id: item.id,
       image: item.slide_path,
       text: item.text || '',
-      alt: `Cofina Togo - Slide ${item.id}`,
+      alt: `COFINA Togo - Slide ${item.id}`,
     })).reverse()
   } catch (error) {
     console.error('Erreur lors du chargement des slides', error)
@@ -121,7 +121,7 @@ onUnmounted(() => {
             <div class="max-w-4xl mx-auto text-center pt-16">
                 <!-- Titre principal -->
                 <h1 class="text-white font-extrabold text-3xl sm:text-5xl md:text-6xl lg:text-5xl leading-[1.1] tracking-tight animate-fade-in">
-                    {{ slides[currentSlide]?.text || 'Bienvenue chez Cofina Togo' }}
+                    {{ slides[currentSlide]?.text || 'Bienvenue chez COFINA Togo' }}
                 </h1>
 
                 <!-- Boutons CTA -->
@@ -130,7 +130,7 @@ onUnmounted(() => {
                     to="/contact#contact-form"
                     class="inline-flex items-center justify-center bg-primary text-white px-6 py-3 sm:px-8 sm:py-4 rounded-lg text-sm sm:text-base md:text-lg font-bold hover:bg-secondary shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300"
                     >
-                    Parler à un gestionnaire
+                    Parler à un.e conseiller.ère
                     </router-link>
                     <router-link
                     to="/contact#map"

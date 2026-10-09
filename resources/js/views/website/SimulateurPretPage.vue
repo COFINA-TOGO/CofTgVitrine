@@ -311,7 +311,7 @@ const exporterPDF = () => {
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(15);
   doc.setFont('helvetica', 'bold');
-  doc.text('COFINA TOGO', 14, 14);
+  doc.text('COFINA Togo', 14, 14);
   doc.setFontSize(10);
   doc.setFont('helvetica', 'normal');
   doc.text(t('Simulation de pret'), 196, 14, { align: 'right' });
