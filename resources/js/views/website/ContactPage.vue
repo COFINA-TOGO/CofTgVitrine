@@ -3,6 +3,7 @@ import { ref, computed, onMounted } from 'vue'
 import { Phone, Mail, MapPin, Send, Search } from 'lucide-vue-next'
 import cofina_logo from '../../assets/images/accueil/cofina-signe.png';
 import api from '../../utils/api'
+import AgencyMap from '@/components/map/AgencyMap.vue'
 
 
 // ... (tout le code du script reste identique jusqu'au template)
@@ -80,13 +81,6 @@ const filteredAgences = computed(() => {
     agence.name.toLowerCase().includes(query) ||
     agence.adress.toLowerCase().includes(query)
   )
-})
-
-// URL de la carte Google Maps basée sur l'agence sélectionnée
-const mapUrl = computed(() => {
-  if (!selectedAgence.value) return ''
-  const { latitude, longitude, name } = selectedAgence.value
-  return `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3967.0!2d${longitude}!3d${latitude}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z${encodeURIComponent(name)}!5e0!3m2!1sfr!2stg!4v1234567890!5m2!1sfr!2stg`
 })
 
 // Sélectionner une agence
@@ -530,18 +524,13 @@ const socialLinks = [
             </div>
           </div>
 
-            <div class="rounded-2xl overflow-hidden shadow-2xl border-4 border-gray-100">
-            <iframe
-              :src="mapUrl"
-              :key="selectedAgence.id"
-              width="100%"
-              height="100%"
-              style="border:0;"
-              allowfullscreen=""
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              class="w-full"
-            ></iframe>
+          <!-- Carte interactive : toutes les agences, nom affiché sur la carte -->
+          <div class="rounded-2xl overflow-hidden shadow-2xl border-4 border-gray-100 min-h-105">
+            <AgencyMap
+              :agences="agences"
+              :selected-id="selectedAgence?.id"
+              @select="selectAgence"
+            />
           </div>
         </div>
       </div>
