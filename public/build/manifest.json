@@ -1,6 +1,6 @@
 {
   "node_modules/.pnpm/canvg@3.0.11/node_modules/canvg/lib/index.es.js": {
-    "file": "assets/index.es-Cq8m_Pe6.js",
+    "file": "assets/index.es-DV0d61uG.js",
     "name": "index.es",
     "src": "node_modules/.pnpm/canvg@3.0.11/node_modules/canvg/lib/index.es.js",
     "isDynamicEntry": true,
@@ -20,12 +20,24 @@
     "src": "node_modules/.pnpm/html2canvas@1.4.1/node_modules/html2canvas/dist/html2canvas.esm.js",
     "isDynamicEntry": true
   },
+  "node_modules/.pnpm/leaflet@1.9.4/node_modules/leaflet/dist/images/layers-2x.png": {
+    "file": "assets/layers-2x-Bpkbi35X.png",
+    "src": "node_modules/.pnpm/leaflet@1.9.4/node_modules/leaflet/dist/images/layers-2x.png"
+  },
+  "node_modules/.pnpm/leaflet@1.9.4/node_modules/leaflet/dist/images/layers.png": {
+    "file": "assets/layers-BWBAp2CZ.png",
+    "src": "node_modules/.pnpm/leaflet@1.9.4/node_modules/leaflet/dist/images/layers.png"
+  },
+  "node_modules/.pnpm/leaflet@1.9.4/node_modules/leaflet/dist/images/marker-icon.png": {
+    "file": "assets/marker-icon-hN30_KVU.png",
+    "src": "node_modules/.pnpm/leaflet@1.9.4/node_modules/leaflet/dist/images/marker-icon.png"
+  },
   "public/images/Ellipse-removebg-preview.png": {
     "file": "assets/Ellipse-removebg-preview-B4QPRXX0.png",
     "src": "public/images/Ellipse-removebg-preview.png"
   },
   "resources/css/app.css": {
-    "file": "assets/app-CTEOq1Rz.css",
+    "file": "assets/app-DxiH4nTF.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -41,10 +53,6 @@
     "file": "assets/cofina_petit_logo-CH00ieIz.png",
     "src": "resources/js/assets/cofina_petit_logo.png"
   },
-  "resources/js/assets/images/about_images/Gemini_Generated_Image_21h5qu21h5qu21h5.png": {
-    "file": "assets/Gemini_Generated_Image_21h5qu21h5qu21h5-BYmwXrm_.png",
-    "src": "resources/js/assets/images/about_images/Gemini_Generated_Image_21h5qu21h5qu21h5.png"
-  },
   "resources/js/assets/images/about_images/african-american-business-woman-holding-laptop-standing-by-window.jpg": {
     "file": "assets/african-american-business-woman-holding-laptop-standing-by-window-DTL5-svw.jpg",
     "src": "resources/js/assets/images/about_images/african-american-business-woman-holding-laptop-standing-by-window.jpg"
@@ -52,10 +60,6 @@
   "resources/js/assets/images/about_images/business-hands-joined-together-teamwork.jpg": {
     "file": "assets/business-hands-joined-together-teamwork-DzdCm59R.jpg",
     "src": "resources/js/assets/images/about_images/business-hands-joined-together-teamwork.jpg"
-  },
-  "resources/js/assets/images/about_images/interviewer-holding-meeting-with-job-candidate-doing-greeting-handshake-closeup.jpg": {
-    "file": "assets/interviewer-holding-meeting-with-job-candidate-doing-greeting-handshake-closeup-Dco2TSsE.jpg",
-    "src": "resources/js/assets/images/about_images/interviewer-holding-meeting-with-job-candidate-doing-greeting-handshake-closeup.jpg"
   },
   "resources/js/assets/images/about_images/successful-happy-business-team.jpg": {
     "file": "assets/successful-happy-business-team-Cla90lEu.jpg",
@@ -81,33 +85,13 @@
     "file": "assets/COFINA Logo-x3gFxCW0.png",
     "src": "resources/js/assets/images/accueil/COFINA Logo.png"
   },
-  "resources/js/assets/images/accueil/Gemini_Generated_Image_3m62ek3m62ek3m62-removebg-preview.png": {
-    "file": "assets/Gemini_Generated_Image_3m62ek3m62ek3m62-removebg-preview-DJw14CBV.png",
-    "src": "resources/js/assets/images/accueil/Gemini_Generated_Image_3m62ek3m62ek3m62-removebg-preview.png"
-  },
-  "resources/js/assets/images/accueil/LogoCBTTshirtGri-removebg-preview.png": {
-    "file": "assets/LogoCBTTshirtGri-removebg-preview-Q4mjxi6J.png",
-    "src": "resources/js/assets/images/accueil/LogoCBTTshirtGri-removebg-preview.png"
-  },
-  "resources/js/assets/images/accueil/Vector 1.png": {
-    "file": "assets/Vector 1-BuuLtXwS.png",
-    "src": "resources/js/assets/images/accueil/Vector 1.png"
-  },
-  "resources/js/assets/images/accueil/Vector 2.png": {
-    "file": "assets/Vector 2-DBNefVqF.png",
-    "src": "resources/js/assets/images/accueil/Vector 2.png"
+  "resources/js/assets/images/accueil/businessman-working-laptop.jpg": {
+    "file": "assets/businessman-working-laptop-DCxwmh0R.jpg",
+    "src": "resources/js/assets/images/accueil/businessman-working-laptop.jpg"
   },
   "resources/js/assets/images/accueil/cofina-signe.png": {
     "file": "assets/cofina-signe-nmJjxg7Z.png",
     "src": "resources/js/assets/images/accueil/cofina-signe.png"
-  },
-  "resources/js/assets/images/accueil/customer-thanking-consultant-help(1).jpg": {
-    "file": "assets/customer-thanking-consultant-help(1)-Bg7_OoY3.jpg",
-    "src": "resources/js/assets/images/accueil/customer-thanking-consultant-help(1).jpg"
-  },
-  "resources/js/assets/images/accueil/findone (4).jpg": {
-    "file": "assets/findone (4)-DVLs-tHZ.jpg",
-    "src": "resources/js/assets/images/accueil/findone (4).jpg"
   },
   "resources/js/assets/images/accueil/findone1.jpg": {
     "file": "assets/findone1-B5Q8RYgh.jpg",
@@ -125,13 +109,21 @@
     "file": "assets/PROUDLY COFINOIS-nHatcX4w.png",
     "src": "resources/js/assets/images/career/PROUDLY COFINOIS.png"
   },
-  "resources/js/assets/images/credit/confident-black-lady-sitting-holding-wad-cash-isolated-background(1).jpg": {
-    "file": "assets/confident-black-lady-sitting-holding-wad-cash-isolated-background(1)-ziRkHTJn.jpg",
-    "src": "resources/js/assets/images/credit/confident-black-lady-sitting-holding-wad-cash-isolated-background(1).jpg"
+  "resources/js/assets/images/dcom/terrain-agriculteurs.jpg": {
+    "file": "assets/terrain-agriculteurs-DXvltHJS.jpg",
+    "src": "resources/js/assets/images/dcom/terrain-agriculteurs.jpg"
   },
-  "resources/js/assets/images/epargne/close-up-money-put-aside-savings.jpg": {
-    "file": "assets/close-up-money-put-aside-savings-BTZt3T_D.jpg",
-    "src": "resources/js/assets/images/epargne/close-up-money-put-aside-savings.jpg"
+  "resources/js/assets/images/dcom/terrain-commercante-pagnes.jpg": {
+    "file": "assets/terrain-commercante-pagnes-CZ263qsC.jpg",
+    "src": "resources/js/assets/images/dcom/terrain-commercante-pagnes.jpg"
+  },
+  "resources/js/assets/images/dcom/terrain-commercants.jpg": {
+    "file": "assets/terrain-commercants-lKk2MLZW.jpg",
+    "src": "resources/js/assets/images/dcom/terrain-commercants.jpg"
+  },
+  "resources/js/assets/images/dcom/terrain-quincaillerie.jpg": {
+    "file": "assets/terrain-quincaillerie-CeHgW_oO.jpg",
+    "src": "resources/js/assets/images/dcom/terrain-quincaillerie.jpg"
   },
   "resources/js/assets/images/hero_produits.jpg": {
     "file": "assets/hero_produits-BWeapm6L.jpg",
@@ -146,7 +138,7 @@
     "src": "resources/js/assets/logo-groupe.svg"
   },
   "resources/js/main.js": {
-    "file": "assets/main-BGhPuy-R.js",
+    "file": "assets/main-BdWmIQjS.js",
     "name": "main",
     "src": "resources/js/main.js",
     "isEntry": true,
@@ -156,7 +148,7 @@
       "node_modules/.pnpm/canvg@3.0.11/node_modules/canvg/lib/index.es.js"
     ],
     "css": [
-      "assets/main-BpZlcVu8.css"
+      "assets/main-kLRdxm29.css"
     ],
     "assets": [
       "assets/cofina-mobile_-QGJ-n2O7.webp",
@@ -164,25 +156,28 @@
       "assets/loge_dark-D81Yd0jo.png",
       "assets/logo-groupe-CklXsxQa.svg",
       "assets/cofina-signe-nmJjxg7Z.png",
-      "assets/Ellipse-removebg-preview-B4QPRXX0.png",
-      "assets/Vector 2-DBNefVqF.png",
-      "assets/Adobe-Express-file-final-pAgwoief.png",
-      "assets/findone1-B5Q8RYgh.jpg",
       "assets/27-DtdSnZfm.jpg",
       "assets/11-DdNB8PBf.jpg",
       "assets/4-CdAA0iQq.jpg",
-      "assets/Gemini_Generated_Image_21h5qu21h5qu21h5-BYmwXrm_.png",
+      "assets/Adobe-Express-file-final-pAgwoief.png",
+      "assets/findone1-B5Q8RYgh.jpg",
       "assets/african-american-business-woman-holding-laptop-standing-by-window-DTL5-svw.jpg",
       "assets/business-hands-joined-together-teamwork-DzdCm59R.jpg",
       "assets/successful-happy-business-team-Cla90lEu.jpg",
-      "assets/interviewer-holding-meeting-with-job-candidate-doing-greeting-handshake-closeup-Dco2TSsE.jpg",
       "assets/cofina_petit_logo-CH00ieIz.png",
-      "assets/hero_produits-CqVpKuaV.png",
-      "assets/confident-black-lady-sitting-holding-wad-cash-isolated-background(1)-ziRkHTJn.jpg",
-      "assets/close-up-money-put-aside-savings-BTZt3T_D.jpg",
+      "assets/terrain-quincaillerie-CeHgW_oO.jpg",
+      "assets/terrain-agriculteurs-DXvltHJS.jpg",
+      "assets/terrain-commercants-lKk2MLZW.jpg",
       "assets/PROUDLY COFINOIS-nHatcX4w.png",
       "assets/hero_produits-BWeapm6L.jpg",
-      "assets/close-up-colleagues-shaking-hands(1)-CO6vgIeB.jpg"
+      "assets/terrain-commercante-pagnes-CZ263qsC.jpg",
+      "assets/businessman-working-laptop-DCxwmh0R.jpg",
+      "assets/close-up-colleagues-shaking-hands(1)-CO6vgIeB.jpg",
+      "assets/hero_produits-CqVpKuaV.png",
+      "assets/Ellipse-removebg-preview-B4QPRXX0.png",
+      "assets/layers-BWBAp2CZ.png",
+      "assets/layers-2x-Bpkbi35X.png",
+      "assets/marker-icon-hN30_KVU.png"
     ]
   }
 }
