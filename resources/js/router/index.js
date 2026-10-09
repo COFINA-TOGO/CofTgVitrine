@@ -7,11 +7,9 @@ import AdminLayout from '../layouts/AdminLayout.vue'
 import accueil from '@/views/website/accueil.vue'
 import AboutPage from '@/views/website/AboutPage.vue'
 import ServicePage from '@/views/website/ServicePage.vue'
-import ServiceTypesPage from '@/views/website/ServiceTypesPage.vue'
 import CareersPage from '@/views/website/CareersPage.vue'
 import SimulateurPretPage from '@/views/website/SimulateurPretPage.vue'
-import ServiceDetail from '@/views/website/ServiceDetail.vue'
-import ServiceProductsPage from '@/views/website/ServiceProductsPage.vue'
+import ProductsAudiencePage from '@/views/website/ProductsAudiencePage.vue'
 import ContactPage from '@/views/website/ContactPage.vue'
 import SimulateurDATPage from '@/views/website/SimulateurDATPage.vue'
 import BlogPage from '@/views/website/BlogPage.vue'
@@ -76,11 +74,19 @@ const router = createRouter({
                     component: ServicePage,
                 },
                 {
-                    path: 'services/:id/produits',
-                    name: 'serviceProducts',
-                    component: ServiceProductsPage,
-                    props: true,
+                    path: 'services/:audience(particuliers|entreprises)',
+                    name: 'products-audience',
+                    component: ProductsAudiencePage,
                 },
+                {
+                    path: 'services/:audience(particuliers|entreprises)/:category(packs|epargne|credits)',
+                    name: 'products-category',
+                    component: ProductsAudiencePage,
+                },
+                // Anciennes URLs de la rubrique produits : redirigées vers le nouveau parcours
+                { path: 'services/:id/produits', redirect: { name: 'services' } },
+                { path: 'services/detail/:id', redirect: { name: 'services' } },
+                { path: 'service-types', redirect: { name: 'services' } },
                 {
                     path: 'blog/:id',
                     name: 'blog',
@@ -102,19 +108,7 @@ const router = createRouter({
                     name: 'financial-market',
                     component: FinancialMarketPage,
                 },
-                {
-                    path: 'service-types',
-                    name: 'serviceTypesPage',
-                    component: ServiceTypesPage,
-                    props: route => ({ initialTab: route.query.type || 'packs' })
-                },
 
-                {
-                    path: 'services/detail/:id',
-                    name: 'serviceDetail',
-                    component: ServiceDetail,
-                    props: true // Permet de recevoir l'id directement comme une Prop
-                },
                 {
                     path: "carrieres",
                     name: "carriere",

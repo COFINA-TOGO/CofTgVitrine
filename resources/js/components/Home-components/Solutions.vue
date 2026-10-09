@@ -240,7 +240,7 @@ onMounted(async () => {
             <!-- Lien -->
             <router-link
               v-if="!isCredit"
-              :to="{ name: 'pack-form2' }"
+              :to="{ name: 'pack-form2', query: { produit: product.id } }"
               class="mt-auto block w-full text-center px-6 py-3 rounded-lg text-sm font-bold text-primary border-2 border-primary hover:bg-primary hover:text-white transition-all duration-300"
             >
               Souscrire

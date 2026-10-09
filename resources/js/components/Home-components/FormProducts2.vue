@@ -264,7 +264,10 @@
 
 <script setup lang="ts">
 import { ref, reactive, computed, onMounted } from 'vue';
+import { useRoute } from 'vue-router';
 import api from '../../utils/api';
+
+const route = useRoute();
 
 // ── Liste de tous les produits ──────────────────────────────────────────────
 const   products = ref<any[]>([]);
@@ -285,11 +288,17 @@ const fetchProducts = async () => {
       page++;
     } while (page <= lastPage);
 
-    // Filtrer uniquement les produits d'épargne (exclure les crédits)
+    // Packs (particuliers et entreprises) et épargne : les crédits passent par le simulateur
   products.value = allProducts.filter(p => {
     const name = (p.service?.name || '').toLowerCase();
-    return (name.includes('épargne') || name.includes('particulier')) && !name.includes('crédit');
+    return !name.includes('crédit') && !name.includes('credit');
   });
+
+    // Pré-sélection depuis la rubrique Produits & Services (?produit=ID)
+    const preselected = Number(route.query.produit);
+    if (preselected && products.value.some(p => p.id === preselected)) {
+      selectedProductId.value = preselected;
+    }
 
   } catch (error) {
     console.error('Erreur lors du chargement des produits', error);
