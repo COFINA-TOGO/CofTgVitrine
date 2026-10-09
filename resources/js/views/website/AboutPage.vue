@@ -4,18 +4,22 @@ import {
   EyeIcon, TargetIcon, StarIcon, CheckCircleIcon, BriefcaseIcon, ShapesIcon
 } from 'lucide-vue-next';
 import cofina_logo from '../../assets/cofina_petit_logo.png';
+import heroImage from '../../assets/images/dcom/terrain-quincaillerie.jpg';
+import engagementImage from '../../assets/images/dcom/terrain-agriculteurs.jpg';
+import ScrollReveal from '@/components/ScrollReveal.vue';
 
 import PanAfricanMap from '@/components/about/PanAfricanMap.vue';
 
 // Etats réactifs
 const showTimeline = ref(false);
+const timelineRef = ref(null);
 
 // Données
 const pillars = [
-  { title: 'Notre vision', icon: EyeIcon },
-  { title: 'Notre mission', icon: BriefcaseIcon },
-  { title: 'Nos symboles', icon: ShapesIcon },
-  { title: 'Nos valeurs', icon: StarIcon },
+  { title: 'Notre vision', icon: EyeIcon, anchor: '#vision' },
+  { title: 'Notre mission', icon: BriefcaseIcon, anchor: '#vision' },
+  { title: 'Nos symboles', icon: ShapesIcon, anchor: null },
+  { title: 'Nos valeurs', icon: StarIcon, anchor: '#valeurs' },
 ];
 
 const values = [
@@ -24,10 +28,26 @@ const values = [
   { code: '2I', labels: 'Innovation - Intégrité' },
 ];
 
-const rseTasks = [
+const keyCommitments = [
   "Respecter, protéger et défendre la dignité des individus en positionnant les Droits de l'Homme et la lutte contre les inégalités au cœur de la politique RSE.",
   "Agir contre tous les facteurs d'isolement sociétal et familial consécutifs à la discrimination et la stigmatisation.",
   "Participer à la préservation des patrimoines environnementaux et culturels locaux."
+];
+
+const esPolicy = [
+  { title: 'Conditions de travail', text: 'Améliorer continuellement les conditions de travail de nos collaborateurs, en optimisant leur environnement professionnel et en favorisant leur épanouissement global.' },
+  { title: 'Représentation des femmes', text: 'Accroître la représentation des femmes au sein des instances de direction et des portefeuilles de nos entités financières, tout en contribuant à leur autonomisation.' },
+  { title: 'Inclusion financière et sociale', text: "Promouvoir l'inclusion financière et sociale au sein des communautés desservies par les entités du Groupe COFINA." },
+  { title: 'Résilience et gestion des risques', text: 'Renforcer la résilience de nos clients face aux défis économiques et au changement climatique, tout en améliorant notre capacité à comprendre, surveiller et gérer les risques environnementaux et sociaux au sein de nos opérations.' },
+  { title: 'Responsabilités sociétales', text: 'Encourager nos clients à assumer leurs responsabilités sociétales envers leurs parties prenantes et participer au développement local.' },
+];
+
+const impactThemes = [
+  { title: 'Emplois et conditions de travail', text: "Le Groupe COFINA s'engage fermement à combattre le déficit d'emplois garantissant un minimum décent. Nous considérons la création d'emplois comme une thématique clé du développement durable, visant à créer des emplois de qualité avec un minimum décent, la productivité, le bien-être et l'attractivité." },
+  { title: 'Genre', text: "Le Groupe COFINA reconnaît l'importance cruciale de l'égalité des genres. En accord avec notre ambition de devenir le modèle panafricain de la finance inclusive, nous nous engageons à jouer un rôle actif dans la promotion de l'émancipation des femmes et de l'égalité des chances." },
+  { title: 'Changement climatique', text: 'Le changement climatique et ses risques pour les activités entrepreneuriales africaines sont des réalités incontournables. Le Groupe COFINA s\'engage à renforcer la résilience de ses clients face à ces défis.' },
+  { title: 'Inclusion financière', text: "L'accès difficile au financement pour de nombreux entrepreneurs est la raison de la création de COFINA. Notre ambition est de promouvoir l'inclusion financière sur le continent africain chaque jour davantage." },
+  { title: 'Engagement sociétal', text: 'La responsabilité sociétale et la gestion de la performance globale sont cruciales pour passer de « ne pas nuire » à « faire du bien ». Chez COFINA, cet engagement se concrétise quotidiennement par notre proximité avec nos collaborateurs, clients, parties prenantes et communautés locales.', wide: true },
 ];
 
 const timelineEvents = [
@@ -38,89 +58,105 @@ const timelineEvents = [
   { year: '2025', text: 'Croissance' },
 ];
 
-// const countries = [
-//   { name: 'France', date: '2018', code: 'fr', top: '2%', left: '48%' },
-//   { name: 'Sénégal', date: '2014', code: 'sn', top: '35%', left: '12%' },
-//   { name: 'Mali', date: '2018', code: 'ml', top: '30%', left: '28%' },
-//   { name: 'Guinée', date: '2018', code: 'gn', top: '45%', left: '18%' },
-//   { name: 'Côte d\'ivoire', date: '2018', code: 'ci', top: '55%', left: '24%' },
-//   { name: 'Burkina-Faso', date: '2018', code: 'bf', top: '44%', left: '33%' },
-//   { name: 'Togo', date: 'Mars 2020', code: 'tg', top: '55%', left: '38%' },
-//   { name: 'Gabon', date: '2018', code: 'ga', top: '65%', left: '58%' },
-//   { name: 'Congo', date: '2018', code: 'cg', top: '75%', left: '62%' },
-// ];
+const scrollTo = (anchor) => {
+  if (!anchor) return;
+  document.querySelector(anchor)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
 
 onMounted(() => {
-  setTimeout(() => { showTimeline.value = true; }, 400);
+  // La frise s'anime quand elle entre à l'écran (et se rejoue en y revenant)
+  const observer = new IntersectionObserver(([entry]) => {
+    showTimeline.value = entry.isIntersecting;
+  }, { threshold: 0.3 });
+  if (timelineRef.value) observer.observe(timelineRef.value);
 });
 </script>
 
 <template>
   <div class="bg-gray-50 font-sans text-gray-800 pb-10 overflow-x-hidden">
 
+    <!-- ===== HERO ===== -->
     <section class="relative">
-      <div class="h-75 md:h-112.5 overflow-hidden">
+      <div class="h-80 md:h-120 overflow-hidden">
         <img
-          src="../../assets/images/about_images/Gemini_Generated_Image_21h5qu21h5qu21h5.png"
-          alt="Cofina Building"
-          class="w-full h-full object-cover"
+          :src="heroImage"
+          alt="Une conseillère COFINA Togo accompagne un commerçant"
+          class="w-full h-full object-cover object-center"
         />
+        <div class="absolute inset-0 bg-linear-to-t from-black/70 via-black/30 to-black/10" />
       </div>
-      <div class="absolute -bottom-12 left-1/2 -translate-x-1/2">
-        <div class="bg-white p-4 rounded-full shadow-xl border-4 border-white">
-          <div class="w-30 h-30 md:w-24 md:h-24 rounded-full border-4 border-primary flex items-center justify-center">
-            <img :src="cofina_logo" alt="Petit logo de confina TOGO" width="60">
+      <div class="absolute inset-x-0 bottom-20 md:bottom-24 text-center px-4">
+        <h1 class="text-white text-4xl md:text-6xl font-black uppercase tracking-tight drop-shadow-lg">
+          Nous connaître
+        </h1>
+      </div>
+      <div class="absolute -bottom-14 left-1/2 -translate-x-1/2">
+        <div class="bg-white p-2 rounded-full shadow-xl">
+          <div class="w-28 h-28 md:w-32 md:h-32 rounded-full border-4 border-primary bg-white flex items-center justify-center">
+            <img :src="cofina_logo" alt="Logo COFINA Togo" class="w-16 md:w-20 h-auto">
           </div>
         </div>
       </div>
     </section>
 
-    <section class="pt-24 px-6 max-w-6xl mx-auto text-center">
-      <p class="text-lg md:text-xl font-medium max-w-3xl mx-auto mb-12 animate-fade-in">
-        Notre Culture d'entreprise Cofina repose sur 4 composantes principales, définies comme les 4 piliers de notre ADN :
-      </p>
+    <!-- ===== ADN ===== -->
+    <section class="pt-24 pb-12 px-6 max-w-6xl mx-auto text-center">
+      <ScrollReveal animation="fade-up">
+        <p class="text-xl md:text-2xl font-semibold text-gray-800 max-w-3xl mx-auto mb-10 leading-snug">
+          Notre culture d'entreprise repose sur <span class="text-primary">4 composantes principales</span>,
+          définies comme les 4 piliers de notre ADN :
+        </p>
+      </ScrollReveal>
 
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4">
-        <div v-for="pillar in pillars" :key="pillar.title"
-             class="bg-primary text-white p-6 rounded-sm flex flex-col items-center justify-center transition-all hover:scale-105 hover:bg-red-700 cursor-default shadow-md">
-          <component :is="pillar.icon" class="w-8 h-8 mb-3" />
-          <span class="text-sm font-bold uppercase tracking-wider">{{ pillar.title }}</span>
-        </div>
-      </div>
+      <ScrollReveal :stagger="true" :stagger-delay="120" class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
+        <button
+          v-for="pillar in pillars"
+          :key="pillar.title"
+          type="button"
+          class="bg-primary text-white px-4 py-8 rounded-2xl flex flex-col items-center justify-center transition-all hover:-translate-y-1 hover:shadow-xl hover:bg-red-700 shadow-md"
+          :class="pillar.anchor ? 'cursor-pointer' : 'cursor-default'"
+          @click="scrollTo(pillar.anchor)"
+        >
+          <component :is="pillar.icon" class="w-10 h-10 mb-3" />
+          <span class="text-base md:text-lg font-bold uppercase tracking-wide">{{ pillar.title }}</span>
+        </button>
+      </ScrollReveal>
     </section>
 
-    <section class="py-15 px-6 max-w-6xl mx-auto grid md:grid-cols-2 gap-16">
-      <div class="text-center group">
-        <div class="w-56 h-56 mx-auto rounded-full overflow-hidden border-8 border-gray-100 mb-8 shadow-inner transition-transform group-hover:scale-105 duration-500">
+    <!-- ===== VISION / MISSION ===== -->
+    <section id="vision" class="py-12 px-6 max-w-6xl mx-auto grid md:grid-cols-2 gap-10 scroll-mt-28">
+      <ScrollReveal animation="fade-left" class="text-center group">
+        <div class="w-44 h-44 mx-auto rounded-full overflow-hidden border-8 border-white mb-6 shadow-lg transition-transform group-hover:scale-105 duration-500">
           <img src="../../assets/images/about_images/african-american-business-woman-holding-laptop-standing-by-window.jpg" class="w-full h-full object-cover" alt="Vision" />
         </div>
-        <h2 class="text-2xl font-bold uppercase tracking-tighter">Notre <span class="text-primary">Vision</span></h2>
-        <div class="flex items-center justify-center my-4">
+        <h2 class="text-2xl md:text-3xl font-black uppercase">Notre <span class="text-primary">vision</span></h2>
+        <div class="flex items-center justify-center my-3">
           <div class="h-px bg-gray-300 w-12"></div>
           <EyeIcon class="w-5 h-5 mx-3 text-primary" />
           <div class="h-px bg-gray-300 w-12"></div>
         </div>
-        <p class="italic text-gray-600 font-medium px-4">"Être le modèle panafricain de la finance inclusive"</p>
-      </div>
+        <p class="italic text-gray-700 text-lg font-medium px-4">« Être le modèle panafricain de la finance inclusive »</p>
+      </ScrollReveal>
 
-      <div class="text-center group">
-        <div class="w-56 h-56 mx-auto rounded-full overflow-hidden border-8 border-gray-100 mb-8 shadow-inner transition-transform group-hover:scale-105 duration-500">
+      <ScrollReveal animation="fade-right" class="text-center group">
+        <div class="w-44 h-44 mx-auto rounded-full overflow-hidden border-8 border-white mb-6 shadow-lg transition-transform group-hover:scale-105 duration-500">
           <img src="../../assets/images/about_images/business-hands-joined-together-teamwork.jpg" class="w-full h-full object-cover" alt="Mission" />
         </div>
-        <h2 class="text-2xl font-bold uppercase tracking-tighter">Notre <span class="text-primary">Mission</span></h2>
-        <div class="flex items-center justify-center my-4">
+        <h2 class="text-2xl md:text-3xl font-black uppercase">Notre <span class="text-primary">mission</span></h2>
+        <div class="flex items-center justify-center my-3">
           <div class="h-px bg-gray-300 w-12"></div>
           <TargetIcon class="w-5 h-5 mx-3 text-primary" />
           <div class="h-px bg-gray-300 w-12"></div>
         </div>
-        <p class="italic text-gray-600 font-medium px-4">"Créer de la valeur ajoutée pour nos partenaires et participer durablement au développement du continent africain"</p>
-      </div>
+        <p class="italic text-gray-700 text-lg font-medium px-4">« Créer de la valeur ajoutée pour nos partenaires et participer durablement au développement du continent africain »</p>
+      </ScrollReveal>
     </section>
 
-    <section class="bg-white py-8 px-6">
+    <!-- ===== VALEURS ===== -->
+    <section id="valeurs" class="bg-white py-12 px-6 scroll-mt-28">
       <div class="max-w-6xl mx-auto">
-        <div class="text-center mb-16">
-          <h2 class="text-3xl font-bold uppercase">Nos <span class="text-primary">Valeurs</span></h2>
+        <div class="text-center mb-10">
+          <h2 class="text-2xl md:text-3xl font-black uppercase">Nos <span class="text-primary">valeurs</span></h2>
           <div class="flex items-center justify-center mt-2">
              <div class="h-px bg-gray-300 w-12"></div>
              <StarIcon class="w-5 h-5 mx-3 text-primary" />
@@ -128,255 +164,221 @@ onMounted(() => {
           </div>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-12 items-center">
-          <div class="space-y-10">
-            <h3 class="font-bold text-gray-400 uppercase tracking-widest text-sm">Valeurs du Groupe Cofina : 2R - 2S - 2I</h3>
-            <div v-for="val in values" :key="val.code" class="flex items-center gap-8 group">
-              <span class="text-4xl font-black text-primary w-16 opacity-80 group-hover:opacity-100 transition-opacity">{{ val.code }}</span>
-              <div class="h-10 w-0.5 bg-gray-200 group-hover:bg-primary transition-colors"></div>
-              <span class="text-xl font-bold text-gray-700">{{ val.labels }}</span>
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+          <ScrollReveal :stagger="true" :stagger-delay="150" class="space-y-6">
+            <h3 class="font-bold text-gray-500 uppercase tracking-widest text-sm">Valeurs du Groupe COFINA : 2R - 2S - 2I</h3>
+            <div v-for="val in values" :key="val.code" class="flex items-center gap-6 group">
+              <span class="text-5xl font-black text-primary w-20 opacity-90 group-hover:opacity-100 transition-opacity">{{ val.code }}</span>
+              <div class="h-12 w-0.5 bg-gray-200 group-hover:bg-primary transition-colors"></div>
+              <span class="text-xl md:text-2xl font-bold text-gray-800">{{ val.labels }}</span>
             </div>
-          </div>
-          <div class="relative">
-            <div class="rounded-xl overflow-hidden shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-700">
-              <img src="../../assets/images/about_images/successful-happy-business-team.jpg" alt="Equipe" />
+          </ScrollReveal>
+          <ScrollReveal animation="fade-right">
+            <div class="rounded-2xl overflow-hidden shadow-2xl rotate-1 hover:rotate-0 transition-transform duration-700">
+              <img src="../../assets/images/about_images/successful-happy-business-team.jpg" alt="Équipe COFINA" />
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>
 
-    <section class="py-10 px-6 bg-gray-100 overflow-hidden">
+    <!-- ===== NOTRE HISTOIRE ===== -->
+    <section ref="timelineRef" class="py-12 px-6 bg-gray-900 overflow-hidden">
       <div class="max-w-6xl mx-auto text-center">
-        <div class="text-center mb-16">
-          <h2 class="text-3xl font-bold uppercase">Notre <span class="text-primary">Histoire</span></h2>
-          <div class="flex items-center justify-center mt-2">
-             <div class="h-px bg-gray-300 w-12"></div>
-             <StarIcon class="w-5 h-5 mx-3 text-primary" />
-             <div class="h-px bg-gray-300 w-12"></div>
-          </div>
-        </div>
+        <h2 class="text-2xl md:text-3xl font-black uppercase text-white mb-10">Notre <span class="text-primary">histoire</span></h2>
 
-        <div class="relative mt-10">
-          <div class="absolute top-1/2 left-0 w-full h-0.75 bg-gray-300 -translate-y-1/2">
-            <div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1 w-4 h-4 bg-primary rotate-45 border-b-4 border-l-4 border-gray-100"></div>
-            <div class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1 w-4 h-4 bg-primary rotate-45 border-t-4 border-r-4 border-gray-100"></div>
+        <!-- Desktop : frise horizontale -->
+        <div class="relative hidden md:block">
+          <div class="absolute top-6 left-0 w-full h-1 bg-white/15 rounded-full">
+            <div
+              class="h-full bg-primary rounded-full transition-all duration-1500 ease-out"
+              :style="{ width: showTimeline ? '100%' : '0%' }"
+            />
           </div>
 
-          <div class="relative flex justify-between items-center min-h-87.5">
-            <div v-for="(event, index) in timelineEvents" :key="index" class="relative flex flex-col items-center flex-1 group">
-
-              <div class="absolute w-44 p-4 bg-white rounded-xl shadow-md border border-gray-100 transition-all duration-700 transform"
-                :class="[
-                  index % 2 === 0 ? 'bottom-15 group-hover:-translate-y-2' : 'top-15 group-hover:translate-y-2',
-                  showTimeline ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-                ]"
-                :style="{ transitionDelay: (index * 200) + 'ms' }">
-                <p class="text-[11px] font-medium text-gray-700 leading-tight">{{ event.text }}</p>
-                <div class="absolute left-1/2 -translate-x-1/2 w-0.5 bg-primary transition-all duration-1000"
-                  :class="[index % 2 === 0 ? 'top-full h-10' : 'bottom-full h-10', showTimeline ? 'scale-y-100' : 'scale-y-0']"
-                  :style="{ transformOrigin: index % 2 === 0 ? 'top' : 'bottom', transitionDelay: (index * 200 + 300) + 'ms' }">
-                </div>
+          <div class="relative grid grid-cols-5 gap-4">
+            <div
+              v-for="(event, index) in timelineEvents"
+              :key="event.year"
+              class="flex flex-col items-center group transition-all duration-700"
+              :class="showTimeline ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'"
+              :style="{ transitionDelay: (index * 200) + 'ms' }"
+            >
+              <div class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center shadow-lg ring-4 ring-gray-900 transition-transform duration-300 group-hover:scale-110">
+                <StarIcon class="w-5 h-5" />
               </div>
-
-              <div class="w-5 h-5 rounded-full bg-white border-4 border-primary z-20 shadow transition-transform duration-500 group-hover:scale-150"
-                   :class="showTimeline ? 'scale-100' : 'scale-0'"
-                   :style="{ transitionDelay: (index * 200 + 100) + 'ms' }"></div>
-
-              <div class="absolute font-black text-xl text-gray-300 group-hover:text-primary transition-colors duration-300"
-                   :class="index % 2 === 0 ? 'top-10' : 'bottom-10'">
-                {{ event.year }}
-              </div>
+              <p class="mt-4 text-3xl font-black text-white group-hover:text-primary transition-colors">{{ event.year }}</p>
+              <p class="mt-2 text-sm font-medium text-gray-300 leading-snug max-w-40">{{ event.text }}</p>
             </div>
           </div>
         </div>
+
+        <!-- Mobile : frise verticale -->
+        <ol class="md:hidden relative border-l-4 border-primary ml-4 space-y-6 text-left">
+          <li
+            v-for="(event, index) in timelineEvents"
+            :key="'m-' + event.year"
+            class="pl-6 relative transition-all duration-700"
+            :class="showTimeline ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'"
+            :style="{ transitionDelay: (index * 150) + 'ms' }"
+          >
+            <span class="absolute -left-3.5 top-1 w-6 h-6 rounded-full bg-primary ring-4 ring-gray-900" />
+            <p class="text-2xl font-black text-white">{{ event.year }}</p>
+            <p class="text-sm text-gray-300">{{ event.text }}</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <div class="bg-primary py-4 text-center text-white font-bold text-xl uppercase tracking-widest shadow-lg">
-      Notre Engagement RSE
+    <!-- ===== NOS ENGAGEMENTS (RSE) ===== -->
+    <div class="bg-primary py-4 text-center text-white font-black text-xl md:text-2xl uppercase tracking-widest shadow-lg">
+      Nos engagements
     </div>
 
-    <!-- Section Citation -->
-    <section class="bg-linear-to-r from-primary/10 to-transparent py-10 px-6">
-      <div class="max-w-4xl mx-auto text-center">
-        <p class="text-2xl md:text-3xl font-bold text-primary italic">
-          « Nous sommes la mésofinance innovante et responsable »
-        </p>
+    <ScrollReveal animation="fade-zoom" :once="false">
+      <section class="bg-linear-to-r from-primary/10 to-transparent py-8 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+          <p class="text-2xl md:text-3xl font-bold text-primary italic">
+            « Nous sommes la mésofinance innovante et responsable »
+          </p>
+        </div>
+      </section>
+    </ScrollReveal>
+
+    <!-- Présentation -->
+    <section class="max-w-6xl mx-auto py-10 px-6 grid md:grid-cols-2 gap-10 items-center">
+      <ScrollReveal animation="fade-left" :once="false">
+        <div class="rounded-2xl overflow-hidden shadow-2xl">
+          <img :src="engagementImage" alt="Une conseillère COFINA Togo sur le terrain avec des producteurs" class="w-full h-full object-cover" />
+        </div>
+      </ScrollReveal>
+      <ScrollReveal animation="fade-right" :once="false">
+        <div class="text-base text-gray-700 leading-relaxed space-y-4">
+          <p class="font-semibold text-gray-900">
+            La démarche RSE du Groupe COFINA s'inscrit dans une optique volontariste qui vise à répondre aux exigences environnementales, sociales (E&S) et de bonne gouvernance vis-à-vis de nos clients, nos partenaires, nos actionnaires, nos collaborateurs et toutes nos parties prenantes.
+          </p>
+          <p>
+            Afin de concrétiser sa mission et les engagements d'impact intrinsèques à son cœur de métier, le Groupe COFINA a adopté une Politique de gestion E&S formalisant son intention d'avoir un impact positif interne et externe et spécifiant ses engagements clés.
+          </p>
+        </div>
+      </ScrollReveal>
+    </section>
+
+    <!-- Engagements clés -->
+    <section class="max-w-6xl mx-auto py-10 px-6">
+      <ScrollReveal animation="fade-up" :once="false">
+        <h3 class="text-center text-2xl md:text-3xl font-black mb-8 uppercase">Nos engagements <span class="text-primary">clés</span></h3>
+      </ScrollReveal>
+      <div class="grid md:grid-cols-3 gap-6">
+        <ScrollReveal
+          v-for="(commitment, i) in keyCommitments"
+          :key="i"
+          animation="fade-up"
+          :delay="i * 120"
+          :once="false"
+        >
+          <div class="group h-full bg-white border-l-4 border-primary px-6 py-5 shadow-sm hover:shadow-md transition-shadow rounded-r-xl">
+            <div class="flex items-start gap-4">
+              <CheckCircleIcon class="w-6 h-6 text-primary shrink-0 mt-1 group-hover:scale-110 transition-transform" />
+              <p class="text-base text-gray-700 leading-snug font-medium">{{ commitment }}</p>
+            </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
 
-    <!-- Section Présentation RSE -->
-    <section class="max-w-6xl mx-auto py-10 px-6 grid md:grid-cols-2 gap-12 items-center">
-      <div class="rounded-lg overflow-hidden shadow-2xl transition-transform hover:-rotate-1">
-        <img src="../../assets/images/about_images/interviewer-holding-meeting-with-job-candidate-doing-greeting-handshake-closeup.jpg" alt="Engagement RSE" />
-      </div>
-      <div class="text-sm text-gray-600 leading-relaxed text-justify space-y-4">
-        <p class="font-semibold text-gray-800">
-          La démarche RSE du Groupe Cofina s'inscrit dans une optique volontariste qui vise à répondre aux exigences environnementales, sociales (E&S) et de bonne gouvernance vis-à-vis de nos clients, nos partenaires, nos actionnaires, nos collaborateurs et toutes nos parties prenantes.
-        </p>
-        <p>
-          Afin de concrétiser sa mission et les engagements d'impact intrinsèque à son cœur de métier, le Groupe COFINA a adopté une Politique de gestion E&S formalisant son intention d'avoir un impact positif interne et externe et spécifiant ses engagements clés.
-        </p>
-     
-      </div>
-    </section>
+    <!-- Performance globale -->
+    <section class="max-w-6xl mx-auto py-10 px-6">
+      <ScrollReveal animation="fade-up" :once="false">
+        <h3 class="text-2xl md:text-3xl font-black mb-4 uppercase text-center">Performance globale <span class="text-primary">interne et externe</span></h3>
+        <p class="text-base text-gray-600 mb-8 text-center font-semibold">L'engagement RSE du Groupe COFINA se manifeste ainsi à travers une double perspective d'impact positif :</p>
+      </ScrollReveal>
 
-    <!-- Section Engagements clés -->
-    <section class="max-w-6xl mx-auto py-12 px-6">
-      <h3 class="text-center text-2xl font-bold mb-12 uppercase">Nos <span class="text-primary">Engagements Clés</span></h3>
-      <div class="grid md:grid-cols-3 gap-8">
-        <div class="group border-l-4 border-primary pl-6 py-4 hover:bg-gray-50 transition-colors rounded-r-lg">
-          <div class="flex items-start gap-4">
-            <CheckCircleIcon class="w-6 h-6 text-primary shrink-0 mt-1 group-hover:scale-110 transition-transform" />
-            <p class="text-sm text-gray-700 leading-snug font-medium">
-              Respecter, protéger et défendre la dignité des individus en positionnant les Droits de l'Homme et la lutte contre les inégalités au cœur de la politique RSE.
+      <div class="grid md:grid-cols-2 gap-6">
+        <ScrollReveal animation="fade-left" :once="false">
+          <div class="h-full bg-white rounded-2xl shadow-md p-6 space-y-3">
+            <h4 class="text-lg font-bold text-primary flex items-center gap-2">
+              <span class="inline-block w-3 h-3 bg-primary rounded-full"></span> En interne
+            </h4>
+            <p class="text-base text-gray-700 leading-relaxed">
+              Une organisation respectueuse et inclusive, ancrée dans l'égalité des genres, la formation continue, l'emploi de qualité, la préservation de l'environnement, une offre de produits et services qui assurent notre performance sociale.
             </p>
           </div>
-        </div>
-        <div class="group border-l-4 border-primary pl-6 py-4 hover:bg-gray-50 transition-colors rounded-r-lg">
-          <div class="flex items-start gap-4">
-            <CheckCircleIcon class="w-6 h-6 text-primary shrink-0 mt-1 group-hover:scale-110 transition-transform" />
-            <p class="text-sm text-gray-700 leading-snug font-medium">
-              Agir contre tous les facteurs d'isolement sociétal et familial consécutifs à la discrimination et la stigmatisation.
+        </ScrollReveal>
+
+        <ScrollReveal animation="fade-right" :once="false">
+          <div class="h-full bg-white rounded-2xl shadow-md p-6 space-y-3">
+            <h4 class="text-lg font-bold text-primary flex items-center gap-2">
+              <span class="inline-block w-3 h-3 bg-primary rounded-full"></span> En externe
+            </h4>
+            <p class="text-base text-gray-700 leading-relaxed">
+              La culture de relations fondées sur l'inclusivité, la protection des clients, l'évaluation de l'impact environnemental et social, la sensibilisation, la coopération avec nos clients, fournisseurs et autres parties prenantes et l'engagement pour le développement local.
             </p>
           </div>
-        </div>
-        <div class="group border-l-4 border-primary pl-6 py-4 hover:bg-gray-50 transition-colors rounded-r-lg">
-          <div class="flex items-start gap-4">
-            <CheckCircleIcon class="w-6 h-6 text-primary shrink-0 mt-1 group-hover:scale-110 transition-transform" />
-            <p class="text-sm text-gray-700 leading-snug font-medium">
-              Participer à la préservation des patrimoines environnementaux et culturels locaux.
-            </p>
+        </ScrollReveal>
+      </div>
+    </section>
+
+    <!-- Politique E&S -->
+    <section class="max-w-6xl mx-auto py-10 px-6">
+      <ScrollReveal animation="fade-up" :once="false">
+        <h3 class="text-2xl md:text-3xl font-black mb-4 uppercase text-center">Politique de gestion <span class="text-primary">E&S</span></h3>
+        <p class="text-base text-gray-600 mb-8 text-center">La politique de gestion E&S du Groupe COFINA comprend 5 engagements clés :</p>
+      </ScrollReveal>
+
+      <div class="space-y-4">
+        <ScrollReveal
+          v-for="(item, i) in esPolicy"
+          :key="item.title"
+          :animation="i % 2 === 0 ? 'fade-left' : 'fade-right'"
+          :once="false"
+        >
+          <div class="bg-white border-l-4 border-primary px-6 py-4 shadow-sm hover:shadow-md transition-shadow rounded-r-xl">
+            <h4 class="font-bold text-gray-900 text-lg mb-1">{{ i + 1 }}. {{ item.title }}</h4>
+            <p class="text-base text-gray-700">{{ item.text }}</p>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
 
-    <!-- Section Performance Globale -->
-    <section class="max-w-6xl mx-auto py-12 px-6 bg-gray-50 rounded-lg">
-      <h3 class="text-2xl font-bold mb-8 uppercase text-center">Performance Globale <span class="text-primary">Interne et Externe</span></h3>
-      <p class="text-sm text-gray-600 mb-8 text-center font-semibold">L'engagement RSE du Groupe COFINA se manifeste ainsi à travers une double perspective d'impact positif :</p>
+    <!-- Thématiques d'impact -->
+    <section class="max-w-6xl mx-auto py-10 px-6">
+      <ScrollReveal animation="fade-up" :once="false">
+        <h3 class="text-2xl md:text-3xl font-black mb-4 uppercase text-center">Nos 5 thématiques <span class="text-primary">d'impact</span></h3>
+        <p class="text-base text-gray-600 mb-8 text-center">Notre démarche RSE s'articule autour de 3 axes : économique, social et environnemental</p>
+      </ScrollReveal>
 
-      <div class="grid md:grid-cols-2 gap-12">
-        <div class="space-y-4">
-          <h4 class="text-lg font-bold text-primary flex items-center gap-2">
-            <span class="inline-block w-3 h-3 bg-primary rounded-full"></span> En Interne
-          </h4>
-          <p class="text-sm text-gray-700 leading-relaxed">
-            Une organisation respectueuse et inclusive, ancrée dans l'égalité des genres, la formation continue, l'emploi de qualité, la préservation de l'environnement, une offre de produits et services qui assurent notre performance sociale.
-          </p>
-        </div>
-
-        <div class="space-y-4">
-          <h4 class="text-lg font-bold text-primary flex items-center gap-2">
-            <span class="inline-block w-3 h-3 bg-primary rounded-full"></span> En Externe
-          </h4>
-          <p class="text-sm text-gray-700 leading-relaxed">
-            La culture de relations fondées sur l'inclusivité, la protection des clients, l'évaluation de l'impact environnemental et social, la sensibilisation, la coopération avec nos clients, fournisseurs et autres parties prenantes et l'engagement pour le développement local.
-          </p>
-        </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <ScrollReveal
+          v-for="(theme, i) in impactThemes"
+          :key="theme.title"
+          animation="fade-zoom"
+          :delay="(i % 3) * 120"
+          :once="false"
+          :class="theme.wide ? 'md:col-span-2' : ''"
+        >
+          <div class="h-full bg-white p-6 rounded-2xl shadow-md border-t-4 border-primary hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+            <h4 class="font-bold text-lg text-primary mb-2">{{ theme.title }}</h4>
+            <p class="text-base text-gray-700 leading-relaxed">{{ theme.text }}</p>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
 
-    <!-- Section 5 Engagements de la Politique E&S -->
-    <section class="max-w-6xl mx-auto py-12 px-6">
-      <h3 class="text-2xl font-bold mb-8 uppercase text-center">Politique de Gestion <span class="text-primary">E&S</span></h3>
-      <p class="text-sm text-gray-600 mb-12 text-center">La politique de gestion E&S du Groupe COFINA comprend 5 engagements clés :</p>
-
-      <div class="space-y-6">
-        <div class="border-l-4 border-primary pl-6 py-4 hover:bg-gray-50 transition-colors rounded-r-lg">
-          <h4 class="font-bold text-gray-800 mb-2">1. Conditions de Travail</h4>
-          <p class="text-sm text-gray-700">Améliorer continuellement les conditions de travail de nos collaborateurs, en optimisant leur environnement professionnel et en favorisant leur épanouissement global.</p>
-        </div>
-
-        <div class="border-l-4 border-primary pl-6 py-4 hover:bg-gray-50 transition-colors rounded-r-lg">
-          <h4 class="font-bold text-gray-800 mb-2">2. Représentation des Femmes</h4>
-          <p class="text-sm text-gray-700">Accroître la représentation des femmes au sein des instances de direction et des portefeuilles de nos entités financières, tout en contribuant à leur autonomisation.</p>
-        </div>
-
-        <div class="border-l-4 border-primary pl-6 py-4 hover:bg-gray-50 transition-colors rounded-r-lg">
-          <h4 class="font-bold text-gray-800 mb-2">3. Inclusion Financière et Sociale</h4>
-          <p class="text-sm text-gray-700">Promouvoir l'inclusion financière et sociale au sein des communautés desservies par les entités du Groupe COFINA.</p>
-        </div>
-
-        <div class="border-l-4 border-primary pl-6 py-4 hover:bg-gray-50 transition-colors rounded-r-lg">
-          <h4 class="font-bold text-gray-800 mb-2">4. Résilience et Gestion des Risques</h4>
-          <p class="text-sm text-gray-700">Renforcer la résilience de nos clients face aux défis économiques et au changement climatique, tout en améliorant notre capacité à comprendre, surveiller et gérer les risques environnementaux et sociaux au sein de nos opérations.</p>
-        </div>
-
-        <div class="border-l-4 border-primary pl-6 py-4 hover:bg-gray-50 transition-colors rounded-r-lg">
-          <h4 class="font-bold text-gray-800 mb-2">5. Responsabilités Sociétales</h4>
-          <p class="text-sm text-gray-700">Encourager nos clients à assumer leurs responsabilités sociétales envers leurs parties prenantes et participer au développement local.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 5 Thématiques d'Impact -->
-    <section class="max-w-6xl mx-auto py-12 px-6 bg-gray-50 rounded-lg">
-      <h3 class="text-2xl font-bold mb-8 uppercase text-center">Nos 5 Thématiques <span class="text-primary">d'Impact</span></h3>
-      <p class="text-sm text-gray-600 mb-12 text-center">Notre démarche RSE s'articule autour de 3 axes : Économique, Social et Environnemental</p>
-
-      <div class="grid md:grid-cols-3 gap-8">
-        <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-primary">
-          <h4 class="font-bold text-lg text-primary mb-2">Emplois et Conditions de Travail</h4>
-          <p class="text-sm text-gray-700 leading-relaxed">
-            Le Groupe COFINA s'engage fermement à combattre le déficit d'emplois garantissant un minimum décent. Nous considérons la création d'emplois comme une thématique clé du développement durable, visant à créer des emplois de qualité avec un minimum décent, la productivité, le bien-être et l'attractivité.
-          </p>
-        </div>
-
-        <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-primary">
-          <h4 class="font-bold text-lg text-primary mb-2">Genre</h4>
-          <p class="text-sm text-gray-700 leading-relaxed">
-            Le Groupe COFINA reconnaît l'importance cruciale de l'égalité des genres. En accord avec notre ambition de devenir le modèle panafricain de la finance inclusive, nous nous engageons à jouer un rôle actif dans la promotion de l'émancipation des femmes et de l'égalité des chances.
-          </p>
-        </div>
-
-        <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-primary">
-          <h4 class="font-bold text-lg text-primary mb-2">Changement Climatique</h4>
-          <p class="text-sm text-gray-700 leading-relaxed">
-            Le changement climatique et ses risques pour les activités entrepreneuriales africaines sont des réalités incontournables. Le Groupe Cofina s'engage à renforcer la résilience de ses clients face à ces défis.
-          </p>
-        </div>
-
-        <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-primary">
-          <h4 class="font-bold text-lg text-primary mb-2">Inclusion Financière</h4>
-          <p class="text-sm text-gray-700 leading-relaxed">
-            L'accès difficile au financement pour de nombreux entrepreneurs est la raison de la création de COFINA. Notre ambition est de promouvoir l'inclusion financière sur le continent africain chaque jour davantage.
-          </p>
-        </div>
-
-        <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-primary md:col-span-2">
-          <h4 class="font-bold text-lg text-primary mb-2">Engagement Sociétal</h4>
-          <p class="text-sm text-gray-700 leading-relaxed">
-            La responsabilité sociétale et la gestion de la performance globale sont cruciales pour passer de « ne pas nuire » à « faire du bien ». Chez COFINA, cet engagement se concrétise quotidiennement par notre proximité avec nos collaborateurs, clients, parties prenantes et communautés locales.
-          </p>
-        </div>
-      </div>
-    </section>
-      <div class="text-center mb-4">
-        <h2 class="text-4xl font-black text-gray-900 uppercase tracking-tighter">
-          Notre Empreinte <span class="text-primary">Panafricaine</span>
+    <!-- ===== EMPREINTE PANAFRICAINE ===== -->
+    <ScrollReveal animation="fade-up">
+      <div class="text-center mt-6 mb-4 px-6">
+        <h2 class="text-3xl md:text-4xl font-black text-gray-900 uppercase tracking-tight">
+          Notre empreinte <span class="text-primary">panafricaine</span>
         </h2>
         <div class="w-24 h-1 bg-primary mx-auto mt-4"></div>
-        <p class="text-gray-500 mt-6 max-w-2xl mx-auto">
+        <p class="text-gray-600 text-base mt-6 max-w-2xl mx-auto">
           Présent dans 9 pays d'Afrique et en France, le Groupe COFINA accompagne l'émergence des entrepreneurs
           africains.
         </p>
       </div>
-      <PanAfricanMap></PanAfricanMap>
+    </ScrollReveal>
+    <PanAfricanMap></PanAfricanMap>
 
   </div>
 </template>
-
-
-
-<style scoped>
-.animate-fade-in {
-  animation: fadeIn 1s ease-out;
-}
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-</style>
