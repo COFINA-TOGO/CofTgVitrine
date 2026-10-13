@@ -9,6 +9,7 @@ use App\Http\Controllers\API\AgenceController;
 use App\Http\Controllers\API\AnalyticsController;
 use App\Http\Controllers\API\AnnouncementController;
 use App\Http\Controllers\API\SliderController;
+use App\Http\Controllers\API\ChunkedUploadController;
 use App\Http\Controllers\API\ServiceController;
 use App\Http\Controllers\API\ServiceProductController;
 use App\Http\Controllers\API\SpontaneousApplicationController;
@@ -155,6 +156,14 @@ Route::controller(AuthController::class)->group(function () {
             Route::delete('/{id}', 'destroy')->name('destroy');
         });
 
+
+        // Upload par morceaux : contourne la limite de taille des requêtes du serveur web (erreur 413)
+        Route::prefix('chunked-uploads')->name('chunked_upload.')->controller(ChunkedUploadController::class)->group(function () {
+            Route::post('/', 'start')->name('start');
+            Route::post('/{uploadId}/chunks', 'chunk')->name('chunk');
+            Route::post('/{uploadId}/complete', 'complete')->name('complete');
+            Route::delete('/{uploadId}', 'cancel')->name('cancel');
+        });
 
         Route::prefix('sliders')->name('slide.')->controller(SliderController::class)->group(function () {
             Route::post('/', 'store')->name('store');

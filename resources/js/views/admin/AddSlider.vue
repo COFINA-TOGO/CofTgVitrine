@@ -190,10 +190,16 @@
         <div class="flex flex-col sm:flex-row gap-4 pt-6 border-t">
           <button
             @click="saveSlider"
-            class="flex-1 px-6 py-3 bg-primary text-white rounded-xl hover:from-blue-700 hover:to-blue-800 transition-all font-semibold shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
+            :disabled="isSaving"
+            class="flex-1 px-6 py-3 bg-primary text-white rounded-xl hover:from-blue-700 hover:to-blue-800 transition-all font-semibold shadow-lg hover:shadow-xl flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-wait"
           >
-            {{ isEditing ? 'Sauvegarder les modifications' : 'Ajouter le slide' }}
+            <template v-if="uploadProgress !== null">Envoi de l'image… {{ uploadProgress }} %</template>
+            <template v-else-if="isSaving">Enregistrement…</template>
+            <template v-else>{{ isEditing ? 'Sauvegarder les modifications' : 'Ajouter le slide' }}</template>
           </button>
+        </div>
+        <div v-if="uploadProgress !== null" class="h-2 bg-gray-100 rounded-full overflow-hidden">
+          <div class="h-full bg-primary transition-all duration-200" :style="{ width: uploadProgress + '%' }" />
         </div>
       </div>
     </div>
@@ -203,7 +209,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import api from '../../utils/api'
-import { compressImage } from '@/utils/compressImage'
+import { uploadInChunks } from '@/utils/chunkedUpload'
 
 // État de la liste
 const sliders = ref<any[]>([])
@@ -215,6 +221,8 @@ const isEditing = ref(false)
 const editingId = ref<number | null>(null)
 const selectedFile = ref<File | null>(null)
 const previewUrl = ref('')
+const isSaving = ref(false)
+const uploadProgress = ref<number | null>(null)
 
 const slider = ref({
     is_published: '' as string | boolean,
@@ -246,14 +254,12 @@ const fetchSliders = async () => {
 }
 
 // Gérer la sélection de fichier
-const handleFileUpload = async (event: Event) => {
+const handleFileUpload = (event: Event) => {
   const input = event.target as HTMLInputElement
   const file = input.files?.[0]
   if (!file) return
-  // Compression avant envoi : le serveur refuse les fichiers trop lourds (erreur 413)
-  const compressed = await compressImage(file)
-  selectedFile.value = compressed
-  previewUrl.value = URL.createObjectURL(compressed)
+  selectedFile.value = file
+  previewUrl.value = URL.createObjectURL(file)
 }
 
 // Scroller vers le formulaire
@@ -309,32 +315,43 @@ const saveSlider = async () => {
     alert('Veuillez remplir tous les champs obligatoires')
     return
   }
+  if (isSaving.value) return
+  isSaving.value = true
 
-  const formData = new FormData()
-  if (selectedFile.value) {
-    formData.append('slide_path', selectedFile.value)
-  }
+  try {
+    const formData = new FormData()
+    if (selectedFile.value) {
+      // Envoi de l'image par morceaux : évite l'erreur 413 du serveur sur les images lourdes
+      uploadProgress.value = 0
+      const uploadId = await uploadInChunks(selectedFile.value, percent => { uploadProgress.value = percent })
+      formData.append('slide_upload_id', uploadId)
+    }
     formData.append('is_published', slider.value.is_published ? '1' : '0')
     formData.append('text', slider.value.text || '')
 
-  try {
+    let response
     if (isEditing.value && editingId.value) {
       formData.append('_method', 'PUT')
-      await api.post(`/sliders/${editingId.value}`, formData)
-      alert('Slide mis à jour avec succès !')
+      response = await api.post(`/sliders/${editingId.value}`, formData)
     } else {
-      await api.post('/sliders', formData)
-      alert('Slide ajouté avec succès !')
+      response = await api.post('/sliders', formData)
     }
+    // L'API renvoie ses erreurs de validation avec un statut dans le corps de la réponse
+    if (response.data?.status >= 400) {
+      const errors = response.data.errors ? Object.values(response.data.errors).join('\n') : ''
+      alert(`Erreur lors de la sauvegarde${errors ? ' :\n' + errors : ''}`)
+      return
+    }
+    alert(isEditing.value ? 'Slide mis à jour avec succès !' : 'Slide ajouté avec succès !')
 
     cancelEdit()
     await fetchSliders()
   } catch (error) {
     console.error("Erreur lors de l'appel de l'API", error)
-    const status = (error as { response?: { status?: number } })?.response?.status
-    alert(status === 413
-      ? 'Image trop lourde pour le serveur. Choisissez une image plus légère (moins de 1 Mo).'
-      : 'Erreur lors de la sauvegarde')
+    alert(error instanceof Error && !('response' in error) ? error.message : 'Erreur lors de la sauvegarde')
+  } finally {
+    isSaving.value = false
+    uploadProgress.value = null
   }
 }
 
