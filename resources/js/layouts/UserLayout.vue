@@ -115,14 +115,14 @@ onMounted(async () => {
   <!-- Bande principale -->
   <div class="bg-primary">
     <div class="mx-auto px-4 lg:px-8">
-      <div class="flex items-center justify-between py-2">
-        <!-- Logo -->
-        <!-- Logo : zone de protection blanche, centré verticalement dans la barre (charte) -->
-        <RouterLink class="shrink-0 bg-white px-4 py-2 rounded-lg shadow-md cursor-pointer" to="/">
+      <div class="flex items-center justify-between py-3">
+        <!-- Logo : version grise / blanche posée directement sur le rouge Cofina,
+             avec la marge minimale de 1×a autour du logo horizontal (charte graphique p. 5-6) -->
+        <RouterLink class="shrink-0 py-1 pr-4 cursor-pointer" to="/">
           <img
-            src="../assets/images/accueil/COFINA Logo.png"
+            src="../assets/logo-cofina-blanc-gris.svg"
             alt="COFINA Togo"
-            class="h-8 lg:h-10 w-auto"
+            class="h-10 lg:h-12 w-auto"
           />
         </RouterLink>
 
@@ -364,7 +364,7 @@ onMounted(async () => {
 
 
     <!-- Contenu principal -->
-    <main class="flex-1 bg-gray-50 pt-20 lg:pt-25">
+    <main class="flex-1 bg-gray-50 pt-24 lg:pt-28">
       <RouterView />
     </main>
 

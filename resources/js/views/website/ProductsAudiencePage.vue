@@ -187,7 +187,7 @@ onMounted(() => {
                   to="/contact#contact-form"
                   class="block w-full text-center mt-2 px-6 py-2.5 rounded-lg text-sm font-bold text-primary hover:bg-red-50 transition-colors"
                 >
-                  Être rappelé.e par un.e conseiller.ère
+                  Être rappelé.e par un.e chargé.e d’affaires
                 </RouterLink>
               </div>
             </article>
@@ -203,7 +203,7 @@ onMounted(() => {
       <div class="max-w-6xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="text-center md:text-left">
           <h2 class="text-white text-2xl md:text-3xl font-black">Besoin d'aide pour choisir ?</h2>
-          <p class="text-white/90 mt-1">Nos conseiller.ère.s vous orientent vers l'offre la plus adaptée à votre projet.</p>
+          <p class="text-white/90 mt-1">Nos chargé.e.s d’affaires vous orientent vers l'offre la plus adaptée à votre projet.</p>
         </div>
         <RouterLink
           to="/contact#map"

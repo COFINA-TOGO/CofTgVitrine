@@ -12,7 +12,7 @@ const audienceCards = [
 const steps = [
   { icon: Search, title: 'Choisissez votre offre', text: 'Parcourez nos packs, solutions d’épargne et offres de crédit selon votre profil.' },
   { icon: FileCheck, title: 'Pré-souscrivez en ligne', text: 'Remplissez le formulaire de pré-souscription ou simulez votre crédit en quelques minutes.' },
-  { icon: Handshake, title: 'Finalisez en agence', text: 'Un.e conseiller.ère vous recontacte et vous accompagne pour finaliser l’ouverture.' },
+  { icon: Handshake, title: 'Finalisez en agence', text: 'Un.e chargé.e d’affaires vous recontacte et vous accompagne pour finaliser l’ouverture.' },
 ];
 </script>
 
@@ -94,7 +94,7 @@ const steps = [
           to="/contact#contact-form"
           class="inline-flex items-center justify-center gap-2 bg-white text-primary border-2 border-primary px-8 py-3.5 rounded-full font-bold hover:bg-primary hover:text-white transition-all"
         >
-          Parler à un.e conseiller.ère
+          Parler à un.e chargé.e d’affaires
         </RouterLink>
       </div>
     </section>

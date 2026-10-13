@@ -110,7 +110,7 @@ onUnmounted(() => {
               class="w-full h-full object-cover object-center"
             >
             <!-- Overlay gradient -->
-            <div class="absolute inset-0 bg-linear-to-r from-black/10 via-black/15 to-black/10" />
+            <div class="absolute inset-0 bg-linear-to-b from-black/45 via-black/35 to-black/45" />
           </div>
         </TransitionGroup>
       </div>
@@ -130,7 +130,7 @@ onUnmounted(() => {
                     to="/contact#contact-form"
                     class="inline-flex items-center justify-center bg-primary text-white px-6 py-3 sm:px-8 sm:py-4 rounded-lg text-sm sm:text-base md:text-lg font-bold hover:bg-secondary shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300"
                     >
-                    Parler à un.e conseiller.ère
+                    Parler à un.e chargé.e d’affaires
                     </router-link>
                     <router-link
                     to="/contact#map"

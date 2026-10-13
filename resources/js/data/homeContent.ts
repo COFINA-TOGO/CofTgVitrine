@@ -1,5 +1,5 @@
 // Contenus éditoriaux de la page d'accueil.
-// ⚠️ Chiffres clés et FAQ à faire valider par le Marketing / la DCOM Groupe avant mise en production.
+// Chiffres clés validés par le Marketing. ⚠️ FAQ en attente du contenu du Marketing.
 
 export interface KeyFigure {
   value: number
@@ -10,11 +10,12 @@ export interface KeyFigure {
   label: string
 }
 
+// Chiffres validés par le Marketing (retour sur l’audit DCOM)
 export const keyFigures: KeyFigure[] = [
-  { value: 2020, isYear: true, label: 'Année d’implantation de COFINA au Togo' },
-  { value: 4, label: 'Agences à Lomé pour vous accueillir' },
-  { value: 10, label: 'Pays de présence du Groupe COFINA' },
-  { value: 2014, isYear: true, label: 'Création du Groupe COFINA' },
+  { value: 5, label: 'Ans d’existence' },
+  { value: 4, label: 'Agences pour vous accueillir' },
+  { value: 17000, prefix: '+', label: 'Clients' },
+  { value: 6000, prefix: '+', label: 'Projets financés' },
 ]
 
 export interface FaqItem {
@@ -26,7 +27,7 @@ export const faqItems: FaqItem[] = [
   {
     question: 'Comment devenir client de COFINA Togo ?',
     answer:
-      'Rendez-vous dans la rubrique « Nos Produits & Services », choisissez l’offre adaptée à votre profil (particulier ou entreprise) et effectuez votre pré-souscription en ligne. Un.e conseiller.ère vous recontacte pour finaliser l’ouverture de votre compte en agence.',
+      'Rendez-vous dans la rubrique « Nos Produits & Services », choisissez l’offre adaptée à votre profil (particulier ou entreprise) et effectuez votre pré-souscription en ligne. Un.e chargé.e d’affaires vous recontacte pour finaliser l’ouverture de votre compte en agence.',
   },
   {
     question: 'Quels documents dois-je fournir pour ouvrir un compte ?',

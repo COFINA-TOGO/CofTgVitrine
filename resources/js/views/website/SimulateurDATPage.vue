@@ -130,7 +130,7 @@
                   to="/contact#contact-form"
                   class="block w-full text-center bg-white/10 text-white border-2 border-white/60 px-6 py-3 rounded-xl font-bold hover:bg-white hover:text-primary transition-all"
                 >
-                  Être rappelé.e par un.e conseiller.ère
+                  Être rappelé.e par un.e chargé.e d’affaires
                 </RouterLink>
               </div>
 
