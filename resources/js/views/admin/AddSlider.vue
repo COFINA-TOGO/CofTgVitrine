@@ -203,6 +203,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import api from '../../utils/api'
+import { compressImage } from '@/utils/compressImage'
 
 // État de la liste
 const sliders = ref<any[]>([])
@@ -245,12 +246,14 @@ const fetchSliders = async () => {
 }
 
 // Gérer la sélection de fichier
-const handleFileUpload = (event: Event) => {
+const handleFileUpload = async (event: Event) => {
   const input = event.target as HTMLInputElement
   const file = input.files?.[0]
   if (!file) return
-  selectedFile.value = file
-  previewUrl.value = URL.createObjectURL(file)
+  // Compression avant envoi : le serveur refuse les fichiers trop lourds (erreur 413)
+  const compressed = await compressImage(file)
+  selectedFile.value = compressed
+  previewUrl.value = URL.createObjectURL(compressed)
 }
 
 // Scroller vers le formulaire
@@ -328,7 +331,10 @@ const saveSlider = async () => {
     await fetchSliders()
   } catch (error) {
     console.error("Erreur lors de l'appel de l'API", error)
-    alert('Erreur lors de la sauvegarde')
+    const status = (error as { response?: { status?: number } })?.response?.status
+    alert(status === 413
+      ? 'Image trop lourde pour le serveur. Choisissez une image plus légère (moins de 1 Mo).'
+      : 'Erreur lors de la sauvegarde')
   }
 }
 
