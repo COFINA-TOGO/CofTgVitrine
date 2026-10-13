@@ -1,6 +1,6 @@
 {
   "node_modules/.pnpm/canvg@3.0.11/node_modules/canvg/lib/index.es.js": {
-    "file": "assets/index.es-DV0d61uG.js",
+    "file": "assets/index.es-BflUP_jd.js",
     "name": "index.es",
     "src": "node_modules/.pnpm/canvg@3.0.11/node_modules/canvg/lib/index.es.js",
     "isDynamicEntry": true,
@@ -37,7 +37,7 @@
     "src": "public/images/Ellipse-removebg-preview.png"
   },
   "resources/css/app.css": {
-    "file": "assets/app-DxiH4nTF.css",
+    "file": "assets/app-DqwLzE31.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -133,12 +133,16 @@
     "file": "assets/hero_produits-CqVpKuaV.png",
     "src": "resources/js/assets/images/hero_produits.png"
   },
+  "resources/js/assets/logo-cofina-blanc-gris.svg": {
+    "file": "assets/logo-cofina-blanc-gris-DcSzCT6N.svg",
+    "src": "resources/js/assets/logo-cofina-blanc-gris.svg"
+  },
   "resources/js/assets/logo-groupe.svg": {
     "file": "assets/logo-groupe-CklXsxQa.svg",
     "src": "resources/js/assets/logo-groupe.svg"
   },
   "resources/js/main.js": {
-    "file": "assets/main-BdWmIQjS.js",
+    "file": "assets/main-Bp4Qqbae.js",
     "name": "main",
     "src": "resources/js/main.js",
     "isEntry": true,
@@ -148,13 +152,14 @@
       "node_modules/.pnpm/canvg@3.0.11/node_modules/canvg/lib/index.es.js"
     ],
     "css": [
-      "assets/main-kLRdxm29.css"
+      "assets/main-CEr2Kf2s.css"
     ],
     "assets": [
       "assets/cofina-mobile_-QGJ-n2O7.webp",
-      "assets/COFINA Logo-x3gFxCW0.png",
+      "assets/logo-cofina-blanc-gris-DcSzCT6N.svg",
       "assets/loge_dark-D81Yd0jo.png",
       "assets/logo-groupe-CklXsxQa.svg",
+      "assets/COFINA Logo-x3gFxCW0.png",
       "assets/cofina-signe-nmJjxg7Z.png",
       "assets/27-DtdSnZfm.jpg",
       "assets/11-DdNB8PBf.jpg",
