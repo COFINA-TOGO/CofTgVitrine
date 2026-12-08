@@ -5,7 +5,10 @@ import { RouterLink, useRoute } from 'vue-router'
 import { ChevronDown } from 'lucide-vue-next'
 import api from '../utils/api'
 import ChatBot from '../components/ChatBot.vue'
-import logoGroup from '../assets/logo-groupe.svg'
+import logoCsf from '../assets/filiale-csf.png'
+import logoFerili from '../assets/filiale-ferili.png'
+import logoFinelle from '../assets/filiale-finelle.png'
+import logoLogilis from '../assets/filiale-logilis.png'
 
 
 const mobileMenuOpen = ref(false)
@@ -13,9 +16,9 @@ const simulateursDropdownOpen = ref(false)
 const mobileSimulateursOpen = ref(false)
 const route = useRoute()
 
-const filiales = [
-  { name: 'Groupe COFINA', flag: logoGroup, label: 'G', url: 'https://www.groupecofina.com' },
-  // Entités classées par ordre alphabétique
+// Entités du groupe COFINA, classées par ordre alphabétique.
+// `flag` : drapeau rond ; `logo` : logo de marque affiché en entier ; `label` : initiales de secours.
+const filiales: { name: string; url: string; flag?: string; logo?: string; label?: string }[] = [
   { name: 'COFINA Burkina', flag: 'https://flagcdn.com/w80/bf.png', url: 'https://www.cofinaburkina.com' },
   { name: 'COFINA Congo', flag: 'https://flagcdn.com/w80/cg.png', url: 'https://www.cofinacongo.com' },
   { name: 'COFINA Côte d\'Ivoire', flag: 'https://flagcdn.com/w80/ci.png', url: 'https://www.cofinacotedivoire.com' },
@@ -23,8 +26,11 @@ const filiales = [
   { name: 'COFINA Guinée', flag: 'https://flagcdn.com/w80/gn.png', url: 'https://www.cofinaguinee.com' },
   { name: 'COFINA Mali', flag: 'https://flagcdn.com/w80/ml.png', url: 'https://www.cofinamali.com' },
   { name: 'COFINA Sénégal', flag: 'https://flagcdn.com/w80/sn.png', url: 'https://www.cofinasenegal.com' },
-  { name: 'COFINA Services France', flag: 'https://flagcdn.com/w80/fr.png', url: 'https://www.cofinaservicesfrance.com/' },
   { name: 'COFINA Togo', flag: 'https://flagcdn.com/w80/tg.png', url: 'https://www.cofinatogo.com' },
+  { name: 'CSF – COFINA Services France', logo: logoCsf, label: 'CSF', url: 'https://www.cofinaservicesfrance.com/' },
+  { name: 'FERILI', logo: logoFerili, label: 'FE', url: 'https://www.groupeferili.com/' },
+  { name: 'FIN\'Elle', logo: logoFinelle, label: 'FI', url: 'https://www.fin-elle.com/' },
+  { name: 'LOGILIS', logo: logoLogilis, label: 'LO', url: 'https://www.logilis-ci.com/' },
 ]
 
 // Fermer le dropdown
@@ -72,40 +78,47 @@ onMounted(async () => {
   <div
     v-if="announcement"
     id="annonces"
-    class="flex items-center justify-between px-4 py-1 bg-secondary overflow-hidden"
+    class="flex items-center justify-between px-4 py-1 bg-[#F3F3F3] text-secondary border-b border-gray-200 overflow-hidden"
   >
-    <!-- Annonce défilante -->
-    <div class="flex-1 overflow-hidden">
-      <div class="animate-marquee whitespace-nowrap">
+    <!-- Annonce défilante : part du bord droit et défile jusqu'à sortir entièrement à gauche
+         (padding-left: 100 % du conteneur), durée proportionnelle à la longueur du texte -->
+    <div class="flex-1 overflow-hidden marquee-container">
+      <div
+        class="animate-marquee whitespace-nowrap text-sm font-medium"
+        :style="{ animationDuration: `${Math.max(15, (announcement.content?.length || 0) * 0.18)}s` }"
+      >
         {{ announcement.content }}
       </div>
     </div>
 
-   <div class="flex gap-4 ml-4 text-xl items-center">
+   <div class="flex gap-2 ml-4 items-center shrink-0">
 
     <!-- Facebook -->
-    <a href="https://www.facebook.com/share/1A8AURXRrs/?mibextid=wwXIfr" target="_blank"
-       class="text-[#1877F2] hover:scale-110 transition-transform duration-200">
+    <a href="https://www.facebook.com/share/1A8AURXRrs/?mibextid=wwXIfr" target="_blank" rel="noopener"
+       aria-label="Facebook"
+       class="w-7 h-7 rounded-full bg-[#1877F2] text-white text-sm flex items-center justify-center hover:scale-110 transition-transform duration-200">
         <i class="fab fa-facebook-f"></i>
     </a>
 
     <!-- LinkedIn -->
-    <a href="https://www.linkedin.com/company/101791086/admin/dashboard/" target="_blank"
-       class="text-[#0A66C2] hover:scale-110 transition-transform duration-200">
+    <a href="https://www.linkedin.com/company/101791086/admin/dashboard/" target="_blank" rel="noopener"
+       aria-label="LinkedIn"
+       class="w-7 h-7 rounded-full bg-[#0A66C2] text-white text-sm flex items-center justify-center hover:scale-110 transition-transform duration-200">
         <i class="fab fa-linkedin-in"></i>
     </a>
 
     <!-- WhatsApp -->
-    <a href="https://wa.me/22892686060" target="_blank"
-       class="text-[#25D366] hover:scale-110 transition-transform duration-200">
+    <a href="https://wa.me/22892686060" target="_blank" rel="noopener"
+       aria-label="WhatsApp"
+       class="w-7 h-7 rounded-full bg-[#25D366] text-white text-sm flex items-center justify-center hover:scale-110 transition-transform duration-200">
         <i class="fab fa-whatsapp"></i>
     </a>
 
-    <!-- Image Cofina -->
-    <a href="https://play.google.com/store/apps/details?id=com.smartsolutionomb.app&hl=fr" target="_blank"
-        class="hover:scale-110 transition-transform duration-200 inline-flex items-center gap-2">
-        <img src="../assets/cofina-mobile+.webp" alt="Cofina" class="h-5 w-5 rounded-[30%]">
-        <p class="text-xs">Cofina Mobile+</p>
+    <!-- Application COFINA Mobile+ -->
+    <a href="https://play.google.com/store/apps/details?id=com.smartsolutionomb.app&hl=fr" target="_blank" rel="noopener"
+        class="ml-2 hover:scale-105 transition-transform duration-200 inline-flex items-center gap-1.5 text-secondary">
+        <img src="../assets/cofina-signe.png" alt="COFINA" class="h-5 w-5 object-contain">
+        <span class="text-xs font-semibold whitespace-nowrap">COFINA Mobile+</span>
     </a>
 </div>
 
@@ -116,13 +129,16 @@ onMounted(async () => {
   <div class="bg-primary">
     <div class="mx-auto px-4 lg:px-8">
       <div class="flex items-center justify-between py-3">
-        <!-- Logo : version grise / blanche posée directement sur le rouge Cofina,
-             avec la marge minimale de 1×a autour du logo horizontal (charte graphique p. 5-6) -->
-        <RouterLink class="shrink-0 py-1 pr-4 cursor-pointer" to="/">
+        <!-- Logo officiel en couleurs posé sur une pastille blanche (comme le site COFINA Côte d'Ivoire),
+             avec une marge autour du logo pour respecter la zone de protection de la charte -->
+        <RouterLink
+          class="shrink-0 mr-4 bg-white rounded-xl px-3 py-1.5 shadow-sm cursor-pointer"
+          to="/"
+        >
           <img
-            src="../assets/logo-cofina-blanc-gris.svg"
+            src="../assets/cofina-logo-couleur.png"
             alt="COFINA Togo"
-            class="h-10 lg:h-12 w-auto"
+            class="h-9 lg:h-11 w-auto object-contain"
           />
         </RouterLink>
 
@@ -200,18 +216,11 @@ onMounted(async () => {
 
 
           <RouterLink
-            to="/premium"
+            to="/carrieres"
             class="text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-white hover:text-primary transition-all duration-300"
             active-class="bg-white !text-primary"
           >
-            Espace Premium
-          </RouterLink>
-          <RouterLink
-            to="/marche-financier"
-            class="text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-white hover:text-primary transition-all duration-300"
-            active-class="bg-white !text-primary"
-          >
-            Marché financier
+            Nous rejoindre
           </RouterLink>
 
         </nav>
@@ -322,23 +331,12 @@ onMounted(async () => {
 
 
         <RouterLink
-          to="/premium"
+          to="/carrieres"
           class="block text-white text-sm font-medium py-2 px-4 mb-4 rounded hover:bg-white hover:text-primary transition-all"
           active-class="bg-white !text-primary"
           @click="mobileMenuOpen = false"
         >
-
-          Espace premium
-        </RouterLink>
-
-        <RouterLink
-          to="/marche-financier"
-          class="block text-white text-sm font-medium py-2 px-4 mb-4 rounded hover:bg-white hover:text-primary transition-all"
-          active-class="bg-white !text-primary"
-          @click="mobileMenuOpen = false"
-        >
-
-          Marché financier
+          Nous rejoindre
         </RouterLink>
 
 
@@ -527,7 +525,18 @@ onMounted(async () => {
                       rel="noopener noreferrer"
                       class="text-center shrink-0 px-4 hover:opacity-80 transition-opacity"
                     >
-                        <div class="w-10 h-10 mx-auto mb-2 bg-white rounded-full flex items-center justify-center overflow-hidden">
+                        <!-- Marque du groupe : logo entier, proportions respectées, sur une pastille blanche -->
+                        <div
+                            v-if="filiale.logo"
+                            class="h-10 mx-auto mb-2 bg-white rounded-full px-3 flex items-center justify-center"
+                        >
+                            <img
+                                :src="filiale.logo"
+                                :alt="filiale.name"
+                                class="h-7 w-auto max-w-[84px] object-contain"
+                            />
+                        </div>
+                        <div v-else class="w-10 h-10 mx-auto mb-2 bg-white rounded-full flex items-center justify-center overflow-hidden">
                             <img
                                 v-if="filiale.flag"
                                 :src="filiale.flag"
@@ -538,8 +547,8 @@ onMounted(async () => {
                                 v-else
                                 class="w-7 h-7 rounded-full bg-linear-to-br from-red-600 to-pink-500 flex items-center justify-center"
                             >
-                                <span class="text-white text-xs font-bold">{{ filiale.label }}</span>
-                        </div>
+                                <span class="text-white text-[10px] font-bold">{{ filiale.label }}</span>
+                            </div>
                         </div>
                         <p class="text-[10px] text-gray-400 font-medium whitespace-nowrap">{{ filiale.name }}</p>
                     </a>
@@ -558,15 +567,24 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+/* Le texte part du bord droit du bandeau (padding-left: 100 % de la largeur du conteneur)
+   et défile jusqu'à être entièrement sorti à gauche (-100 % de sa propre largeur, marge comprise) :
+   il s'affiche donc toujours en entier, quelle que soit sa longueur. */
 @keyframes marquee {
-  0% { transform: translateX(100%); }
+  0% { transform: translateX(0); }
   100% { transform: translateX(-100%); }
 }
 
 .animate-marquee {
   display: inline-block;
   white-space: nowrap;
+  padding-left: 100%;
   animation: marquee 30s linear infinite;
+  will-change: transform;
+}
+
+.marquee-container:hover .animate-marquee {
+  animation-play-state: paused;
 }
 
 @keyframes dropdown {

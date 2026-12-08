@@ -1,11 +1,24 @@
 <script setup>
 import { ref, onMounted } from 'vue';
-import {
-  EyeIcon, TargetIcon, StarIcon, CheckCircleIcon, BriefcaseIcon, ShapesIcon
-} from 'lucide-vue-next';
+import { EyeIcon, TargetIcon, StarIcon, CheckCircleIcon, ArrowDownIcon } from 'lucide-vue-next';
 import cofina_logo from '../../assets/cofina_petit_logo.png';
 import heroImage from '../../assets/images/dcom/terrain-quincaillerie.jpg';
 import engagementImage from '../../assets/images/dcom/terrain-agriculteurs.jpg';
+// Images reprises de la page « Notre identité » de cofinacotedivoire.com (wp-content/uploads/2021)
+import visionImage from '../../assets/images/about_images/ci-vision-cofina.jpg';
+import missionImage from '../../assets/images/about_images/ci-nos-missions-cofina.jpg';
+import fauconImage from '../../assets/images/about_images/ci-faucon-pelerin-cofina-embleme.jpg';
+import logoImage from '../../assets/images/about_images/ci-logo-cofina.jpg';
+import cultureImage from '../../assets/images/about_images/ci-culture-dentreprise-cofina.jpg';
+import serviceImage from '../../assets/images/about_images/ci-culture-du-service-cofina.jpg';
+import performanceImage from '../../assets/images/about_images/ci-culture-de-la-performance-cofina.jpg';
+// Photos déjà présentes dans le projet
+import valeursImage from '../../assets/images/about_images/successful-happy-business-team.jpg';
+import emploiImage from '../../assets/images/about_images/people-office-work-day.jpg';
+import genreImage from '../../assets/images/about_images/african-american-business-woman-holding-laptop-standing-by-window.jpg';
+import climatImage from '../../assets/images/accueil/front-view-stacked-coins-with-dirt-plant.jpg';
+import inclusionImage from '../../assets/images/accueil/shallow-focus-woman-with-facemask-holding-pos-machine-market.jpg';
+import societalImage from '../../assets/images/about_images/business-hands-joined-together-teamwork.jpg';
 import ScrollReveal from '@/components/ScrollReveal.vue';
 
 import PanAfricanMap from '@/components/about/PanAfricanMap.vue';
@@ -14,40 +27,51 @@ import PanAfricanMap from '@/components/about/PanAfricanMap.vue';
 const showTimeline = ref(false);
 const timelineRef = ref(null);
 
-// Données
+// Les 4 piliers de l'ADN, illustrés comme sur le site COFINA Côte d'Ivoire
 const pillars = [
-  { title: 'Notre vision', icon: EyeIcon, anchor: '#vision' },
-  { title: 'Notre mission', icon: BriefcaseIcon, anchor: '#vision' },
-  { title: 'Nos symboles', icon: ShapesIcon, anchor: null },
-  { title: 'Nos valeurs', icon: StarIcon, anchor: '#valeurs' },
+  { prefix: 'Notre', title: 'Vision', image: visionImage, anchor: '#vision' },
+  { prefix: 'Notre', title: 'Mission', image: missionImage, anchor: '#mission' },
+  { prefix: 'Nos', title: 'Symboles', image: fauconImage, anchor: '#symboles' },
+  { prefix: 'Nos', title: 'Valeurs', image: valeursImage, anchor: '#valeurs' },
 ];
 
 const values = [
-  { code: '2R', labels: 'Respect - Rigueur' },
-  { code: '2S', labels: 'Service - Simplicité' },
-  { code: '2I', labels: 'Innovation - Intégrité' },
+  { code: '2R', labels: 'Respect & Rigueur', color: 'Gris' },
+  { code: '2S', labels: 'Service & Simplicité', color: 'Blanc' },
+  { code: '2I', labels: 'Innovation & Intégrité', color: 'Rouge' },
+];
+
+const logoMeaning = [
+  { title: '3 couleurs', text: 'Gris, blanc et rouge : nos trois paires de valeurs.' },
+  { title: '3 blocs', text: 'Les 3 zones monétaires où nous évoluons : XOF, XAF et GNF.' },
+  { title: "1 trait d'union", text: 'L’humilité face au succès : aucune réussite n’est acquise.' },
+];
+
+const cultures = [
+  { title: 'La culture du service', image: serviceImage, text: 'Une équipe formée et motivée, avec la satisfaction du client au cœur de notre stratégie.' },
+  { title: 'La culture de la performance', image: performanceImage, text: 'Valoriser chacun dans le respect de l’esprit d’équipe, pour être « The best place to work ».' },
 ];
 
 const keyCommitments = [
-  "Respecter, protéger et défendre la dignité des individus en positionnant les Droits de l'Homme et la lutte contre les inégalités au cœur de la politique RSE.",
-  "Agir contre tous les facteurs d'isolement sociétal et familial consécutifs à la discrimination et la stigmatisation.",
-  "Participer à la préservation des patrimoines environnementaux et culturels locaux."
+  "Placer les Droits de l'Homme et la lutte contre les inégalités au cœur de notre politique RSE.",
+  "Agir contre l'isolement né de la discrimination et de la stigmatisation.",
+  'Préserver les patrimoines environnementaux et culturels locaux.',
 ];
 
 const esPolicy = [
-  { title: 'Conditions de travail', text: 'Améliorer continuellement les conditions de travail de nos collaborateurs, en optimisant leur environnement professionnel et en favorisant leur épanouissement global.' },
-  { title: 'Représentation des femmes', text: 'Accroître la représentation des femmes au sein des instances de direction et des portefeuilles de nos entités financières, tout en contribuant à leur autonomisation.' },
-  { title: 'Inclusion financière et sociale', text: "Promouvoir l'inclusion financière et sociale au sein des communautés desservies par les entités du Groupe COFINA." },
-  { title: 'Résilience et gestion des risques', text: 'Renforcer la résilience de nos clients face aux défis économiques et au changement climatique, tout en améliorant notre capacité à comprendre, surveiller et gérer les risques environnementaux et sociaux au sein de nos opérations.' },
-  { title: 'Responsabilités sociétales', text: 'Encourager nos clients à assumer leurs responsabilités sociétales envers leurs parties prenantes et participer au développement local.' },
+  { title: 'Conditions de travail', text: 'Améliorer l’environnement et l’épanouissement de nos collaborateurs.' },
+  { title: 'Place des femmes', text: 'Plus de femmes dans nos instances de direction et nos portefeuilles.' },
+  { title: 'Inclusion', text: 'Promouvoir l’inclusion financière et sociale dans nos communautés.' },
+  { title: 'Résilience', text: 'Aider nos clients face aux défis économiques et climatiques ; mieux gérer les risques E&S.' },
+  { title: 'Responsabilité', text: 'Encourager nos clients à s’engager pour le développement local.' },
 ];
 
 const impactThemes = [
-  { title: 'Emplois et conditions de travail', text: "Le Groupe COFINA s'engage fermement à combattre le déficit d'emplois garantissant un minimum décent. Nous considérons la création d'emplois comme une thématique clé du développement durable, visant à créer des emplois de qualité avec un minimum décent, la productivité, le bien-être et l'attractivité." },
-  { title: 'Genre', text: "Le Groupe COFINA reconnaît l'importance cruciale de l'égalité des genres. En accord avec notre ambition de devenir le modèle panafricain de la finance inclusive, nous nous engageons à jouer un rôle actif dans la promotion de l'émancipation des femmes et de l'égalité des chances." },
-  { title: 'Changement climatique', text: 'Le changement climatique et ses risques pour les activités entrepreneuriales africaines sont des réalités incontournables. Le Groupe COFINA s\'engage à renforcer la résilience de ses clients face à ces défis.' },
-  { title: 'Inclusion financière', text: "L'accès difficile au financement pour de nombreux entrepreneurs est la raison de la création de COFINA. Notre ambition est de promouvoir l'inclusion financière sur le continent africain chaque jour davantage." },
-  { title: 'Engagement sociétal', text: 'La responsabilité sociétale et la gestion de la performance globale sont cruciales pour passer de « ne pas nuire » à « faire du bien ». Chez COFINA, cet engagement se concrétise quotidiennement par notre proximité avec nos collaborateurs, clients, parties prenantes et communautés locales.', wide: true },
+  { title: 'Emplois et conditions de travail', image: emploiImage, text: 'Créer des emplois de qualité, décents et attractifs.' },
+  { title: 'Genre', image: genreImage, text: 'Promouvoir l’émancipation des femmes et l’égalité des chances.' },
+  { title: 'Changement climatique', image: climatImage, text: 'Renforcer la résilience de nos clients face au climat.' },
+  { title: 'Inclusion financière', image: inclusionImage, text: 'Ouvrir chaque jour davantage l’accès au financement.' },
+  { title: 'Engagement sociétal', image: societalImage, text: 'Passer de « ne pas nuire » à « faire du bien », au plus près des communautés.' },
 ];
 
 const timelineEvents = [
@@ -99,84 +123,154 @@ onMounted(() => {
       </div>
     </section>
 
-    <!-- ===== ADN ===== -->
-    <section class="pt-24 pb-12 px-6 max-w-6xl mx-auto text-center">
-      <ScrollReveal animation="fade-up">
-        <p class="text-xl md:text-2xl font-semibold text-gray-800 max-w-3xl mx-auto mb-10 leading-snug">
-          Notre culture d'entreprise repose sur <span class="text-primary">4 composantes principales</span>,
-          définies comme les 4 piliers de notre ADN :
-        </p>
-      </ScrollReveal>
+    <!-- ===== ADN : 4 piliers illustrés ===== -->
+    <section class="pt-24 pb-12 px-6 max-w-6xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center mb-10">
+        <ScrollReveal animation="fade-left">
+          <p class="text-sm font-bold uppercase tracking-widest text-primary mb-3">Notre identité</p>
+          <h2 class="text-2xl md:text-4xl font-black text-gray-900 leading-tight">
+            Une culture d'entreprise bâtie sur <span class="text-primary">4 piliers</span>
+          </h2>
+          <p class="mt-4 text-base md:text-lg text-gray-600">Un positionnement clair, pour une identité forte.</p>
+        </ScrollReveal>
+        <ScrollReveal animation="fade-right">
+          <div class="rounded-2xl overflow-hidden shadow-xl aspect-4/3">
+            <img :src="cultureImage" alt="Réunion d'équipe COFINA" class="w-full h-full object-cover" loading="lazy" />
+          </div>
+        </ScrollReveal>
+      </div>
 
       <ScrollReveal :stagger="true" :stagger-delay="120" class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
         <button
           v-for="pillar in pillars"
           :key="pillar.title"
           type="button"
-          class="bg-primary text-white px-4 py-8 rounded-2xl flex flex-col items-center justify-center transition-all hover:-translate-y-1 hover:shadow-xl hover:bg-red-700 shadow-md"
-          :class="pillar.anchor ? 'cursor-pointer' : 'cursor-default'"
+          class="group relative aspect-square md:aspect-3/4 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all hover:-translate-y-1 cursor-pointer"
           @click="scrollTo(pillar.anchor)"
         >
-          <component :is="pillar.icon" class="w-10 h-10 mb-3" />
-          <span class="text-base md:text-lg font-bold uppercase tracking-wide">{{ pillar.title }}</span>
+          <img :src="pillar.image" :alt="pillar.title" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
+          <div class="absolute inset-0 bg-linear-to-t from-primary/90 via-primary/30 to-transparent" />
+          <div class="absolute inset-x-0 bottom-0 p-4 text-white text-left">
+            <span class="block text-xs uppercase tracking-widest opacity-80">{{ pillar.prefix }}</span>
+            <span class="flex items-center justify-between text-lg md:text-xl font-black uppercase">
+              {{ pillar.title }}
+              <ArrowDownIcon class="w-5 h-5 transition-transform group-hover:translate-y-1" />
+            </span>
+          </div>
         </button>
       </ScrollReveal>
     </section>
 
-    <!-- ===== VISION / MISSION ===== -->
-    <section id="vision" class="py-12 px-6 max-w-6xl mx-auto grid md:grid-cols-2 gap-10 scroll-mt-28">
-      <ScrollReveal animation="fade-left" class="text-center group">
-        <div class="w-44 h-44 mx-auto rounded-full overflow-hidden border-8 border-white mb-6 shadow-lg transition-transform group-hover:scale-105 duration-500">
-          <img src="../../assets/images/about_images/african-american-business-woman-holding-laptop-standing-by-window.jpg" class="w-full h-full object-cover" alt="Vision" />
+    <!-- ===== VISION ===== -->
+    <section id="vision" class="py-10 md:py-14 px-6 max-w-6xl mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center scroll-mt-28">
+      <ScrollReveal animation="fade-left">
+        <div class="rounded-3xl overflow-hidden shadow-xl aspect-square max-w-md mx-auto md:mx-0">
+          <img :src="visionImage" alt="Notre vision" class="w-full h-full object-cover" loading="lazy" />
         </div>
-        <h2 class="text-2xl md:text-3xl font-black uppercase">Notre <span class="text-primary">vision</span></h2>
-        <div class="flex items-center justify-center my-3">
-          <div class="h-px bg-gray-300 w-12"></div>
-          <EyeIcon class="w-5 h-5 mx-3 text-primary" />
-          <div class="h-px bg-gray-300 w-12"></div>
-        </div>
-        <p class="italic text-gray-700 text-lg font-medium px-4">« Être le modèle panafricain de la finance inclusive »</p>
       </ScrollReveal>
-
-      <ScrollReveal animation="fade-right" class="text-center group">
-        <div class="w-44 h-44 mx-auto rounded-full overflow-hidden border-8 border-white mb-6 shadow-lg transition-transform group-hover:scale-105 duration-500">
-          <img src="../../assets/images/about_images/business-hands-joined-together-teamwork.jpg" class="w-full h-full object-cover" alt="Mission" />
-        </div>
-        <h2 class="text-2xl md:text-3xl font-black uppercase">Notre <span class="text-primary">mission</span></h2>
-        <div class="flex items-center justify-center my-3">
-          <div class="h-px bg-gray-300 w-12"></div>
-          <TargetIcon class="w-5 h-5 mx-3 text-primary" />
-          <div class="h-px bg-gray-300 w-12"></div>
-        </div>
-        <p class="italic text-gray-700 text-lg font-medium px-4">« Créer de la valeur ajoutée pour nos partenaires et participer durablement au développement du continent africain »</p>
+      <ScrollReveal animation="fade-right" class="text-center md:text-left">
+        <EyeIcon class="w-10 h-10 text-primary mx-auto md:mx-0 mb-3" />
+        <h2 class="text-2xl md:text-4xl font-black uppercase">Notre <span class="text-primary">vision</span></h2>
+        <div class="w-16 h-1 bg-primary my-4 mx-auto md:mx-0" />
+        <p class="text-xl md:text-2xl font-semibold italic text-gray-700">« Être le modèle panafricain de la finance inclusive »</p>
       </ScrollReveal>
     </section>
 
+    <!-- ===== MISSION ===== -->
+    <section id="mission" class="bg-white">
+      <div class="py-10 md:py-14 px-6 max-w-6xl mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center scroll-mt-28">
+        <ScrollReveal animation="fade-left" class="text-center md:text-left order-2 md:order-1">
+          <TargetIcon class="w-10 h-10 text-primary mx-auto md:mx-0 mb-3" />
+          <h2 class="text-2xl md:text-4xl font-black uppercase">Notre <span class="text-primary">mission</span></h2>
+          <div class="w-16 h-1 bg-primary my-4 mx-auto md:mx-0" />
+          <p class="text-xl md:text-2xl font-semibold italic text-gray-700">« Créer de la valeur pour nos partenaires et participer durablement au développement de l'Afrique »</p>
+        </ScrollReveal>
+        <ScrollReveal animation="fade-right" class="order-1 md:order-2">
+          <div class="rounded-3xl overflow-hidden shadow-xl aspect-square max-w-md mx-auto md:ml-auto md:mr-0">
+            <img :src="missionImage" alt="Notre mission" class="w-full h-full object-cover" loading="lazy" />
+          </div>
+        </ScrollReveal>
+      </div>
+    </section>
+
+    <!-- ===== SYMBOLES ===== -->
+    <section id="symboles" class="py-12 md:py-16 px-6 max-w-6xl mx-auto scroll-mt-28">
+      <ScrollReveal animation="fade-up" class="text-center mb-10">
+        <h2 class="text-2xl md:text-4xl font-black uppercase">Nos <span class="text-primary">symboles</span></h2>
+        <div class="w-16 h-1 bg-primary mx-auto mt-4" />
+      </ScrollReveal>
+
+      <div class="grid md:grid-cols-2 gap-6 md:gap-8">
+        <!-- L'emblème -->
+        <ScrollReveal animation="fade-left">
+          <article class="h-full bg-white rounded-2xl shadow-md overflow-hidden flex flex-col">
+            <div class="aspect-video md:aspect-4/3 overflow-hidden">
+              <img :src="fauconImage" alt="Le faucon pèlerin, emblème de COFINA" class="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div class="p-6">
+              <p class="text-xs font-bold uppercase tracking-widest text-primary">L'emblème</p>
+              <h3 class="text-xl md:text-2xl font-black mt-1">Le faucon pèlerin</h3>
+              <p class="mt-2 text-gray-600">Ni le plus grand ni le plus fort, mais le plus rapide et le plus agile, avec une vision qui anticipe à plus de 6 km.</p>
+            </div>
+          </article>
+        </ScrollReveal>
+
+        <!-- Le logo -->
+        <ScrollReveal animation="fade-right">
+          <article class="h-full bg-white rounded-2xl shadow-md overflow-hidden flex flex-col">
+            <div class="aspect-video md:aspect-4/3 bg-gray-50 flex items-center justify-center p-6">
+              <img :src="logoImage" alt="Le logo COFINA" class="h-full w-auto object-contain" loading="lazy" />
+            </div>
+            <div class="p-6">
+              <p class="text-xs font-bold uppercase tracking-widest text-primary">Le logo</p>
+              <ul class="mt-3 space-y-3">
+                <li v-for="item in logoMeaning" :key="item.title" class="flex gap-3">
+                  <CheckCircleIcon class="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                  <p class="text-gray-600"><span class="font-bold text-gray-900">{{ item.title }} :</span> {{ item.text }}</p>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </ScrollReveal>
+      </div>
+    </section>
+
     <!-- ===== VALEURS ===== -->
-    <section id="valeurs" class="bg-white py-12 px-6 scroll-mt-28">
+    <section id="valeurs" class="bg-white py-12 md:py-16 px-6 scroll-mt-28">
       <div class="max-w-6xl mx-auto">
-        <div class="text-center mb-10">
-          <h2 class="text-2xl md:text-3xl font-black uppercase">Nos <span class="text-primary">valeurs</span></h2>
-          <div class="flex items-center justify-center mt-2">
-             <div class="h-px bg-gray-300 w-12"></div>
-             <StarIcon class="w-5 h-5 mx-3 text-primary" />
-             <div class="h-px bg-gray-300 w-12"></div>
+        <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+          <ScrollReveal animation="fade-left">
+            <div class="rounded-2xl overflow-hidden shadow-2xl aspect-4/3">
+              <img :src="valeursImage" alt="Équipe COFINA" class="w-full h-full object-cover" loading="lazy" />
+            </div>
+          </ScrollReveal>
+          <div>
+            <ScrollReveal animation="fade-up">
+              <StarIcon class="w-10 h-10 text-primary mb-3" />
+              <h2 class="text-2xl md:text-4xl font-black uppercase">Nos <span class="text-primary">valeurs</span></h2>
+              <p class="mt-2 text-sm font-bold text-gray-500 uppercase tracking-widest">Groupe COFINA : 2R – 2S – 2I</p>
+            </ScrollReveal>
+            <ScrollReveal :stagger="true" :stagger-delay="150" class="mt-6 space-y-4">
+              <div v-for="val in values" :key="val.code" class="flex items-center gap-5 group">
+                <span class="text-4xl md:text-5xl font-black text-primary w-16 md:w-20">{{ val.code }}</span>
+                <div class="h-10 w-0.5 bg-gray-200 group-hover:bg-primary transition-colors" />
+                <span class="text-lg md:text-2xl font-bold text-gray-800">{{ val.labels }}</span>
+              </div>
+            </ScrollReveal>
           </div>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-10 items-center">
-          <ScrollReveal :stagger="true" :stagger-delay="150" class="space-y-6">
-            <h3 class="font-bold text-gray-500 uppercase tracking-widest text-sm">Valeurs du Groupe COFINA : 2R - 2S - 2I</h3>
-            <div v-for="val in values" :key="val.code" class="flex items-center gap-6 group">
-              <span class="text-5xl font-black text-primary w-20 opacity-90 group-hover:opacity-100 transition-opacity">{{ val.code }}</span>
-              <div class="h-12 w-0.5 bg-gray-200 group-hover:bg-primary transition-colors"></div>
-              <span class="text-xl md:text-2xl font-bold text-gray-800">{{ val.labels }}</span>
-            </div>
-          </ScrollReveal>
-          <ScrollReveal animation="fade-right">
-            <div class="rounded-2xl overflow-hidden shadow-2xl rotate-1 hover:rotate-0 transition-transform duration-700">
-              <img src="../../assets/images/about_images/successful-happy-business-team.jpg" alt="Équipe COFINA" />
-            </div>
+        <!-- Cultures du service et de la performance -->
+        <div class="grid md:grid-cols-2 gap-6 mt-12">
+          <ScrollReveal v-for="(culture, i) in cultures" :key="culture.title" animation="fade-up" :delay="i * 120">
+            <article class="group relative h-64 md:h-72 rounded-2xl overflow-hidden shadow-md">
+              <img :src="culture.image" :alt="culture.title" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+              <div class="absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-transparent" />
+              <div class="absolute inset-x-0 bottom-0 p-6 text-white">
+                <h3 class="text-xl font-black">{{ culture.title }}</h3>
+                <p class="mt-1 text-sm md:text-base text-gray-100">{{ culture.text }}</p>
+              </div>
+            </article>
           </ScrollReveal>
         </div>
       </div>
@@ -246,121 +340,85 @@ onMounted(() => {
     </ScrollReveal>
 
     <!-- Présentation -->
-    <section class="max-w-6xl mx-auto py-10 px-6 grid md:grid-cols-2 gap-10 items-center">
+    <section class="max-w-6xl mx-auto py-10 px-6 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
       <ScrollReveal animation="fade-left" :once="false">
-        <div class="rounded-2xl overflow-hidden shadow-2xl">
-          <img :src="engagementImage" alt="Une conseillère COFINA Togo sur le terrain avec des producteurs" class="w-full h-full object-cover" />
+        <div class="rounded-2xl overflow-hidden shadow-2xl aspect-4/3">
+          <img :src="engagementImage" alt="Une conseillère COFINA Togo sur le terrain avec des producteurs" class="w-full h-full object-cover" loading="lazy" />
         </div>
       </ScrollReveal>
       <ScrollReveal animation="fade-right" :once="false">
-        <div class="text-base text-gray-700 leading-relaxed space-y-4">
-          <p class="font-semibold text-gray-900">
-            La démarche RSE du Groupe COFINA s'inscrit dans une optique volontariste qui vise à répondre aux exigences environnementales, sociales (E&S) et de bonne gouvernance vis-à-vis de nos clients, nos partenaires, nos actionnaires, nos collaborateurs et toutes nos parties prenantes.
-          </p>
-          <p>
-            Afin de concrétiser sa mission et les engagements d'impact intrinsèques à son cœur de métier, le Groupe COFINA a adopté une Politique de gestion E&S formalisant son intention d'avoir un impact positif interne et externe et spécifiant ses engagements clés.
-          </p>
-        </div>
+        <h3 class="text-2xl md:text-3xl font-black uppercase mb-4">Une démarche <span class="text-primary">RSE</span> volontaire</h3>
+        <p class="text-base md:text-lg text-gray-700 leading-relaxed">
+          Répondre aux exigences environnementales, sociales (E&S) et de bonne gouvernance envers tous nos partenaires,
+          avec une politique E&S qui formalise notre impact positif, en interne comme en externe.
+        </p>
+        <ul class="mt-6 space-y-3">
+          <li v-for="(commitment, i) in keyCommitments" :key="i" class="flex gap-3">
+            <CheckCircleIcon class="w-5 h-5 text-primary shrink-0 mt-0.5" />
+            <span class="text-gray-700">{{ commitment }}</span>
+          </li>
+        </ul>
       </ScrollReveal>
-    </section>
-
-    <!-- Engagements clés -->
-    <section class="max-w-6xl mx-auto py-10 px-6">
-      <ScrollReveal animation="fade-up" :once="false">
-        <h3 class="text-center text-2xl md:text-3xl font-black mb-8 uppercase">Nos engagements <span class="text-primary">clés</span></h3>
-      </ScrollReveal>
-      <div class="grid md:grid-cols-3 gap-6">
-        <ScrollReveal
-          v-for="(commitment, i) in keyCommitments"
-          :key="i"
-          animation="fade-up"
-          :delay="i * 120"
-          :once="false"
-        >
-          <div class="group h-full bg-white border-l-4 border-primary px-6 py-5 shadow-sm hover:shadow-md transition-shadow rounded-r-xl">
-            <div class="flex items-start gap-4">
-              <CheckCircleIcon class="w-6 h-6 text-primary shrink-0 mt-1 group-hover:scale-110 transition-transform" />
-              <p class="text-base text-gray-700 leading-snug font-medium">{{ commitment }}</p>
-            </div>
-          </div>
-        </ScrollReveal>
-      </div>
     </section>
 
     <!-- Performance globale -->
-    <section class="max-w-6xl mx-auto py-10 px-6">
+    <section class="max-w-6xl mx-auto py-8 px-6">
       <ScrollReveal animation="fade-up" :once="false">
-        <h3 class="text-2xl md:text-3xl font-black mb-4 uppercase text-center">Performance globale <span class="text-primary">interne et externe</span></h3>
-        <p class="text-base text-gray-600 mb-8 text-center font-semibold">L'engagement RSE du Groupe COFINA se manifeste ainsi à travers une double perspective d'impact positif :</p>
+        <h3 class="text-2xl md:text-3xl font-black mb-8 uppercase text-center">Performance globale <span class="text-primary">interne et externe</span></h3>
       </ScrollReveal>
-
       <div class="grid md:grid-cols-2 gap-6">
         <ScrollReveal animation="fade-left" :once="false">
-          <div class="h-full bg-white rounded-2xl shadow-md p-6 space-y-3">
-            <h4 class="text-lg font-bold text-primary flex items-center gap-2">
-              <span class="inline-block w-3 h-3 bg-primary rounded-full"></span> En interne
-            </h4>
-            <p class="text-base text-gray-700 leading-relaxed">
-              Une organisation respectueuse et inclusive, ancrée dans l'égalité des genres, la formation continue, l'emploi de qualité, la préservation de l'environnement, une offre de produits et services qui assurent notre performance sociale.
-            </p>
+          <div class="h-full bg-white rounded-2xl shadow-md p-6 border-t-4 border-primary">
+            <h4 class="text-lg font-bold text-primary mb-2">En interne</h4>
+            <p class="text-gray-700">Une organisation inclusive : égalité des genres, formation continue, emplois de qualité et respect de l'environnement.</p>
           </div>
         </ScrollReveal>
-
         <ScrollReveal animation="fade-right" :once="false">
-          <div class="h-full bg-white rounded-2xl shadow-md p-6 space-y-3">
-            <h4 class="text-lg font-bold text-primary flex items-center gap-2">
-              <span class="inline-block w-3 h-3 bg-primary rounded-full"></span> En externe
-            </h4>
-            <p class="text-base text-gray-700 leading-relaxed">
-              La culture de relations fondées sur l'inclusivité, la protection des clients, l'évaluation de l'impact environnemental et social, la sensibilisation, la coopération avec nos clients, fournisseurs et autres parties prenantes et l'engagement pour le développement local.
-            </p>
+          <div class="h-full bg-white rounded-2xl shadow-md p-6 border-t-4 border-secondary">
+            <h4 class="text-lg font-bold text-secondary mb-2">En externe</h4>
+            <p class="text-gray-700">Protection des clients, évaluation de l'impact E&S, coopération avec nos partenaires et développement local.</p>
           </div>
         </ScrollReveal>
       </div>
     </section>
 
     <!-- Politique E&S -->
-    <section class="max-w-6xl mx-auto py-10 px-6">
+    <section class="max-w-6xl mx-auto py-8 px-6">
       <ScrollReveal animation="fade-up" :once="false">
-        <h3 class="text-2xl md:text-3xl font-black mb-4 uppercase text-center">Politique de gestion <span class="text-primary">E&S</span></h3>
-        <p class="text-base text-gray-600 mb-8 text-center">La politique de gestion E&S du Groupe COFINA comprend 5 engagements clés :</p>
+        <h3 class="text-2xl md:text-3xl font-black mb-8 uppercase text-center">Politique de gestion <span class="text-primary">E&S</span> : 5 engagements</h3>
       </ScrollReveal>
-
-      <div class="space-y-4">
-        <ScrollReveal
-          v-for="(item, i) in esPolicy"
-          :key="item.title"
-          :animation="i % 2 === 0 ? 'fade-left' : 'fade-right'"
-          :once="false"
-        >
-          <div class="bg-white border-l-4 border-primary px-6 py-4 shadow-sm hover:shadow-md transition-shadow rounded-r-xl">
-            <h4 class="font-bold text-gray-900 text-lg mb-1">{{ i + 1 }}. {{ item.title }}</h4>
-            <p class="text-base text-gray-700">{{ item.text }}</p>
-          </div>
-        </ScrollReveal>
-      </div>
+      <ScrollReveal :stagger="true" :stagger-delay="100" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div v-for="(item, i) in esPolicy" :key="item.title" class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow p-5">
+          <span class="inline-flex w-9 h-9 items-center justify-center rounded-full bg-primary text-white font-black">{{ i + 1 }}</span>
+          <h4 class="font-bold text-gray-900 mt-3">{{ item.title }}</h4>
+          <p class="text-sm text-gray-600 mt-1">{{ item.text }}</p>
+        </div>
+      </ScrollReveal>
     </section>
 
     <!-- Thématiques d'impact -->
     <section class="max-w-6xl mx-auto py-10 px-6">
       <ScrollReveal animation="fade-up" :once="false">
-        <h3 class="text-2xl md:text-3xl font-black mb-4 uppercase text-center">Nos 5 thématiques <span class="text-primary">d'impact</span></h3>
-        <p class="text-base text-gray-600 mb-8 text-center">Notre démarche RSE s'articule autour de 3 axes : économique, social et environnemental</p>
+        <h3 class="text-2xl md:text-3xl font-black mb-2 uppercase text-center">Nos 5 thématiques <span class="text-primary">d'impact</span></h3>
+        <p class="text-gray-600 mb-8 text-center">Économique, social et environnemental</p>
       </ScrollReveal>
-
-      <div class="grid md:grid-cols-3 gap-6">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <ScrollReveal
           v-for="(theme, i) in impactThemes"
           :key="theme.title"
           animation="fade-zoom"
           :delay="(i % 3) * 120"
           :once="false"
-          :class="theme.wide ? 'md:col-span-2' : ''"
         >
-          <div class="h-full bg-white p-6 rounded-2xl shadow-md border-t-4 border-primary hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
-            <h4 class="font-bold text-lg text-primary mb-2">{{ theme.title }}</h4>
-            <p class="text-base text-gray-700 leading-relaxed">{{ theme.text }}</p>
-          </div>
+          <article class="group h-full bg-white rounded-2xl shadow-md overflow-hidden hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+            <div class="h-44 md:h-48 overflow-hidden">
+              <img :src="theme.image" :alt="theme.title" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+            </div>
+            <div class="p-5 border-t-4 border-primary">
+              <h4 class="font-bold text-lg text-primary">{{ theme.title }}</h4>
+              <p class="text-gray-700 mt-1">{{ theme.text }}</p>
+            </div>
+          </article>
         </ScrollReveal>
       </div>
     </section>

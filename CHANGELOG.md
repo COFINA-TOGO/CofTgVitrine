@@ -1,0 +1,27 @@
+# Changelog
+
+Toutes les évolutions notables du site vitrine COFINA Togo.
+
+## [1.0.0] - 2026-12-08
+
+Première version numérotée : application des retours « RETOURS SITE WEB TOGO_V2 ».
+
+### Ajouté
+- Accueil : section « Comment devenir client chez COFINA Togo ? » (3 étapes illustrées + bouton Devenir client).
+- Accueil : section d'introduction « Espace Premium » (ouvre l'Espace Premium dans un nouvel onglet ; URL dans `ESPACE_PREMIUM_URL`).
+- Menu : onglet « Nous rejoindre » (vers /carrieres).
+- Pied de page : filiales CSF, FERILI, LOGILIS et FIN'Elle avec leurs logos.
+- Page contact : défilement automatique vers la section agences (`/contact#map`).
+
+### Modifié
+- Bandeau du haut en gris clair, icônes réseaux lisibles, logo COFINA Mobile+ non déformé, texte défilant affiché en entier.
+- Logo officiel en couleurs sur fond blanc dans la barre de menu.
+- Hero : hauteurs adaptées à chaque écran, cadrage qui préserve les visages, texte à gauche avec dégradé ; boutons « Découvrir nos produits » (/services) et « Trouver une agence ».
+- Bannière « Téléchargez COFINA Mobile+ » avec le nouveau texte ; « Un projet en tête ? » placé juste après.
+- FAQ plus compacte (intro à gauche, accordéon à droite).
+- Page Nous connaître : texte allégé, illustrée de photos (Vision, Mission, Symboles, Valeurs), sur le modèle du site COFINA Côte d'Ivoire.
+
+### Retiré
+- Boutons Espace Premium et Marché financier de la barre de menu (routes conservées).
+- Sections « Nous connaître » et bannière « Devenir Cofinois.e » de l'accueil.
+- « Groupe COFINA » de la bande des filiales.
