@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import mobilePersonDefault from  '../../assets/images/accueil/Adobe-Express-file-final.png';
 import ScrollReveal from '../ScrollReveal.vue'
-import { ArrowRight } from 'lucide-vue-next'
 
 defineProps({
   mobilePersonImage: {
@@ -14,7 +13,7 @@ defineProps({
 <template>
   <section class="relative overflow-hidden bg-white">
     <!-- Bannière Cofina Mobile+ : format compact, visuel posé sur le bord bas (pas de coupure flottante) -->
-    <div class="max-w-6xl mx-auto px-4 lg:px-8 pt-12 md:pt-16">
+    <div class="max-w-6xl mx-auto px-4 lg:px-8 py-12 md:py-16">
       <div class="relative bg-primary rounded-3xl overflow-hidden shadow-xl">
         <div class="absolute inset-0 opacity-10 pointer-events-none">
           <div class="absolute -top-24 -left-24 w-72 h-72 bg-white rounded-full blur-3xl" />
@@ -24,11 +23,11 @@ defineProps({
           <ScrollReveal animation="fade-left" :duration="800" class="lg:col-span-3">
             <div class="px-6 py-8 md:px-10 md:py-10">
               <h2 class="text-white text-2xl md:text-3xl font-bold mb-3">
-                Découvrez Cofina Mobile+
+                Téléchargez COFINA Mobile+
               </h2>
 
               <p class="text-white/90 text-sm md:text-base mb-6 leading-relaxed max-w-lg">
-                L’application de banking qui vous permet d’effectuer vos opérations en toute sécurité, où que vous soyez.
+                COFINA Mobile+, notre application web et mobile, vous permet d'accéder à des services utiles pour une gestion optimale de votre compte, 24h/24 7j/7, depuis votre ordinateur, tablette ou smartphone.
               </p>
 
               <!-- Boutons de téléchargement -->
@@ -78,33 +77,5 @@ defineProps({
       </div>
     </div>
 
-    <!-- Bandeau Devenir Cofinois.e -->
-    <div class="relative bg-primary mt-12 md:mt-16 w-full shadow-2xl overflow-hidden">
-      <div class="absolute inset-0 opacity-10">
-        <div class="absolute top-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2" />
-        <div class="absolute bottom-0 left-0 w-96 h-96 bg-white rounded-full blur-3xl transform -translate-x-1/2 translate-y-1/2" />
-      </div>
-
-      <div class="relative z-10 py-12 px-8 md:px-12 lg:px-16">
-        <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
-          <div class="text-center lg:text-left">
-            <h2 class="text-white text-3xl md:text-4xl font-bold mb-3">
-              Devenir Cofinois.e
-            </h2>
-            <p class="text-white/90 text-base md:text-lg">
-              Découvrez nos offres d'emploi ou déposez une candidature spontanée.
-            </p>
-          </div>
-
-          <RouterLink
-            to="/carrieres"
-            class="inline-flex items-center justify-center gap-2 bg-white text-primary px-8 py-3.5 rounded-lg text-base font-bold hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 whitespace-nowrap"
-          >
-            Voir les opportunités
-            <ArrowRight :size="20" />
-          </RouterLink>
-        </div>
-      </div>
-    </div>
   </section>
 </template>

@@ -1,5 +1,6 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, nextTick } from 'vue'
+import { useRoute } from 'vue-router'
 import { Phone, Mail, MapPin, Send, Search } from 'lucide-vue-next'
 import cofina_logo from '../../assets/images/accueil/cofina-signe.png';
 import api from '../../utils/api'
@@ -101,8 +102,20 @@ const fetchAgences = async () => {
   }
 }
 
-onMounted(() => {
+const route = useRoute()
+
+// Lien avec ancre (ex. /contact#map depuis « Trouver une agence ») : le routeur remonte en haut, on défile ici
+const scrollToHash = () => {
+  if (!route.hash) return
+  const el = document.querySelector(route.hash)
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
+onMounted(async () => {
   fetchAgences()
+  await nextTick()
+  // léger délai : laisse le temps au scroll « top: 0 » du routeur et au rendu de la page
+  setTimeout(scrollToHash, 150)
 })
 
 // Informations de contact

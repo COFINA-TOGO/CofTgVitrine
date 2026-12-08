@@ -88,9 +88,9 @@ onUnmounted(() => {
 
 <template>
   <section class="relative bg-gray-50">
-    <!-- Hero Slider Section -->
+    <!-- Hero Slider Section : hauteur adaptée à chaque taille d'écran -->
     <div
-      class="relative h-100 sm:h-125 md:h-137.5 lg:h-162.5 overflow-hidden"
+      class="relative bg-linear-to-br from-secondary via-gray-800 to-black h-[480px] sm:h-[520px] md:h-[560px] lg:h-[620px] xl:h-[680px] overflow-hidden"
       @mouseenter="stopAutoplay"
       @mouseleave="startAutoplay"
     >
@@ -103,46 +103,52 @@ onUnmounted(() => {
             :key="slide.id"
             class="absolute inset-0"
           >
+            <!-- object-position haut de cadre : les visages restent visibles quand l'image est recadrée -->
             <img
               :src="slide.image"
               :alt="slide.alt"
-              loading="eager"
-              class="w-full h-full object-cover object-center"
+              :loading="index === 0 ? 'eager' : 'lazy'"
+              class="w-full h-full object-cover object-[70%_25%] md:object-[center_25%]"
             >
-            <!-- Overlay gradient -->
-            <div class="absolute inset-0 bg-linear-to-b from-black/45 via-black/35 to-black/45" />
+            <!-- Dégradés de lisibilité : bas sur mobile, gauche sur tablette/ordinateur (le centre de l'image reste dégagé) -->
+            <div class="absolute inset-0 bg-linear-to-t from-black/85 via-black/35 to-black/10 md:hidden" />
+            <div class="absolute inset-0 hidden md:block bg-linear-to-r from-black/75 via-black/30 to-transparent" />
+            <div class="absolute inset-x-0 bottom-0 h-1/3 hidden md:block bg-linear-to-t from-black/40 to-transparent" />
           </div>
         </TransitionGroup>
       </div>
 
-      <!-- Contenu du Hero -->
-    <div class="relative z-10 h-full flex items-center">
-        <div class="max-w-350 mx-auto px-2 lg:px-8 w-full">
-            <div class="max-w-4xl mx-auto text-center pt-16">
-                <!-- Titre principal -->
-                <h1 class="text-white font-extrabold text-3xl sm:text-5xl md:text-6xl lg:text-5xl leading-[1.1] tracking-tight animate-fade-in">
-                    {{ slides[currentSlide]?.text || 'Bienvenue chez COFINA Togo' }}
-                </h1>
+      <!-- Contenu du Hero : bloc aligné à gauche, en bas, pour ne pas recouvrir les visages -->
+      <div class="relative z-10 h-full flex items-end">
+        <div class="max-w-350 mx-auto px-5 sm:px-8 lg:px-12 w-full pb-10 sm:pb-12 md:pb-16 lg:pb-20">
+          <div class="max-w-md md:max-w-lg lg:max-w-xl text-left">
+            <span class="block w-12 h-1 bg-primary mb-4 rounded-full" />
+            <!-- Titre principal -->
+            <h1
+              :key="currentSlide"
+              class="text-white font-extrabold text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-tight tracking-tight drop-shadow-lg animate-fade-in"
+            >
+              {{ slides[currentSlide]?.text || 'Bienvenue chez COFINA Togo' }}
+            </h1>
 
-                <!-- Boutons CTA -->
-                <div class="flex flex-col sm:flex-row gap-4 justify-center pt-2 sm:pt-4 md:pt-6 lg:pt-10 animate-fade-in-delay-2">
-                    <router-link
-                    to="/contact#contact-form"
-                    class="inline-flex items-center justify-center bg-primary text-white px-6 py-3 sm:px-8 sm:py-4 rounded-lg text-sm sm:text-base md:text-lg font-bold hover:bg-secondary shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300"
-                    >
-                    Parler à un.e chargé.e d’affaires
-                    </router-link>
-                    <router-link
-                    to="/contact#map"
-                    class="inline-flex items-center justify-center bg-transparent text-white px-6 py-3 sm:px-8 sm:py-4 rounded-lg text-sm sm:text-base md:text-lg font-bold border-2 border-white hover:bg-white hover:text-primary shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300"
-                    >
-                    Trouver une agence
-                    </router-link>
-                </div>
+            <!-- Boutons CTA -->
+            <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-5 md:pt-7 animate-fade-in-delay-2">
+              <router-link
+                to="/services"
+                class="inline-flex items-center justify-center bg-primary text-white px-6 py-3 sm:px-7 sm:py-3.5 rounded-lg text-sm sm:text-base font-bold hover:bg-secondary shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300"
+              >
+                Découvrir nos produits
+              </router-link>
+              <router-link
+                to="/contact#map"
+                class="inline-flex items-center justify-center bg-transparent text-white px-6 py-3 sm:px-7 sm:py-3.5 rounded-lg text-sm sm:text-base font-bold border-2 border-white hover:bg-white hover:text-primary shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300"
+              >
+                Trouver une agence
+              </router-link>
             </div>
+          </div>
         </div>
-    </div>
-
+      </div>
 
       <!-- Indicateurs rectangulaires -->
  <!--      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-3">
