@@ -1,33 +1,25 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
-import image1 from '../../assets/images/accueil/findone.jpg'
-import image2 from '../../assets/images/accueil/front-view-stacked-coins-with-dirt-plant.jpg'
-import image3 from '../../assets/images/accueil/shallow-focus-woman-with-facemask-holding-pos-machine-market.jpg'
-import image4 from '../../assets/images/accueil/businessman-working-laptop.jpg'
+import api from '../../utils/api'
 
 // Images du slider
-const slides = ref([
-  {
-    id: 1,
-    image: image1,
-    alt: 'Cofina Togo - Slide 1',
-  },
-  {
-    id: 2,
-    image: image2,
-    alt: 'Cofina Togo - Slide 2',
-  },
-  {
-    id: 3,
-    image: image3,
-    alt: 'Cofina Togo - Slide 3',
-  },
-  {
-    id: 4,
-    image: image4,
-    alt: 'Cofina Togo - Slide 4',
-  },
-])
+const slides = ref([])
+
+// Charger les slides depuis l'API
+const fetchSlides = async () => {
+  try {
+    const response = await api.get('/sliders?is_published=1')
+    const data = response.data.data || response.data
+    slides.value = data.map(item => ({
+      id: item.id,
+      image: item.slide_path,
+      text: item.text || '',
+      alt: `COFINA Togo - Slide ${item.id}`,
+    })).reverse()
+  } catch (error) {
+    console.error('Erreur lors du chargement des slides', error)
+  }
+}
 
 const currentSlide = ref(0)
 const isTransitioning = ref(false)
@@ -79,8 +71,14 @@ const stopAutoplay = () => {
 }
 
 // Lifecycle hooks
-onMounted(() => {
-  startAutoplay()
+onMounted(async () => {
+  await fetchSlides()
+  if (slides.value.length > 0) {
+    const startId = 5
+    const index = slides.value.findIndex(s => s.id === startId)
+    currentSlide.value = index !== -1 ? index : 0
+    startAutoplay()
+  }
 })
 
 onUnmounted(() => {
@@ -90,9 +88,9 @@ onUnmounted(() => {
 
 <template>
   <section class="relative bg-gray-50">
-    <!-- Hero Slider Section -->
+    <!-- Hero Slider Section : hauteur adaptée à chaque taille d'écran -->
     <div
-      class="relative h-[800px] md:h-[800px] lg:h-[650px] overflow-hidden"
+      class="relative bg-linear-to-br from-secondary via-gray-800 to-black h-[480px] sm:h-[520px] md:h-[560px] lg:h-[620px] xl:h-[680px] overflow-hidden"
       @mouseenter="stopAutoplay"
       @mouseleave="startAutoplay"
     >
@@ -105,54 +103,55 @@ onUnmounted(() => {
             :key="slide.id"
             class="absolute inset-0"
           >
+            <!-- object-position haut de cadre : les visages restent visibles quand l'image est recadrée -->
             <img
               :src="slide.image"
               :alt="slide.alt"
-              class="w-full h-full object-cover object-center"
+              :loading="index === 0 ? 'eager' : 'lazy'"
+              class="w-full h-full object-cover object-[70%_25%] md:object-[center_25%]"
             >
-            <!-- Overlay gradient -->
-            <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/50 to-black/30" />
+            <!-- Dégradés de lisibilité : bas sur mobile, gauche sur tablette/ordinateur (le centre de l'image reste dégagé) -->
+            <div class="absolute inset-0 bg-linear-to-t from-black/85 via-black/35 to-black/10 md:hidden" />
+            <div class="absolute inset-0 hidden md:block bg-linear-to-r from-black/75 via-black/30 to-transparent" />
+            <div class="absolute inset-x-0 bottom-0 h-1/3 hidden md:block bg-linear-to-t from-black/40 to-transparent" />
           </div>
         </TransitionGroup>
       </div>
 
-      <!-- Contenu du Hero -->
-      <div class="relative z-10 h-full flex items-center">
-        <div class="max-w-[1400px] mx-auto px-2 lg:px-8 w-full">
-          <div class="max-w-4xl">
+      <!-- Contenu du Hero : bloc aligné à gauche, en bas, pour ne pas recouvrir les visages -->
+      <div class="relative z-10 h-full flex items-end">
+        <div class="max-w-350 mx-auto px-5 sm:px-8 lg:px-12 w-full pb-10 sm:pb-12 md:pb-16 lg:pb-20">
+          <div class="max-w-md md:max-w-lg lg:max-w-xl text-left">
+            <span class="block w-12 h-1 bg-primary mb-4 rounded-full" />
             <!-- Titre principal -->
-            <h1 class="text-white font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-6xl leading-[1.1] tracking-tight mb-6 animate-fade-in">
-              L'institution de mésofinance au service de votre avenir.
+            <h1
+              :key="currentSlide"
+              class="text-white font-extrabold text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-tight tracking-tight drop-shadow-lg animate-fade-in"
+            >
+              {{ slides[currentSlide]?.text || 'Bienvenue chez COFINA Togo' }}
             </h1>
 
-            <!-- Sous-titre -->
-            <p class="text-white/90 text-lg sm:text-xl md:text-2xl max-w-3xl leading-relaxed mb-10 animate-fade-in-delay">
-              Particuliers, Entrepreneurs et Institutions : découvrez une navigation fluide et des offres anticipées à vos ambitions
-            </p>
-
             <!-- Boutons CTA -->
-            <div class="flex flex-col sm:flex-row gap-4 animate-fade-in-delay-2">
-              <a
-                href="/contact-gestionnaire"
-                class="inline-flex items-center justify-center bg-primary text-white px-8 py-4 rounded-lg text-base md:text-lg font-bold hover:bg-primary-dark shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300"
+            <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-5 md:pt-7 animate-fade-in-delay-2">
+              <router-link
+                to="/services"
+                class="inline-flex items-center justify-center bg-primary text-white px-6 py-3 sm:px-7 sm:py-3.5 rounded-lg text-sm sm:text-base font-bold hover:bg-secondary shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300"
               >
-                Parler à un gestionnaire
-              </a>
-
-              <a
-                href="/trouver-agence"
-                class="inline-flex items-center justify-center bg-transparent text-white px-8 py-4 rounded-lg text-base md:text-lg font-bold border-2 border-white hover:bg-white hover:text-primary shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300"
+                Découvrir nos produits
+              </router-link>
+              <router-link
+                to="/contact#map"
+                class="inline-flex items-center justify-center bg-transparent text-white px-6 py-3 sm:px-7 sm:py-3.5 rounded-lg text-sm sm:text-base font-bold border-2 border-white hover:bg-white hover:text-primary shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300"
               >
                 Trouver une agence
-              </a>
+              </router-link>
             </div>
           </div>
         </div>
       </div>
 
-
       <!-- Indicateurs rectangulaires -->
-      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-3">
+ <!--      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-3">
         <button
           v-for="(slide, index) in slides"
           :key="slide.id"
@@ -164,23 +163,23 @@ onUnmounted(() => {
           ]"
           @click="goToSlide(index)"
         />
-      </div>
+      </div> -->
     </div>
 
     <!-- Section des 3 cartes qui chevauchent le slider (50% sur slider, 50% sur page) -->
-    <div class="relative z-30 -mt-32 md:-mt-36 lg:-mt-15 pb-4 md:pb-4 lg:pb-16">
-      <div class="max-w-[1000px] mx-auto px-4 lg:px-8">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+  <!--   <div class="relative z-30 -mt-24 sm:-mt-28 md:-mt-32 lg:-mt-16 pb-4 md:pb-4 lg:pb-16"> -->
+    <!--   <div class="max-w-250 mx-auto px-4 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6"> -->
           <!-- Carte 1: Nos packs -->
-          <div class="group bg-white rounded-2xl shadow-2xl p-4 sm:p-6 md:p-8 border-b-[6px] md:border-b-[8px] border-primary hover:shadow-3xl hover:-translate-y-2 transition-all duration-300 cursor-pointer flex flex-col h-auto md:h-44">
+         <!--   <div class="group bg-white rounded-2xl shadow-2xl p-4 sm:p-6 md:p-4 lg:p-6 border-b-[6px] md:border-b-8 border-primary hover:shadow-3xl hover:-translate-y-2 transition-all duration-300 cursor-pointer flex flex-col h-auto md:h-44">
             <h3 class="text-gray-900 font-bold mb-2 md:mb-4 text-lg md:text-xl">
               Nos packs
             </h3>
             <p class="text-gray-600 text-xs sm:text-sm md:text-xs mb-auto leading-relaxed">
               Des solutions tout-en-un pour simplifier votre quotidien financier
             </p>
-            <a
-              href="/services"
+            <router-link
+              :to="{ name: 'services', query: { type: 'packs' } }"
               class="inline-flex items-center text-primary text-sm sm:text-base font-bold group-hover:gap-3 gap-2 transition-all duration-300 mt-3 md:mt-4"
             >
               Découvrez nos packs
@@ -197,45 +196,45 @@ onUnmounted(() => {
                   d="M9 5l7 7-7 7"
                 />
               </svg>
-            </a>
+            </router-link>
         </div>
-
+ -->
 
           <!-- Carte 2: Nos crédits & financements -->
-        <div class="group bg-white rounded-2xl shadow-2xl p-4 sm:p-6 md:p-4 border-b-[6px] md:border-b-[8px] border-background hover:shadow-3xl hover:-translate-y-2 transition-all duration-300 cursor-pointer flex flex-col h-auto md:h-44">
+       <!--  <div class="group bg-white rounded-2xl shadow-2xl p-4 sm:p-6 md:p-4 border-b-[6px] md:border-b-8 border-background hover:shadow-3xl hover:-translate-y-2 transition-all duration-300 cursor-pointer flex flex-col h-auto md:h-44">
           <h3 class="text-gray-900 font-bold mb-2 md:mb-4 text-lg md:text-xl">
             Nos crédits & financements
           </h3>
           <p class="text-gray-600 text-xs sm:text-sm md:text-xs mb-auto leading-relaxed">
             Accompagnement financier pour vos projets personnels et professionnels
           </p>
-          <a href="/services" class="inline-flex items-center text-background text-sm sm:text-base font-bold group-hover:gap-3 gap-2 transition-all duration-300 mt-3 md:mt-4">
+          <router-link :to="{ name: 'services', query: { type: 'credits' } }" class="inline-flex items-center text-background text-sm sm:text-base font-bold group-hover:gap-3 gap-2 transition-all duration-300 mt-3 md:mt-4">
             Voir nos offres
             <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
             </svg>
-          </a>
-        </div>
+          </router-link>
+        </div> -->
 
         <!-- Carte 3: CofiPrivilège -->
-        <div class="group bg-gradient-to-br from-gray-900 via-black to-gray-900 rounded-2xl shadow-2xl p-4 sm:p-6 md:p-4 border-b-[6px] md:border-b-[8px] border-yellow-600 hover:shadow-3xl hover:-translate-y-2 transition-all duration-300 cursor-pointer flex flex-col h-auto md:h-44">
+       <!-- <div class="group bg-linear-to-br from-gray-900 via-black to-gray-900 rounded-2xl shadow-2xl p-4 sm:p-6 md:p-4 border-b-[6px] md:border-b-8 border-yellow-600 hover:shadow-3xl hover:-translate-y-2 transition-all duration-300 cursor-pointer flex flex-col h-auto md:h-44">
           <h3 class="text-yellow-500 font-bold mb-2 md:mb-4 text-lg md:text-xl">
             CofiPrivilège
           </h3>
           <p class="text-gray-300 text-xs sm:text-sm md:text-xs mb-auto leading-relaxed">
             Un espace privilégié dédié pour un accompagnement sur mesure
           </p>
-          <a href="/services" class="inline-flex items-center text-yellow-500 text-sm sm:text-base font-bold group-hover:gap-3 gap-2 transition-all duration-300 mt-3 md:mt-4">
+          <router-link :to="{ name: 'services', query: { type: 'epargne' } }" class="inline-flex items-center text-yellow-500 text-sm sm:text-base font-bold group-hover:gap-3 gap-2 transition-all duration-300 mt-3 md:mt-4">
             Accéder au club
             <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
             </svg>
-          </a>
-        </div>
+          </router-link>
+        </div> -->
 
-        </div>
+     <!--    </div>
       </div>
-    </div>
+    </div> -->
   </section>
 </template>
 

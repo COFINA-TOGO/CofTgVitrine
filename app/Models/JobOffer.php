@@ -31,12 +31,15 @@ class JobOffer extends ModelBase
      * @var array<int, string>
      */
     protected $fillable = [
-        // Ajoutez vos colonnes ici
         'user_id',
         'title',
+        'spe_particular',
         'content',
         'summary',
+        'form_link',
         'deadline',
+        'type',
+        'status',
     ];
 
     /**
@@ -109,6 +112,11 @@ class JobOffer extends ModelBase
     | Définissez ici les relations avec d'autres modèles
     |
     */
+
+    public function applicant()
+    {
+        return $this->hasMany(Application::class);
+    }
 
     public function user()
     {

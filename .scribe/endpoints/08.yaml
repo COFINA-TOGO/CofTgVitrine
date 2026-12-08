@@ -1,0 +1,307 @@
+name: PreRegistration
+description: |-
+
+  EndPoints pour gérer les PreRegistration
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/pre_registrations
+    metadata:
+      custom: []
+      groupName: PreRegistration
+      groupDescription: |-
+
+        EndPoints pour gérer les PreRegistration
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Créer un nouveau PreRegistration'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      attribute:
+        custom: []
+        name: attribute
+        description: "L'attribut."
+        required: false
+        example: value
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      attribute: value
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{}'
+        headers: []
+        description: ''
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/pre_registrations
+    metadata:
+      custom: []
+      groupName: PreRegistration
+      groupDescription: |-
+
+        EndPoints pour gérer les PreRegistration
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Affiche les PreRegistration'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters:
+      attribute:
+        custom: []
+        name: attribute
+        description: "Description de l'attribut."
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      with_relation:
+        custom: []
+        name: with_relation
+        description: 'Afficher la relation.'
+        required: false
+        example: 'false'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      paginate:
+        custom: []
+        name: paginate
+        description: 'Utiliser la pagination.'
+        required: false
+        example: 'false'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanQueryParameters:
+      with_relation: 'false'
+      paginate: 'false'
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{}'
+        headers: []
+        description: ''
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/pre_registrations/{id}'
+    metadata:
+      custom: []
+      groupName: PreRegistration
+      groupDescription: |-
+
+        EndPoints pour gérer les PreRegistration
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Affiche un PreRegistration'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'Le PreRegistration.'
+        required: false
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 1
+    queryParameters:
+      with_relation:
+        custom: []
+        name: with_relation
+        description: 'Afficher la relation.'
+        required: false
+        example: 'false'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanQueryParameters:
+      with_relation: 'false'
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{}'
+        headers: []
+        description: ''
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PUT
+    uri: 'api/pre_registrations/{id}'
+    metadata:
+      custom: []
+      groupName: PreRegistration
+      groupDescription: |-
+
+        EndPoints pour gérer les PreRegistration
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Met à jour un PreRegistration'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'Le PreRegistration.'
+        required: false
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      attribute:
+        custom: []
+        name: attribute
+        description: "L'attribut."
+        required: false
+        example: value
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      attribute: value
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{}'
+        headers: []
+        description: ''
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/pre_registrations/{id}'
+    metadata:
+      custom: []
+      groupName: PreRegistration
+      groupDescription: |-
+
+        EndPoints pour gérer les PreRegistration
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Supprime un PreRegistration'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'Le PreRegistration.'
+        required: false
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{}'
+        headers: []
+        description: ''
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
