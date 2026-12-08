@@ -1,59 +1,136 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# CofinaTogoVitrine
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Site vitrine de COFINA Togo : pages publiques de présentation de l'établissement et de ses offres
+(services, simulateurs, carrières, blog, contact) et espace d'administration réservé à l'équipe pour
+publier les contenus. L'application est une SPA Vue 3 servie par Laravel, qui expose aussi l'API
+REST utilisée par l'administration.
 
-## About Laravel
+## Fonctionnalités
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Site public
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Page d'accueil (bannière, solutions, appel à l'action, articles du blog).
+- Pages « À propos », « Services » (packs, épargne et crédit), « Blog », « Carrières » et
+  « Contact ».
+- Simulateur de prêt et simulateur de dépôt à terme (DAT), calculés dans le navigateur.
+- Convertisseur de devises.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Espace d'administration
 
-## Learning Laravel
+- Connexion par e-mail et mot de passe ; sans jeton de connexion, les pages d'administration
+  renvoient vers la page de connexion (garde de navigation dans `resources/js/router/index.js`), et
+  l'API vérifie le jeton Sanctum.
+- Tableau de bord, gestion des offres d'emploi et rédaction d'articles de blog avec un éditeur de
+  texte riche (Quill).
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### API
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+API REST sous `/api` (`routes/api.php`) :
 
-## Laravel Sponsors
+- `POST /api/auth/login` délivre un jeton Laravel Sanctum ; `GET /api/auth/data` et
+  `DELETE /api/auth/logout` l'utilisent ;
+- gestion des utilisateurs (`/api/users`, changement de mot de passe sur
+  `PUT /api/users/update-password`), des articles (`/api/blogs`) et des offres d'emploi
+  (`/api/job_offers`), avec des policies Laravel par ressource (`app/Policies`).
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Stack technique
 
-### Premium Partners
+- **Back-end** : PHP 8.2+, Laravel 12, Laravel Sanctum, `mawena/maravel` (modèles et contrôleurs
+  d'API de base), Scribe (documentation de l'API).
+- **Front-end** : Vue 3, Vue Router, Pinia, Tailwind CSS 4, Vite 7 (`laravel-vite-plugin`),
+  Axios, `@vueup/vue-quill`, icônes `lucide-vue-next`.
+- **Base de données** : toute base supportée par Laravel (configurée dans `.env`) ; les tests
+  utilisent SQLite en mémoire.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Prérequis
 
-## Contributing
+- PHP 8.2 ou plus récent et Composer 2.
+- Node.js et npm (un `pnpm-lock.yaml` est aussi fourni pour pnpm).
+- Une base de données (MySQL, MariaDB, PostgreSQL ou SQLite).
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Installation
 
-## Code of Conduct
+```bash
+git clone git@github.com:COFINA-TOGO/CofinaTogoVitrine.git
+cd CofinaTogoVitrine
+composer install
+cp .env.example .env
+php artisan key:generate
+# renseigner la connexion à la base dans .env, puis :
+php artisan migrate
+npm install
+npm run build
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Le script Composer `composer run setup` enchaîne les mêmes étapes (installation, `.env`, clé,
+migrations, `npm install`, `npm run build`).
 
-## Security Vulnerabilities
+Pour créer un premier compte, `php artisan db:seed` ajoute un utilisateur de test
+(`test@example.com`) via la fabrique `UserFactory`.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Configuration
 
-## License
+Variables principales du fichier `.env` (voir `.env.example`) :
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Variable | Rôle |
+| --- | --- |
+| `APP_NAME`, `APP_ENV`, `APP_KEY`, `APP_DEBUG`, `APP_URL` | Application Laravel |
+| `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | Base de données |
+| `SESSION_DRIVER`, `CACHE_STORE`, `QUEUE_CONNECTION`, `FILESYSTEM_DISK` | Sessions, cache, files d'attente, stockage |
+| `MAIL_MAILER`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME` | Envoi d'e-mails |
+| `VITE_API_URL` | URL de base de l'API appelée par le front (à défaut : `/api`) |
+
+## Utilisation
+
+Développement (serveur Laravel, file d'attente, journaux et Vite en parallèle) :
+
+```bash
+composer run dev
+```
+
+Ou séparément :
+
+```bash
+php artisan serve
+npm run dev
+```
+
+Build de production des assets :
+
+```bash
+npm run build
+```
+
+Toutes les URL non-API sont servies par la vue `welcome` (route « attrape-tout » de
+`routes/web.php`) ; la navigation est ensuite gérée par Vue Router.
+
+La documentation de l'API est générée par Scribe (`php artisan scribe:generate`) et configurée sur
+`/docs` (`config/scribe.php`).
+
+## Structure du projet
+
+```
+app/Http/Controllers/API/   Contrôleurs de l'API (auth, utilisateurs, blog, offres d'emploi…)
+app/Models/                 Modèles Eloquent
+app/Policies/               Règles d'autorisation par ressource
+database/migrations/        Schéma de la base
+routes/api.php              Routes de l'API
+routes/web.php              Route unique qui sert la SPA
+resources/js/               SPA Vue 3 : views/website (site public), views/admin (administration),
+                            components, layouts, router, stores, utils/api.js (client Axios)
+resources/views/            Vue Blade `welcome` qui charge la SPA
+```
+
+## Tests
+
+```bash
+composer test
+# ou
+php artisan test
+```
+
+Les tests PHPUnit (`tests/Feature`, `tests/Unit`) tournent sur SQLite en mémoire (`phpunit.xml`).
+
+## Licence
+
+Aucune licence n'est déclarée dans ce dépôt.
