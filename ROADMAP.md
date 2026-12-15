@@ -2,6 +2,7 @@
 
 ## Versions terminées
 - [x] v1.0.0 (08/12/2026) — retours client V2 : en-tête, menu, accueil réorganisé, Espace Premium, FAQ, page Nous connaître illustrée, filiales.
+- [x] v1.0.1 (15/12/2026) — correctif : URL de l'API du build de production (`/api`).
 
 ## Phase 2 — Contenus à fournir par COFINA
 - [ ] Remplacer les images du slider (admin) par de vraies photos (Adobe Stock), sans images IA.

@@ -2,6 +2,11 @@
 
 Toutes les évolutions notables du site vitrine COFINA Togo.
 
+## [1.0.1] - 2026-12-15
+
+### Corrigé
+- Site en production : le build embarquait `VITE_API_URL=http://localhost:8000/api`, donc aucune donnée ne se chargeait (slider, services, blog, FAQ, offres d'emploi). Assets reconstruits avec `VITE_API_URL=/api`.
+
 ## [1.0.0] - 2026-12-08
 
 Première version numérotée : application des retours « RETOURS SITE WEB TOGO_V2 ».
