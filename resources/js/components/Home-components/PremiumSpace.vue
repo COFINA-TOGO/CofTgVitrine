@@ -28,7 +28,7 @@ const highlights = [
               Espace Premium
             </span>
             <h2 class="text-white text-2xl md:text-3xl lg:text-4xl font-black leading-tight mb-4">
-              Une banque à la hauteur de vos <span class="text-accent">ambitions</span>
+              Un espace à la hauteur de vos <span class="text-accent">ambitions</span>
             </h2>
             <p class="text-white/80 text-sm md:text-base leading-relaxed mb-6 max-w-lg">
               Dirigeants, entrepreneurs, clients patrimoniaux : l'Espace Premium de COFINA Togo vous réserve

@@ -47,7 +47,7 @@ onMounted(() => {
 
     <!-- Hero -->
     <section class="relative h-64 md:h-80 flex items-end overflow-hidden">
-      <img :src="heroImage" :alt="audienceInfo.label" class="absolute inset-0 w-full h-full object-cover object-top" />
+      <img :src="heroImage" :alt="audienceInfo.label" class="absolute inset-0 w-full h-full object-cover" :class="audience === 'entreprises' ? 'object-[center_10%]' : 'object-[center_22%]'" />
       <div class="absolute inset-0 bg-linear-to-r from-black/80 via-black/50 to-transparent" />
       <div class="relative z-10 max-w-6xl mx-auto px-6 pb-10 w-full">
         <nav class="text-white/70 text-sm mb-2 flex flex-wrap gap-1">
@@ -90,7 +90,7 @@ onMounted(() => {
 
       <!-- ===== Niveau 1 : catégories ===== -->
       <template v-else-if="!categoryInfo">
-        <p class="text-gray-700 text-lg mb-8 max-w-2xl">{{ audienceInfo.tagline }}</p>
+        <p class="text-gray-700 text-base md:text-lg mb-8 md:whitespace-nowrap">{{ audienceInfo.tagline }}</p>
 
         <ScrollReveal
           v-if="availableCategories.length"
@@ -155,7 +155,7 @@ onMounted(() => {
             >
               <div class="h-1.5 bg-primary" />
               <div class="p-6 flex flex-col flex-1">
-                <p class="text-xs font-bold uppercase tracking-wider text-primary/70 mb-1">{{ categoryInfo.label }}</p>
+                <p class="text-xs font-bold uppercase tracking-wider text-primary/70 mb-1">{{ categoryInfo.label.replace(/s$/, '') }}</p>
                 <h2 class="text-xl font-black text-gray-900 mb-4">{{ displayName(product.name) }}</h2>
 
                 <ul v-if="advantageLines(product, category!).length" class="space-y-2 mb-6 flex-1">

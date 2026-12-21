@@ -2,6 +2,11 @@
 
 Toutes les évolutions notables du site vitrine COFINA Togo.
 
+## [1.0.2] - 2026-12-21
+
+### Corrigé
+- Retours de Lydia : textes FAQ Espace Premium, titre « Un espace à la hauteur de vos ambitions », un seul numéro sur la page Contact, « Pack » au singulier, phrase d'introduction sur une ligne, photos des bandeaux recadrées (têtes visibles), « Crédit de campagne » (base de données).
+
 ## [1.0.1] - 2026-12-15
 
 ### Corrigé

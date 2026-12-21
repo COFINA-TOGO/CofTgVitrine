@@ -1,6 +1,6 @@
 {
   "node_modules/.pnpm/canvg@3.0.11/node_modules/canvg/lib/index.es.js": {
-    "file": "assets/index.es-Cdif7ogz.js",
+    "file": "assets/index.es-DUNFMx5v.js",
     "name": "index.es",
     "src": "node_modules/.pnpm/canvg@3.0.11/node_modules/canvg/lib/index.es.js",
     "isDynamicEntry": true,
@@ -37,7 +37,7 @@
     "src": "public/images/Ellipse-removebg-preview.png"
   },
   "resources/css/app.css": {
-    "file": "assets/app-CR6hddGt.css",
+    "file": "assets/app-kORcftRZ.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -194,7 +194,7 @@
     "src": "resources/js/assets/images/hero_produits.png"
   },
   "resources/js/main.js": {
-    "file": "assets/main-Cj-ToCiR.js",
+    "file": "assets/main-IzKYRBhr.js",
     "name": "main",
     "src": "resources/js/main.js",
     "isEntry": true,
@@ -204,7 +204,7 @@
       "node_modules/.pnpm/canvg@3.0.11/node_modules/canvg/lib/index.es.js"
     ],
     "css": [
-      "assets/main-DfqIufr1.css"
+      "assets/main-of3V7HTK.css"
     ],
     "assets": [
       "assets/cofina-signe-nmJjxg7Z.png",
