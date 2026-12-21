@@ -22,8 +22,8 @@ const businessAvantages = [
 
 const faqs = ref([
   { q: 'Business Touch est-il réservé aux grandes entreprises ?', a: 'Non, Business Touch s\'adresse aussi bien aux TPE, PME qu\'aux entrepreneurs individuels avec un potentiel de développement.', open: false },
-  { q: 'Y a-t-il des frais supplémentaires pour ce service ?', a: 'L\'adhésion à Business Touch peut nécessiter un dépôt minimum ou des encours spécifiques. Les conditions détaillées sont disponibles en agence.', open: false },
-  { q: 'Comment rejoindre Business Touch ?', a: 'Soumettez votre candidature via le formulaire dédié. Nos conseillers étudient votre dossier dans les 48h et vous recontactent pour finaliser l\'adhésion.', open: false },
+  { q: 'Y a-t-il des frais supplémentaires pour ce service ?', a: 'L\'adhésion à Business Touch ne nécessite aucun frais supplémentaire. L\'espace est réservé aux clients COFINA détenant un encours de dépôt ou de crédit spécifique. Les conditions détaillées sont disponibles en agence.', open: false },
+  { q: 'Comment rejoindre Business Touch ?', a: 'Manifestez votre intérêt auprès de votre chargé d\'affaires ou soumettez votre candidature via le formulaire dédié. Nos conseillers étudient votre dossier dans les 48h et vous recontactent pour finaliser l\'adhésion.', open: false },
   { q: 'Quels types de financements sont accessibles ?', a: 'Business Touch ouvre l\'accès à des lignes de crédit court et moyen terme, des financements de projets, ainsi que des solutions de placement pour votre trésorerie.', open: false },
 ])
 

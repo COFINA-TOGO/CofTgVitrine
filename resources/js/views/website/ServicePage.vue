@@ -21,7 +21,7 @@ const steps = [
 
     <!-- Hero -->
     <section class="relative h-72 md:h-96 flex items-end overflow-hidden">
-      <img :src="heroImage" alt="Commerçants accompagnés par COFINA Togo" class="absolute inset-0 w-full h-full object-cover object-top" />
+      <img :src="heroImage" alt="Commerçants accompagnés par COFINA Togo" class="absolute inset-0 w-full h-full object-cover object-[center_10%]" />
       <div class="absolute inset-0 bg-linear-to-r from-black/80 via-black/50 to-transparent"></div>
       <div class="max-w-6xl mx-auto px-6 relative z-10 pb-20 md:pb-24 w-full">
         <nav class="text-white/70 text-sm mb-2">

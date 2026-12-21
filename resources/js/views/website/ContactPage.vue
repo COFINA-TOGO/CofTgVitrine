@@ -123,7 +123,7 @@ const contactInfo = [
   {
     icon: Phone,
     title: 'Appelez-nous',
-    value: '+228 92 68 60 60 - +228 22 23 68 68',
+    value: '+228 92 68 60 60',
     bgColor: 'bg-primary',
     link: 'tel:+22892686060'
   },
