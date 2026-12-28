@@ -159,14 +159,14 @@ onMounted(async () => {
 
 <template>
   <section class="py-12 md:py-16 bg-gray-50">
-    <div class="max-w-350 mx-auto px-4 lg:px-14">
+    <div class="w-full lg:px-10! px-4 lg:px-14">
 
       <!-- ===================== SOLUTIONS FINANCIÈRES ===================== -->
 
 
       <div class="text-center mb-8 md:mb-10">
-        <h2 class="text-gray-900 text-2xl md:text-3xl font-black uppercase">
-          Nos Produits <span class="text-primary">&amp; Services</span>
+        <h2 class="text-gray-900 text-2xl md:text-3xl font-bold">
+          Nos Produits &amp; Services
         </h2>
         <div class="w-16 h-1 bg-primary mx-auto mt-4" />
       </div>
@@ -206,7 +206,7 @@ onMounted(async () => {
           <div
             v-for="product in activeFinancialProducts"
             :key="product.id"
-            class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 p-4 lg:p-5 border border-gray-100 hover:-translate-y-1 group flex flex-col"
+            class="bg-white rounded-lg shadow-md hover:shadow-xl transition-all duration-300 p-4 lg:p-5 border border-gray-100 hover:-translate-y-1 group flex flex-col"
           >
             <!-- Icône -->
          <!-- Badge épargne -->
@@ -276,7 +276,7 @@ onMounted(async () => {
       <div v-if="isCredit" class="mt-12 mb-16 animate-fade-in">
 
         <!-- Tableau des frais -->
-   <!--      <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden mb-10">
+   <!--      <div class="bg-white rounded-lg shadow-md border border-gray-100 overflow-hidden mb-10">
           <div class="bg-primary px-6 py-4">
             <h3 class="text-white text-lg md:text-xl font-bold text-center">
               {{ creditTitle }}
@@ -309,7 +309,7 @@ onMounted(async () => {
           <div
             v-for="(info, idx) in creditKeyInfos"
             :key="idx"
-            class="bg-white rounded-2xl shadow-md border border-gray-100 p-6 text-center hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+            class="bg-white rounded-lg shadow-md border border-gray-100 p-6 text-center hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
           >
             <div class="w-14 h-14 bg-pink-50 rounded-full flex items-center justify-center mx-auto mb-4">
               <svg v-if="idx === 0" class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -333,7 +333,7 @@ onMounted(async () => {
         <!-- Pénalités & Commissions -->
         <!-- <div class="grid grid-cols-1 md:grid-cols-2 gap-6"> -->
           <!-- Pénalités de retard -->
-   <!--        <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-6">
+   <!--        <div class="bg-white rounded-lg shadow-md border border-gray-100 p-6">
             <div class="flex items-center gap-3 mb-4">
               <div class="w-10 h-10 bg-red-50 rounded-lg flex items-center justify-center">
                 <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -351,7 +351,7 @@ onMounted(async () => {
           </div> -->
 
           <!-- Commissions sur remboursement anticipé -->
-          <!-- <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-6">
+          <!-- <div class="bg-white rounded-lg shadow-md border border-gray-100 p-6">
             <div class="flex items-center gap-3 mb-4">
               <div class="w-10 h-10 bg-orange-50 rounded-lg flex items-center justify-center">
                 <svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -415,7 +415,7 @@ onMounted(async () => {
               v-for="(product, index) in activePackProducts"
               :key="product.id"
               :class="[
-                'bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 p-2 lg:p-6 border-2 hover:-translate-y-1 relative flex flex-col',
+                'bg-white rounded-lg shadow-md hover:shadow-xl transition-all duration-300 p-2 lg:p-6 border-2 hover:-translate-y-1 relative flex flex-col',
                 index === 0 ? 'border-primary' : 'border-gray-200'
               ]"
             > -->

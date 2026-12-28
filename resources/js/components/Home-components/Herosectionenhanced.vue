@@ -74,9 +74,6 @@ const stopAutoplay = () => {
 onMounted(async () => {
   await fetchSlides()
   if (slides.value.length > 0) {
-    const startId = 5
-    const index = slides.value.findIndex(s => s.id === startId)
-    currentSlide.value = index !== -1 ? index : 0
     startAutoplay()
   }
 })
@@ -90,7 +87,7 @@ onUnmounted(() => {
   <section class="relative bg-gray-50">
     <!-- Hero Slider Section : hauteur adaptée à chaque taille d'écran -->
     <div
-      class="relative bg-linear-to-br from-secondary via-gray-800 to-black h-[480px] sm:h-[520px] md:h-[560px] lg:h-[620px] xl:h-[680px] overflow-hidden"
+      class="relative bg-linear-to-br from-secondary via-gray-800 to-black h-[380px] md:h-[440px] lg:h-[500px] 2xl:h-[600px] overflow-hidden"
       @mouseenter="stopAutoplay"
       @mouseleave="startAutoplay"
     >
@@ -120,13 +117,13 @@ onUnmounted(() => {
 
       <!-- Contenu du Hero : bloc aligné à gauche, en bas, pour ne pas recouvrir les visages -->
       <div class="relative z-10 h-full flex items-end">
-        <div class="max-w-350 mx-auto px-5 sm:px-8 lg:px-12 w-full pb-10 sm:pb-12 md:pb-16 lg:pb-20">
+        <div class="px-4 lg:px-10 w-full pb-10 sm:pb-12 md:pb-16 lg:pb-20">
           <div class="max-w-md md:max-w-lg lg:max-w-xl text-left">
             <span class="block w-12 h-1 bg-primary mb-4 rounded-full" />
             <!-- Titre principal -->
             <h1
               :key="currentSlide"
-              class="text-white font-extrabold text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-tight tracking-tight drop-shadow-lg animate-fade-in"
+              class="text-white font-extrabold text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-tight drop-shadow-lg animate-fade-in"
             >
               {{ slides[currentSlide]?.text || 'Bienvenue chez COFINA Togo' }}
             </h1>
@@ -135,13 +132,13 @@ onUnmounted(() => {
             <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-5 md:pt-7 animate-fade-in-delay-2">
               <router-link
                 to="/services"
-                class="inline-flex items-center justify-center bg-primary text-white px-6 py-3 sm:px-7 sm:py-3.5 rounded-lg text-sm sm:text-base font-bold hover:bg-secondary shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300"
+                class="inline-flex items-center justify-center bg-primary text-white px-6 py-3 sm:px-7 sm:py-3.5 rounded-lg text-sm sm:text-base font-bold hover:bg-secondary transition-all duration-300"
               >
                 Découvrir nos produits
               </router-link>
               <router-link
                 to="/contact#map"
-                class="inline-flex items-center justify-center bg-transparent text-white px-6 py-3 sm:px-7 sm:py-3.5 rounded-lg text-sm sm:text-base font-bold border-2 border-white hover:bg-white hover:text-primary shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300"
+                class="inline-flex items-center justify-center bg-transparent text-white px-6 py-3 sm:px-7 sm:py-3.5 rounded-lg text-sm sm:text-base font-bold border-2 border-white hover:bg-white hover:text-primary transition-all duration-300"
               >
                 Trouver une agence
               </router-link>
@@ -150,91 +147,7 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <!-- Indicateurs rectangulaires -->
- <!--      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-3">
-        <button
-          v-for="(slide, index) in slides"
-          :key="slide.id"
-          class="transition-all duration-300"
-          :class="[
-            currentSlide === index
-              ? 'w-12 h-1.5 bg-white'
-              : 'w-8 h-1.5 bg-white/40 hover:bg-white/60'
-          ]"
-          @click="goToSlide(index)"
-        />
-      </div> -->
     </div>
-
-    <!-- Section des 3 cartes qui chevauchent le slider (50% sur slider, 50% sur page) -->
-  <!--   <div class="relative z-30 -mt-24 sm:-mt-28 md:-mt-32 lg:-mt-16 pb-4 md:pb-4 lg:pb-16"> -->
-    <!--   <div class="max-w-250 mx-auto px-4 lg:px-8">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6"> -->
-          <!-- Carte 1: Nos packs -->
-         <!--   <div class="group bg-white rounded-2xl shadow-2xl p-4 sm:p-6 md:p-4 lg:p-6 border-b-[6px] md:border-b-8 border-primary hover:shadow-3xl hover:-translate-y-2 transition-all duration-300 cursor-pointer flex flex-col h-auto md:h-44">
-            <h3 class="text-gray-900 font-bold mb-2 md:mb-4 text-lg md:text-xl">
-              Nos packs
-            </h3>
-            <p class="text-gray-600 text-xs sm:text-sm md:text-xs mb-auto leading-relaxed">
-              Des solutions tout-en-un pour simplifier votre quotidien financier
-            </p>
-            <router-link
-              :to="{ name: 'services', query: { type: 'packs' } }"
-              class="inline-flex items-center text-primary text-sm sm:text-base font-bold group-hover:gap-3 gap-2 transition-all duration-300 mt-3 md:mt-4"
-            >
-              Découvrez nos packs
-              <svg
-                class="w-4 h-4 md:w-5 md:h-5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M9 5l7 7-7 7"
-                />
-              </svg>
-            </router-link>
-        </div>
- -->
-
-          <!-- Carte 2: Nos crédits & financements -->
-       <!--  <div class="group bg-white rounded-2xl shadow-2xl p-4 sm:p-6 md:p-4 border-b-[6px] md:border-b-8 border-background hover:shadow-3xl hover:-translate-y-2 transition-all duration-300 cursor-pointer flex flex-col h-auto md:h-44">
-          <h3 class="text-gray-900 font-bold mb-2 md:mb-4 text-lg md:text-xl">
-            Nos crédits & financements
-          </h3>
-          <p class="text-gray-600 text-xs sm:text-sm md:text-xs mb-auto leading-relaxed">
-            Accompagnement financier pour vos projets personnels et professionnels
-          </p>
-          <router-link :to="{ name: 'services', query: { type: 'credits' } }" class="inline-flex items-center text-background text-sm sm:text-base font-bold group-hover:gap-3 gap-2 transition-all duration-300 mt-3 md:mt-4">
-            Voir nos offres
-            <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-            </svg>
-          </router-link>
-        </div> -->
-
-        <!-- Carte 3: CofiPrivilège -->
-       <!-- <div class="group bg-linear-to-br from-gray-900 via-black to-gray-900 rounded-2xl shadow-2xl p-4 sm:p-6 md:p-4 border-b-[6px] md:border-b-8 border-yellow-600 hover:shadow-3xl hover:-translate-y-2 transition-all duration-300 cursor-pointer flex flex-col h-auto md:h-44">
-          <h3 class="text-yellow-500 font-bold mb-2 md:mb-4 text-lg md:text-xl">
-            CofiPrivilège
-          </h3>
-          <p class="text-gray-300 text-xs sm:text-sm md:text-xs mb-auto leading-relaxed">
-            Un espace privilégié dédié pour un accompagnement sur mesure
-          </p>
-          <router-link :to="{ name: 'services', query: { type: 'epargne' } }" class="inline-flex items-center text-yellow-500 text-sm sm:text-base font-bold group-hover:gap-3 gap-2 transition-all duration-300 mt-3 md:mt-4">
-            Accéder au club
-            <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-            </svg>
-          </router-link>
-        </div> -->
-
-     <!--    </div>
-      </div>
-    </div> -->
   </section>
 </template>
 

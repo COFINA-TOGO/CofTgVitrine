@@ -9,7 +9,7 @@
       </div>
       <div class="container mx-auto px-6 relative z-10">
         <p class="text-white/60 text-xs font-semibold uppercase tracking-widest mb-2">Change</p>
-        <h1 class="text-4xl lg:text-5xl font-black text-white">Convertisseur de devise</h1>
+        <h1 class="text-4xl lg:text-5xl font-bold text-white">Convertisseur de devise</h1>
         <p class="text-white/70 mt-2 text-base">Taux de change mis à jour quotidiennement.</p>
       </div>
     </section>
@@ -19,13 +19,13 @@
       <div class="container mx-auto px-4 lg:px-6 max-w-3xl">
 
         <!-- Chargement -->
-        <div v-if="chargement" class="bg-white rounded-3xl shadow-xl p-16 flex flex-col items-center gap-4">
+        <div v-if="chargement" class="bg-white rounded-lg shadow-xl p-16 flex flex-col items-center gap-4">
           <div class="w-12 h-12 rounded-full border-4 border-gray-100 border-t-primary animate-spin"></div>
           <p class="text-gray-400 text-sm">Chargement des taux…</p>
         </div>
 
         <!-- Erreur -->
-        <div v-else-if="erreur" class="bg-white rounded-3xl shadow-xl p-12 text-center">
+        <div v-else-if="erreur" class="bg-white rounded-lg shadow-xl p-12 text-center">
           <p class="text-gray-500 mb-6 text-sm">{{ erreur }}</p>
           <button @click="chargerTaux" class="bg-primary text-white px-6 py-2.5 rounded-xl text-sm font-bold hover:bg-red-700 transition-colors">
             Réessayer
@@ -33,13 +33,13 @@
         </div>
 
         <!-- Convertisseur -->
-        <div v-else class="bg-white rounded-3xl shadow-xl overflow-hidden">
+        <div v-else class="bg-white rounded-lg shadow-xl overflow-hidden">
           <div class="grid grid-cols-1 lg:grid-cols-5">
 
             <!-- Inputs -->
             <div class="lg:col-span-3 p-8 lg:p-10 space-y-6">
               <div>
-                <h2 class="text-xl font-black text-gray-900">Conversion</h2>
+                <h2 class="text-xl font-bold text-gray-900">Conversion</h2>
                 <p class="text-gray-400 text-xs mt-1">{{ derniereMAJ ? 'Taux du ' + derniereMAJ : '' }}</p>
               </div>
 
@@ -52,7 +52,7 @@
                   min="0"
                   step="0.01"
                   placeholder="0"
-                  class="w-full px-4 py-3 bg-gray-50 rounded-xl text-right text-2xl font-black text-gray-900 outline-none focus:ring-2 focus:ring-primary/30 transition"
+                  class="w-full px-4 py-3 bg-gray-50 rounded-xl text-right text-2xl font-bold text-gray-900 outline-none focus:ring-2 focus:ring-primary/30 transition"
                 />
               </div>
 
@@ -106,7 +106,7 @@
 
               <div>
                 <p class="text-white/60 text-xs uppercase tracking-wide mb-1">Vous avez</p>
-                <p class="text-white text-xl font-black break-all">{{ formatPrice(montant) }} <span class="text-white/50 text-sm font-normal">{{ deviseSource.toUpperCase() }}</span></p>
+                <p class="text-white text-xl font-bold break-all">{{ formatPrice(montant) }} <span class="text-white/50 text-sm font-normal">{{ deviseSource.toUpperCase() }}</span></p>
               </div>
 
               <div class="border-t border-white/15 pt-6">
@@ -114,9 +114,9 @@
                 <p class="text-white text-sm font-bold">1 {{ deviseSource.toUpperCase() }} = {{ formatPrice(tauxConversion) }} {{ deviseCible.toUpperCase() }}</p>
               </div>
 
-              <div class="bg-white/10 rounded-2xl p-6">
+              <div class="bg-white/10 rounded-lg p-6">
                 <p class="text-white/50 text-xs uppercase tracking-widest mb-2">Équivaut à</p>
-                <p class="text-xl font-black text-white leading-none break-all">{{ formatPrice(montantConverti) }}</p>
+                <p class="text-xl font-bold text-white leading-none break-all">{{ formatPrice(montantConverti) }}</p>
                 <p class="text-white/50 text-sm mt-1">{{ deviseCible.toUpperCase() }}</p>
               </div>
             </div>

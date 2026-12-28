@@ -4,12 +4,22 @@
 - [x] v1.0.0 (08/12/2026) — retours client V2 : en-tête, menu, accueil réorganisé, Espace Premium, FAQ, page Nous connaître illustrée, filiales.
 - [x] v1.0.1 (15/12/2026) — correctif : URL de l'API du build de production (`/api`).
 
-## Phase 2 — Contenus à fournir par COFINA
-- [ ] Remplacer les images du slider (admin) par de vraies photos (Adobe Stock), sans images IA.
-- [ ] Corriger le texte de l'annonce défilante dans l'admin (« UMOA », « n° 002 », point final).
-- [ ] Confirmer la réutilisation des illustrations et photos du site COFINA Côte d'Ivoire.
-- [ ] Valider le texte de la section Espace Premium.
+## Phase 2 — Refonte demandée par le Groupe (en cours)
+- [x] Accueil et menu sur le modèle des filiales Côte d'Ivoire et Sénégal (validation sur tmp.cofinatogo.mawena.cloud).
+- [x] Produits accessibles depuis le menu, pages Actualités et FAQ.
+- [x] Images générées par IA remplacées par des photos réelles du projet.
+- [x] Marchés financiers mis en avant sur l'accueil (récupération des cours BRVM réparée).
+- [x] Espace Premium retiré de l'accueil et du menu, lien « Accès Premium ».
+- [x] Rubrique « Nous connaître » réorganisée avec le comité de direction (fiches provisoires).
+- [ ] Validation, puis mise en production : `composer install`, build, `php database/refonte/bannieres.php`, tâche quotidienne `php artisan brvm:scrape`.
 
-## Phase 3 — Espace Premium
-- [ ] Page d'atterrissage Espace Premium sur un sous-domaine (mettre à jour `ESPACE_PREMIUM_URL`).
-- [ ] Intégrer le Marché financier à l'Espace Premium (accès réservé aux membres).
+## Phase 3 — Contenus à fournir par COFINA
+- [ ] CODIR : noms, fonctions et photos (`resources/js/data/codir.ts`).
+- [ ] Photos réelles de la filiale et confirmation des droits sur les photos utilisées (dont celles du site Côte d'Ivoire).
+- [ ] Corriger le texte de l'annonce défilante dans l'admin (« UMOA », « n° 002 », point final).
+
+## Phase 4 — Espace Premium
+- [ ] Sous-domaine réservé aux clients concernés (variable `VITE_PREMIUM_URL`).
+- [ ] Contenu et accès réservé (dont le détail des marchés financiers, à confirmer).
+- [ ] Revoir le design de la page Premium.
+

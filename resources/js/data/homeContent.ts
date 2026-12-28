@@ -27,7 +27,7 @@ export const faqItems: FaqItem[] = [
   {
     question: 'Comment devenir client de COFINA Togo ?',
     answer:
-      'Rendez-vous dans la rubrique « Nos Produits & Services », choisissez l’offre adaptée à votre profil (particulier ou entreprise) et effectuez votre pré-souscription en ligne. Un.e chargé.e d’affaires vous recontacte pour finaliser l’ouverture de votre compte en agence.',
+      'Rendez-vous dans la rubrique « Nos produits », choisissez l’offre adaptée à votre profil (particulier ou entreprise) et effectuez votre pré-souscription en ligne. Un.e chargé.e d’affaires vous recontacte pour finaliser l’ouverture de votre compte en agence.',
   },
   {
     question: 'Quels documents dois-je fournir pour ouvrir un compte ?',
@@ -37,7 +37,7 @@ export const faqItems: FaqItem[] = [
   {
     question: 'Puis-je simuler mon crédit ou mon dépôt à terme avant de me déplacer ?',
     answer:
-      'Oui. Nos simulateurs de crédit et de DAT sont disponibles gratuitement et sans engagement depuis le menu « Simulateurs & convertisseur ».',
+      'Oui. Nos simulateurs de crédit et de DAT sont disponibles gratuitement et sans engagement depuis le menu « Simulateurs ».',
   },
   {
     question: 'Qu’est-ce que l’application Cofina Mobile+ ?',

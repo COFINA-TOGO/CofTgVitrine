@@ -1,9 +1,9 @@
 <script setup>
-import { ref, onMounted } from 'vue';
-import { EyeIcon, TargetIcon, StarIcon, CheckCircleIcon, ArrowDownIcon } from 'lucide-vue-next';
-import cofina_logo from '../../assets/cofina_petit_logo.png';
-import heroImage from '../../assets/images/dcom/terrain-quincaillerie.jpg';
-import engagementImage from '../../assets/images/dcom/terrain-agriculteurs.jpg';
+import { EyeIcon, TargetIcon, StarIcon, CheckCircleIcon, ArrowDownIcon, UserIcon } from 'lucide-vue-next';
+import { codir } from '@/data/codir';
+import { filiales } from '@/data/filiales';
+import heroImage from '../../assets/images/photos/equipe.jpg';
+import engagementImage from '../../assets/images/photos/commercante.jpg';
 // Images reprises de la page « Notre identité » de cofinacotedivoire.com (wp-content/uploads/2021)
 import visionImage from '../../assets/images/about_images/ci-vision-cofina.jpg';
 import missionImage from '../../assets/images/about_images/ci-nos-missions-cofina.jpg';
@@ -24,8 +24,7 @@ import ScrollReveal from '@/components/ScrollReveal.vue';
 import PanAfricanMap from '@/components/about/PanAfricanMap.vue';
 
 // Etats réactifs
-const showTimeline = ref(false);
-const timelineRef = ref(null);
+const showTimeline = true;
 
 // Les 4 piliers de l'ADN, illustrés comme sur le site COFINA Côte d'Ivoire
 const pillars = [
@@ -87,54 +86,49 @@ const scrollTo = (anchor) => {
   document.querySelector(anchor)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
 
-onMounted(() => {
-  // La frise s'anime quand elle entre à l'écran (et se rejoue en y revenant)
-  const observer = new IntersectionObserver(([entry]) => {
-    showTimeline.value = entry.isIntersecting;
-  }, { threshold: 0.3 });
-  if (timelineRef.value) observer.observe(timelineRef.value);
-});
 </script>
 
 <template>
   <div class="bg-gray-50 font-sans text-gray-800 pb-10 overflow-x-hidden">
 
     <!-- ===== HERO ===== -->
-    <section class="relative">
-      <div class="h-80 md:h-120 overflow-hidden">
-        <img
-          :src="heroImage"
-          alt="Une conseillère COFINA Togo accompagne un commerçant"
-          class="w-full h-full object-cover object-center"
-        />
-        <div class="absolute inset-0 bg-linear-to-t from-black/70 via-black/30 to-black/10" />
-      </div>
-      <div class="absolute inset-x-0 bottom-20 md:bottom-24 text-center px-4">
-        <h1 class="text-white text-4xl md:text-6xl font-black uppercase tracking-tight drop-shadow-lg">
-          Nous connaître
-        </h1>
-      </div>
-      <div class="absolute -bottom-14 left-1/2 -translate-x-1/2">
-        <div class="bg-white p-2 rounded-full shadow-xl">
-          <div class="w-28 h-28 md:w-32 md:h-32 rounded-full border-4 border-primary bg-white flex items-center justify-center">
-            <img :src="cofina_logo" alt="Logo COFINA Togo" class="w-16 md:w-20 h-auto">
-          </div>
-        </div>
+    <section class="relative h-64 md:h-80">
+      <img :src="heroImage" alt="" class="absolute inset-0 w-full h-full object-cover object-[center_25%]" />
+      <div class="absolute inset-0 bg-black/55" />
+      <div class="relative h-full flex flex-col justify-end px-4 lg:px-10 py-8 text-white">
+        <h1 class="text-3xl md:text-4xl font-bold">Nous connaître</h1>
+        <p class="mt-2 max-w-2xl">COFINA Togo, filiale du Groupe COFINA, au service des entrepreneurs, des PME et des particuliers.</p>
       </div>
     </section>
 
+    <!-- ===== COMITÉ DE DIRECTION ===== -->
+    <section id="codir" class="px-4 lg:px-10 py-12 bg-white">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900">Comité de direction</h2>
+      <p class="mt-1 text-gray-600">L'équipe qui conduit COFINA Togo.</p>
+      <ul class="mt-8 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4 lg:gap-6">
+        <li v-for="member in codir" :key="member.role">
+          <div class="aspect-3/4 bg-gray-100 rounded-md overflow-hidden flex items-center justify-center">
+            <img v-if="member.photo" :src="member.photo" :alt="member.name" class="w-full h-full object-cover" loading="lazy" />
+            <UserIcon v-else class="w-16 h-16 text-gray-300" />
+          </div>
+          <p class="mt-3 font-bold text-gray-900">{{ member.name || 'Nom à communiquer' }}</p>
+          <p class="text-sm text-primary">{{ member.role }}</p>
+        </li>
+      </ul>
+    </section>
+
     <!-- ===== ADN : 4 piliers illustrés ===== -->
-    <section class="pt-24 pb-12 px-6 max-w-6xl mx-auto">
+    <section class="py-12 px-6 mx-0 w-full lg:px-10!">
       <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center mb-10">
         <ScrollReveal animation="fade-left">
           <p class="text-sm font-bold uppercase tracking-widest text-primary mb-3">Notre identité</p>
-          <h2 class="text-2xl md:text-4xl font-black text-gray-900 leading-tight">
-            Une culture d'entreprise bâtie sur <span class="text-primary">4 piliers</span>
+          <h2 class="text-2xl md:text-4xl font-bold text-gray-900 leading-tight">
+            Une culture d'entreprise bâtie sur 4 piliers
           </h2>
           <p class="mt-4 text-base md:text-lg text-gray-600">Un positionnement clair, pour une identité forte.</p>
         </ScrollReveal>
         <ScrollReveal animation="fade-right">
-          <div class="rounded-2xl overflow-hidden shadow-xl aspect-4/3">
+          <div class="rounded-lg overflow-hidden shadow-xl aspect-4/3">
             <img :src="cultureImage" alt="Réunion d'équipe COFINA" class="w-full h-full object-cover" loading="lazy" />
           </div>
         </ScrollReveal>
@@ -145,14 +139,14 @@ onMounted(() => {
           v-for="pillar in pillars"
           :key="pillar.title"
           type="button"
-          class="group relative aspect-square md:aspect-3/4 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all hover:-translate-y-1 cursor-pointer"
+          class="group relative aspect-square md:aspect-3/4 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all hover:-translate-y-1 cursor-pointer"
           @click="scrollTo(pillar.anchor)"
         >
           <img :src="pillar.image" :alt="pillar.title" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
           <div class="absolute inset-0 bg-linear-to-t from-primary/90 via-primary/30 to-transparent" />
           <div class="absolute inset-x-0 bottom-0 p-4 text-white text-left">
             <span class="block text-xs uppercase tracking-widest opacity-80">{{ pillar.prefix }}</span>
-            <span class="flex items-center justify-between text-lg md:text-xl font-black uppercase">
+            <span class="flex items-center justify-between text-lg md:text-xl font-bold uppercase">
               {{ pillar.title }}
               <ArrowDownIcon class="w-5 h-5 transition-transform group-hover:translate-y-1" />
             </span>
@@ -162,15 +156,15 @@ onMounted(() => {
     </section>
 
     <!-- ===== VISION ===== -->
-    <section id="vision" class="py-10 md:py-14 px-6 max-w-6xl mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center scroll-mt-28">
+    <section id="vision" class="py-10 md:py-14 px-6 mx-0 w-full lg:px-10! grid md:grid-cols-2 gap-8 md:gap-12 items-center scroll-mt-28">
       <ScrollReveal animation="fade-left">
-        <div class="rounded-3xl overflow-hidden shadow-xl aspect-square max-w-md mx-auto md:mx-0">
+        <div class="rounded-lg overflow-hidden shadow-xl aspect-square max-w-md mx-auto md:mx-0">
           <img :src="visionImage" alt="Notre vision" class="w-full h-full object-cover" loading="lazy" />
         </div>
       </ScrollReveal>
       <ScrollReveal animation="fade-right" class="text-center md:text-left">
         <EyeIcon class="w-10 h-10 text-primary mx-auto md:mx-0 mb-3" />
-        <h2 class="text-2xl md:text-4xl font-black uppercase">Notre <span class="text-primary">vision</span></h2>
+        <h2 class="text-2xl md:text-4xl font-bold">Notre vision</h2>
         <div class="w-16 h-1 bg-primary my-4 mx-auto md:mx-0" />
         <p class="text-xl md:text-2xl font-semibold italic text-gray-700">« Être le modèle panafricain de la finance inclusive »</p>
       </ScrollReveal>
@@ -178,15 +172,15 @@ onMounted(() => {
 
     <!-- ===== MISSION ===== -->
     <section id="mission" class="bg-white">
-      <div class="py-10 md:py-14 px-6 max-w-6xl mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center scroll-mt-28">
+      <div class="py-10 md:py-14 px-6 mx-0 w-full lg:px-10! grid md:grid-cols-2 gap-8 md:gap-12 items-center scroll-mt-28">
         <ScrollReveal animation="fade-left" class="text-center md:text-left order-2 md:order-1">
           <TargetIcon class="w-10 h-10 text-primary mx-auto md:mx-0 mb-3" />
-          <h2 class="text-2xl md:text-4xl font-black uppercase">Notre <span class="text-primary">mission</span></h2>
+          <h2 class="text-2xl md:text-4xl font-bold">Notre mission</h2>
           <div class="w-16 h-1 bg-primary my-4 mx-auto md:mx-0" />
           <p class="text-xl md:text-2xl font-semibold italic text-gray-700">« Créer de la valeur pour nos partenaires et participer durablement au développement de l'Afrique »</p>
         </ScrollReveal>
         <ScrollReveal animation="fade-right" class="order-1 md:order-2">
-          <div class="rounded-3xl overflow-hidden shadow-xl aspect-square max-w-md mx-auto md:ml-auto md:mr-0">
+          <div class="rounded-lg overflow-hidden shadow-xl aspect-square max-w-md mx-auto md:ml-auto md:mr-0">
             <img :src="missionImage" alt="Notre mission" class="w-full h-full object-cover" loading="lazy" />
           </div>
         </ScrollReveal>
@@ -194,22 +188,22 @@ onMounted(() => {
     </section>
 
     <!-- ===== SYMBOLES ===== -->
-    <section id="symboles" class="py-12 md:py-16 px-6 max-w-6xl mx-auto scroll-mt-28">
+    <section id="symboles" class="py-12 md:py-16 px-6 mx-0 w-full lg:px-10! scroll-mt-28">
       <ScrollReveal animation="fade-up" class="text-center mb-10">
-        <h2 class="text-2xl md:text-4xl font-black uppercase">Nos <span class="text-primary">symboles</span></h2>
+        <h2 class="text-2xl md:text-4xl font-bold">Nos symboles</h2>
         <div class="w-16 h-1 bg-primary mx-auto mt-4" />
       </ScrollReveal>
 
       <div class="grid md:grid-cols-2 gap-6 md:gap-8">
         <!-- L'emblème -->
         <ScrollReveal animation="fade-left">
-          <article class="h-full bg-white rounded-2xl shadow-md overflow-hidden flex flex-col">
+          <article class="h-full bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
             <div class="aspect-video md:aspect-4/3 overflow-hidden">
               <img :src="fauconImage" alt="Le faucon pèlerin, emblème de COFINA" class="w-full h-full object-cover" loading="lazy" />
             </div>
             <div class="p-6">
               <p class="text-xs font-bold uppercase tracking-widest text-primary">L'emblème</p>
-              <h3 class="text-xl md:text-2xl font-black mt-1">Le faucon pèlerin</h3>
+              <h3 class="text-xl md:text-2xl font-bold mt-1">Le faucon pèlerin</h3>
               <p class="mt-2 text-gray-600">Ni le plus grand ni le plus fort, mais le plus rapide et le plus agile, avec une vision qui anticipe à plus de 6 km.</p>
             </div>
           </article>
@@ -217,7 +211,7 @@ onMounted(() => {
 
         <!-- Le logo -->
         <ScrollReveal animation="fade-right">
-          <article class="h-full bg-white rounded-2xl shadow-md overflow-hidden flex flex-col">
+          <article class="h-full bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
             <div class="aspect-video md:aspect-4/3 bg-gray-50 flex items-center justify-center p-6">
               <img :src="logoImage" alt="Le logo COFINA" class="h-full w-auto object-contain" loading="lazy" />
             </div>
@@ -237,22 +231,22 @@ onMounted(() => {
 
     <!-- ===== VALEURS ===== -->
     <section id="valeurs" class="bg-white py-12 md:py-16 px-6 scroll-mt-28">
-      <div class="max-w-6xl mx-auto">
+      <div class="mx-0 w-full lg:px-10!">
         <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
           <ScrollReveal animation="fade-left">
-            <div class="rounded-2xl overflow-hidden shadow-2xl aspect-4/3">
+            <div class="rounded-lg overflow-hidden shadow-md aspect-4/3">
               <img :src="valeursImage" alt="Équipe COFINA" class="w-full h-full object-cover" loading="lazy" />
             </div>
           </ScrollReveal>
           <div>
             <ScrollReveal animation="fade-up">
               <StarIcon class="w-10 h-10 text-primary mb-3" />
-              <h2 class="text-2xl md:text-4xl font-black uppercase">Nos <span class="text-primary">valeurs</span></h2>
+              <h2 class="text-2xl md:text-4xl font-bold">Nos valeurs</h2>
               <p class="mt-2 text-sm font-bold text-gray-500 uppercase tracking-widest">Groupe COFINA : 2R – 2S – 2I</p>
             </ScrollReveal>
             <ScrollReveal :stagger="true" :stagger-delay="150" class="mt-6 space-y-4">
               <div v-for="val in values" :key="val.code" class="flex items-center gap-5 group">
-                <span class="text-4xl md:text-5xl font-black text-primary w-16 md:w-20">{{ val.code }}</span>
+                <span class="text-4xl md:text-5xl font-bold text-primary w-16 md:w-20">{{ val.code }}</span>
                 <div class="h-10 w-0.5 bg-gray-200 group-hover:bg-primary transition-colors" />
                 <span class="text-lg md:text-2xl font-bold text-gray-800">{{ val.labels }}</span>
               </div>
@@ -263,11 +257,11 @@ onMounted(() => {
         <!-- Cultures du service et de la performance -->
         <div class="grid md:grid-cols-2 gap-6 mt-12">
           <ScrollReveal v-for="(culture, i) in cultures" :key="culture.title" animation="fade-up" :delay="i * 120">
-            <article class="group relative h-64 md:h-72 rounded-2xl overflow-hidden shadow-md">
+            <article class="group relative h-64 md:h-72 rounded-lg overflow-hidden shadow-md">
               <img :src="culture.image" :alt="culture.title" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
               <div class="absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-transparent" />
               <div class="absolute inset-x-0 bottom-0 p-6 text-white">
-                <h3 class="text-xl font-black">{{ culture.title }}</h3>
+                <h3 class="text-xl font-bold">{{ culture.title }}</h3>
                 <p class="mt-1 text-sm md:text-base text-gray-100">{{ culture.text }}</p>
               </div>
             </article>
@@ -277,9 +271,9 @@ onMounted(() => {
     </section>
 
     <!-- ===== NOTRE HISTOIRE ===== -->
-    <section ref="timelineRef" class="py-12 px-6 bg-gray-900 overflow-hidden">
-      <div class="max-w-6xl mx-auto text-center">
-        <h2 class="text-2xl md:text-3xl font-black uppercase text-white mb-10">Notre <span class="text-primary">histoire</span></h2>
+    <section id="histoire" class="py-12 px-6 bg-gray-900 overflow-hidden">
+      <div class="mx-0 w-full lg:px-10! text-center">
+        <h2 class="text-2xl md:text-3xl font-bold text-white mb-10">Notre histoire</h2>
 
         <!-- Desktop : frise horizontale -->
         <div class="relative hidden md:block">
@@ -301,7 +295,7 @@ onMounted(() => {
               <div class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center shadow-lg ring-4 ring-gray-900 transition-transform duration-300 group-hover:scale-110">
                 <StarIcon class="w-5 h-5" />
               </div>
-              <p class="mt-4 text-3xl font-black text-white group-hover:text-primary transition-colors">{{ event.year }}</p>
+              <p class="mt-4 text-3xl font-bold text-white group-hover:text-primary transition-colors">{{ event.year }}</p>
               <p class="mt-2 text-sm font-medium text-gray-300 leading-snug max-w-40">{{ event.text }}</p>
             </div>
           </div>
@@ -317,7 +311,7 @@ onMounted(() => {
             :style="{ transitionDelay: (index * 150) + 'ms' }"
           >
             <span class="absolute -left-3.5 top-1 w-6 h-6 rounded-full bg-primary ring-4 ring-gray-900" />
-            <p class="text-2xl font-black text-white">{{ event.year }}</p>
+            <p class="text-2xl font-bold text-white">{{ event.year }}</p>
             <p class="text-sm text-gray-300">{{ event.text }}</p>
           </li>
         </ol>
@@ -325,7 +319,7 @@ onMounted(() => {
     </section>
 
     <!-- ===== NOS ENGAGEMENTS (RSE) ===== -->
-    <div class="bg-primary py-4 text-center text-white font-black text-xl md:text-2xl uppercase tracking-widest shadow-lg">
+    <div id="engagements" class="bg-primary py-4 text-center text-white font-bold text-xl md:text-2xl uppercase tracking-widest shadow-lg">
       Nos engagements
     </div>
 
@@ -340,14 +334,14 @@ onMounted(() => {
     </ScrollReveal>
 
     <!-- Présentation -->
-    <section class="max-w-6xl mx-auto py-10 px-6 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+    <section class="mx-0 w-full lg:px-10! py-10 px-6 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
       <ScrollReveal animation="fade-left" :once="false">
-        <div class="rounded-2xl overflow-hidden shadow-2xl aspect-4/3">
+        <div class="rounded-lg overflow-hidden shadow-md aspect-4/3">
           <img :src="engagementImage" alt="Une conseillère COFINA Togo sur le terrain avec des producteurs" class="w-full h-full object-cover" loading="lazy" />
         </div>
       </ScrollReveal>
       <ScrollReveal animation="fade-right" :once="false">
-        <h3 class="text-2xl md:text-3xl font-black uppercase mb-4">Une démarche <span class="text-primary">RSE</span> volontaire</h3>
+        <h3 class="text-2xl md:text-3xl font-bold mb-4">Une démarche RSE volontaire</h3>
         <p class="text-base md:text-lg text-gray-700 leading-relaxed">
           Répondre aux exigences environnementales, sociales (E&S) et de bonne gouvernance envers tous nos partenaires,
           avec une politique E&S qui formalise notre impact positif, en interne comme en externe.
@@ -362,19 +356,19 @@ onMounted(() => {
     </section>
 
     <!-- Performance globale -->
-    <section class="max-w-6xl mx-auto py-8 px-6">
+    <section class="mx-0 w-full lg:px-10! py-8 px-6">
       <ScrollReveal animation="fade-up" :once="false">
-        <h3 class="text-2xl md:text-3xl font-black mb-8 uppercase text-center">Performance globale <span class="text-primary">interne et externe</span></h3>
+        <h3 class="text-2xl md:text-3xl font-bold mb-8 text-center">Performance globale interne et externe</h3>
       </ScrollReveal>
       <div class="grid md:grid-cols-2 gap-6">
         <ScrollReveal animation="fade-left" :once="false">
-          <div class="h-full bg-white rounded-2xl shadow-md p-6 border-t-4 border-primary">
+          <div class="h-full bg-white rounded-lg shadow-md p-6 border-t-4 border-primary">
             <h4 class="text-lg font-bold text-primary mb-2">En interne</h4>
             <p class="text-gray-700">Une organisation inclusive : égalité des genres, formation continue, emplois de qualité et respect de l'environnement.</p>
           </div>
         </ScrollReveal>
         <ScrollReveal animation="fade-right" :once="false">
-          <div class="h-full bg-white rounded-2xl shadow-md p-6 border-t-4 border-secondary">
+          <div class="h-full bg-white rounded-lg shadow-md p-6 border-t-4 border-secondary">
             <h4 class="text-lg font-bold text-secondary mb-2">En externe</h4>
             <p class="text-gray-700">Protection des clients, évaluation de l'impact E&S, coopération avec nos partenaires et développement local.</p>
           </div>
@@ -383,13 +377,13 @@ onMounted(() => {
     </section>
 
     <!-- Politique E&S -->
-    <section class="max-w-6xl mx-auto py-8 px-6">
+    <section class="mx-0 w-full lg:px-10! py-8 px-6">
       <ScrollReveal animation="fade-up" :once="false">
-        <h3 class="text-2xl md:text-3xl font-black mb-8 uppercase text-center">Politique de gestion <span class="text-primary">E&S</span> : 5 engagements</h3>
+        <h3 class="text-2xl md:text-3xl font-bold mb-8 text-center">Politique de gestion E&S : 5 engagements</h3>
       </ScrollReveal>
       <ScrollReveal :stagger="true" :stagger-delay="100" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <div v-for="(item, i) in esPolicy" :key="item.title" class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow p-5">
-          <span class="inline-flex w-9 h-9 items-center justify-center rounded-full bg-primary text-white font-black">{{ i + 1 }}</span>
+        <div v-for="(item, i) in esPolicy" :key="item.title" class="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow p-5">
+          <span class="inline-flex w-9 h-9 items-center justify-center rounded-full bg-primary text-white font-bold">{{ i + 1 }}</span>
           <h4 class="font-bold text-gray-900 mt-3">{{ item.title }}</h4>
           <p class="text-sm text-gray-600 mt-1">{{ item.text }}</p>
         </div>
@@ -397,9 +391,9 @@ onMounted(() => {
     </section>
 
     <!-- Thématiques d'impact -->
-    <section class="max-w-6xl mx-auto py-10 px-6">
+    <section class="mx-0 w-full lg:px-10! py-10 px-6">
       <ScrollReveal animation="fade-up" :once="false">
-        <h3 class="text-2xl md:text-3xl font-black mb-2 uppercase text-center">Nos 5 thématiques <span class="text-primary">d'impact</span></h3>
+        <h3 class="text-2xl md:text-3xl font-bold mb-2 text-center">Nos 5 thématiques d'impact</h3>
         <p class="text-gray-600 mb-8 text-center">Économique, social et environnemental</p>
       </ScrollReveal>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -410,7 +404,7 @@ onMounted(() => {
           :delay="(i % 3) * 120"
           :once="false"
         >
-          <article class="group h-full bg-white rounded-2xl shadow-md overflow-hidden hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+          <article class="group h-full bg-white rounded-lg shadow-md overflow-hidden hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
             <div class="h-44 md:h-48 overflow-hidden">
               <img :src="theme.image" :alt="theme.title" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
             </div>
@@ -424,10 +418,11 @@ onMounted(() => {
     </section>
 
     <!-- ===== EMPREINTE PANAFRICAINE ===== -->
+    <div id="reseau">
     <ScrollReveal animation="fade-up">
       <div class="text-center mt-6 mb-4 px-6">
-        <h2 class="text-3xl md:text-4xl font-black text-gray-900 uppercase tracking-tight">
-          Notre empreinte <span class="text-primary">panafricaine</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900">
+          Notre empreinte panafricaine
         </h2>
         <div class="w-24 h-1 bg-primary mx-auto mt-4"></div>
         <p class="text-gray-600 text-base mt-6 max-w-2xl mx-auto">
@@ -437,6 +432,16 @@ onMounted(() => {
       </div>
     </ScrollReveal>
     <PanAfricanMap></PanAfricanMap>
+      <ul class="px-4 lg:px-10 mt-8 grid grid-cols-2 md:grid-cols-4 xl:grid-cols-6 gap-3">
+        <li v-for="filiale in filiales" :key="filiale.name">
+          <a :href="filiale.url" target="_blank" rel="noopener noreferrer" class="h-full flex items-center gap-3 bg-white border border-gray-200 rounded-md p-3 text-sm font-semibold hover:border-primary hover:text-primary">
+            <img v-if="filiale.flag" :src="filiale.flag" alt="" class="w-7 h-7 rounded-full object-cover" />
+            <img v-else :src="filiale.logo" alt="" class="h-6 w-auto max-w-14 object-contain" />
+            {{ filiale.name }}
+          </a>
+        </li>
+      </ul>
+    </div>
 
   </div>
 </template>

@@ -181,7 +181,7 @@ const socialLinks = [
         <div class="w-full h-full" style="background-image: url('/src/assets/images/contact/contact-bg.png'); background-size: cover; background-position: center;"></div>
       </div>
 
-      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-24">
+      <div class="relative z-10 w-full lg:px-10! px-4 sm:px-6 lg:px-24">
         <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
           <!-- Colonne gauche : Informations de contact -->
           <div class="space-y-8 animate-fade-in">
@@ -265,7 +265,7 @@ const socialLinks = [
           </div>
 
           <!-- Colonne droite : Formulaire de contact -->
-          <div id="contact-form" class="bg-white rounded-2xl shadow-2xl p-6 md:p-8 animate-slide-in-right lg:sticky lg:top-8">
+          <div id="contact-form" class="bg-white rounded-lg shadow-md p-6 md:p-8 animate-slide-in-right lg:sticky lg:top-8">
             <div class="text-center mb-6">
               <h2 class="text-gray-900 text-2xl font-bold mb-2">
                 Envoyez-nous un message
@@ -393,7 +393,7 @@ const socialLinks = [
 
     <!-- Section : Carte Google Maps avec agences -->
     <section id="map" class="py-12 md:py-16 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-24">
+      <div class="w-full lg:px-10! px-4 sm:px-6 lg:px-24">
         <div class="mb-8">
           <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
             <div>
@@ -459,7 +459,7 @@ const socialLinks = [
 
 
           <div class="space-y-6">
-            <div class="bg-linear-to-br from-red-50 to-pink-50 border-2 border-red-100 rounded-2xl p-6 shadow-lg">
+            <div class="bg-linear-to-br from-red-50 to-pink-50 border-2 border-red-100 rounded-lg p-6 shadow-lg">
               <div class="flex items-start gap-4 mb-6">
                 <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center shrink-0">
                   <MapPin class="text-white" :size="28" />
@@ -493,7 +493,7 @@ const socialLinks = [
             </div>
 
             <!-- Horaires d'ouverture -->
-            <div class="bg-white border-2 border-gray-100 rounded-2xl p-6 shadow-lg">
+            <div class="bg-white border-2 border-gray-100 rounded-lg p-6 shadow-lg">
               <h4 class="text-gray-900 font-bold text-lg mb-4 flex items-center gap-2">
                 <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -513,7 +513,7 @@ const socialLinks = [
             </div>
 
             <!-- Contact rapide -->
-            <div class="bg-blue-50 border-2 border-blue-100 rounded-2xl p-6">
+            <div class="bg-blue-50 border-2 border-blue-100 rounded-lg p-6">
               <h4 class="text-gray-900 font-bold text-lg mb-3">Contact rapide</h4>
               <p class="text-gray-600 text-sm mb-4">
                 Notre équipe est disponible <span class="font-semibold text-primary">24h/24 et 7j/7</span> pour répondre à vos questions.
@@ -538,7 +538,7 @@ const socialLinks = [
           </div>
 
           <!-- Carte interactive : toutes les agences, nom affiché sur la carte -->
-          <div class="rounded-2xl overflow-hidden shadow-2xl border-4 border-gray-100 min-h-105">
+          <div class="rounded-lg overflow-hidden shadow-md border-4 border-gray-100 min-h-105">
             <AgencyMap
               :agences="agences"
               :selected-id="selectedAgence?.id"

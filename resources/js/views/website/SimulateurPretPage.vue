@@ -9,7 +9,7 @@
       </div>
       <div class="container mx-auto px-6 relative z-10">
         <p class="text-white/60 text-xs font-semibold uppercase tracking-widest mb-2">Crédit</p>
-        <h1 class="text-4xl lg:text-5xl font-black text-white">Simulateur de prêt</h1>
+        <h1 class="text-4xl lg:text-5xl font-bold text-white">Simulateur de prêt</h1>
         <p class="text-white/70 mt-2 text-base max-w-xl">
           Calculez votre échéance mensuelle et visualisez votre tableau d'amortissement.
         </p>
@@ -20,13 +20,13 @@
     <section class="py-16">
       <div class="container mx-auto px-4 lg:px-6 max-w-5xl">
 
-        <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
           <div class="grid grid-cols-1 lg:grid-cols-5">
 
             <!-- Sliders -->
             <div class="lg:col-span-3 p-8 lg:p-12 space-y-10">
               <div>
-                <h2 class="text-2xl font-black text-gray-900">Paramétrez votre crédit</h2>
+                <h2 class="text-2xl font-bold text-gray-900">Paramétrez votre crédit</h2>
                 <p class="text-gray-400 text-sm mt-1">Bougez les curseurs pour simuler en temps réel</p>
               </div>
 
@@ -35,7 +35,7 @@
                 <div class="flex justify-between items-end">
                   <label class="text-xs font-bold text-gray-400 uppercase tracking-widest">Montant du crédit</label>
                   <div class="text-right">
-                    <span class="text-3xl font-black text-gray-900">{{ formatCompact(montant) }}</span>
+                    <span class="text-3xl font-bold text-gray-900">{{ formatCompact(montant) }}</span>
                     <span class="text-gray-400 text-sm ml-1">FCFA</span>
                   </div>
                 </div>
@@ -55,7 +55,7 @@
                 <div class="flex justify-between items-end">
                   <label class="text-xs font-bold text-gray-400 uppercase tracking-widest">Durée de remboursement</label>
                   <div class="text-right">
-                    <span class="text-3xl font-black text-gray-900">{{ duree }}</span>
+                    <span class="text-3xl font-bold text-gray-900">{{ duree }}</span>
                     <span class="text-gray-400 text-sm ml-1">{{ duree > 1 ? 'ans' : 'an' }}</span>
                   </div>
                 </div>
@@ -75,7 +75,7 @@
                 <div class="flex justify-between items-end">
                   <label class="text-xs font-bold text-gray-400 uppercase tracking-widest">Taux annuel</label>
                   <div class="text-right">
-                    <span class="text-3xl font-black text-primary">{{ taux }}%</span>
+                    <span class="text-3xl font-bold text-primary">{{ taux }}%</span>
                   </div>
                 </div>
                 <input
@@ -118,29 +118,29 @@
                 <div class="space-y-6">
                   <div>
                     <p class="text-white/50 text-xs uppercase tracking-wide mb-1">Montant emprunté</p>
-                    <p class="text-white text-xl font-black">{{ formatPrice(montant) }} <span class="text-white/50 text-sm font-normal">FCFA</span></p>
+                    <p class="text-white text-xl font-bold">{{ formatPrice(montant) }} <span class="text-white/50 text-sm font-normal">FCFA</span></p>
                   </div>
 
                   <div class="border-t border-white/15 pt-6">
                     <p class="text-white/50 text-xs uppercase tracking-wide mb-1">Durée</p>
-                    <p class="text-white text-xl font-black">{{ duree }} {{ duree > 1 ? 'ans' : 'an' }} <span class="text-white/50 text-sm font-normal">({{ duree * 12 }} mois)</span></p>
+                    <p class="text-white text-xl font-bold">{{ duree }} {{ duree > 1 ? 'ans' : 'an' }} <span class="text-white/50 text-sm font-normal">({{ duree * 12 }} mois)</span></p>
                   </div>
 
                   <div class="border-t border-white/15 pt-6">
                     <p class="text-white/50 text-xs uppercase tracking-wide mb-1">Taux appliqué</p>
-                    <p class="text-white text-xl font-black">{{ taux }}%</p>
+                    <p class="text-white text-xl font-bold">{{ taux }}%</p>
                   </div>
                 </div>
 
                 <!-- Échéance -->
-                <div class="mt-8 bg-white/10 backdrop-blur rounded-2xl p-6">
+                <div class="mt-8 bg-white/10 backdrop-blur rounded-lg p-6">
                   <p class="text-white/50 text-xs uppercase tracking-widest mb-1">Échéance mensuelle</p>
-                  <p class="text-4xl font-black text-white leading-none">{{ formatPrice(resultats.echeance) }}</p>
+                  <p class="text-4xl font-bold text-white leading-none">{{ formatPrice(resultats.echeance) }}</p>
                   <p class="text-white/50 text-sm mt-1">FCFA / mois</p>
 
                   <div class="border-t border-white/15 mt-5 pt-5">
                     <p class="text-white/40 text-xs uppercase tracking-wide mb-1">Coût total du crédit</p>
-                    <p class="text-white text-2xl font-black">{{ formatPrice(resultats.total) }} <span class="text-white/50 text-sm font-normal">FCFA</span></p>
+                    <p class="text-white text-2xl font-bold">{{ formatPrice(resultats.total) }} <span class="text-white/50 text-sm font-normal">FCFA</span></p>
                   </div>
                 </div>
               </div>
@@ -158,9 +158,9 @@
 
     <!-- Modal Tableau d'amortissement -->
     <div v-if="afficherTableau" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-      <div class="bg-white rounded-2xl max-w-7xl w-full max-h-[90vh] overflow-hidden shadow-2xl">
+      <div class="bg-white rounded-lg max-w-7xl w-full max-h-[90vh] overflow-hidden shadow-md">
         <div class="p-6 border-b flex justify-between items-center">
-          <h2 class="text-xl font-black text-gray-900">Tableau d'amortissement</h2>
+          <h2 class="text-xl font-bold text-gray-900">Tableau d'amortissement</h2>
           <button @click="afficherTableau = false" class="text-gray-400 hover:text-gray-700 transition-colors p-1">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />

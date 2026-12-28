@@ -38,6 +38,8 @@ import BusinessClubMembers from '../views/admin/BusinessClubMembers.vue'
 import ChangePassword from '../views/admin/ChangePassword.vue'
 import NotFoundPage from '../views/website/NotFoundPage.vue'
 import PremiumPage from '../views/website/PremiumPage.vue'
+import NewsPage from '../views/website/NewsPage.vue'
+import FaqPage from '../views/website/FaqPage.vue'
 import FinancialMarketPage from '../views/website/FinancialMarketPage.vue'
 
 
@@ -48,6 +50,11 @@ const router = createRouter({
     scrollBehavior(to, from, savedPosition) {
         if (savedPosition) {
             return savedPosition
+        }
+
+        // Ancres (sous-menus « Nous connaître », agences) : sous l'en-tête fixe
+        if (to.hash) {
+            return { el: to.hash, top: 140, behavior: 'smooth' }
         }
 
         // ⬆️ Scroll en haut à chaque navigation
@@ -92,6 +99,16 @@ const router = createRouter({
                     name: 'blog',
                     component: BlogPage,
                     props: true
+                },
+                {
+                    path: 'actualites',
+                    name: 'news',
+                    component: NewsPage,
+                },
+                {
+                    path: 'faq',
+                    name: 'faq',
+                    component: FaqPage,
                 },
                 {
                     path: 'contact',

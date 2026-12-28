@@ -9,7 +9,7 @@
         <nav class="text-white/70 text-sm mb-2">
           <RouterLink to="/" class="hover:text-white">Accueil</RouterLink> » <span class="text-white">Simulateur de DAT</span>
         </nav>
-        <h1 class="text-4xl lg:text-5xl font-black text-white">Simulateur de <span class="text-primary">DAT</span></h1>
+        <h1 class="text-4xl lg:text-5xl font-bold text-white">Simulateur de DAT</h1>
         <p class="text-white/85 mt-2 text-base md:text-lg max-w-xl">
           Faites fructifier votre épargne avec le Dépôt à Terme, pour une durée minimale de 6 mois.
         </p>
@@ -20,13 +20,13 @@
     <section class="py-12 md:py-16">
       <div class="max-w-5xl mx-auto px-4 lg:px-6">
 
-        <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
           <div class="grid grid-cols-1 lg:grid-cols-5">
 
             <!-- Paramètres -->
             <div class="lg:col-span-3 p-6 md:p-10 space-y-8">
               <div>
-                <h2 class="text-2xl font-black text-gray-900">Paramétrez votre dépôt</h2>
+                <h2 class="text-2xl font-bold text-gray-900">Paramétrez votre dépôt</h2>
                 <p class="text-gray-500 text-sm mt-1">Les résultats se mettent à jour en temps réel.</p>
               </div>
 
@@ -38,7 +38,7 @@
                     id="dat-montant"
                     :value="formatPrice(montant)"
                     inputmode="numeric"
-                    class="w-full pl-4 pr-20 py-4 rounded-xl border-2 border-gray-200 focus:border-primary focus:outline-none text-2xl font-black text-gray-900"
+                    class="w-full pl-4 pr-20 py-4 rounded-xl border-2 border-gray-200 focus:border-primary focus:outline-none text-2xl font-bold text-gray-900"
                     @input="onMontantInput"
                     @blur="clampMontant"
                   />
@@ -77,7 +77,7 @@
               <div class="space-y-3">
                 <div class="flex justify-between items-end">
                   <p class="text-sm font-bold text-gray-700">Taux annuel indicatif</p>
-                  <span class="text-2xl font-black text-primary">{{ taux.toLocaleString('fr-FR') }} %</span>
+                  <span class="text-2xl font-bold text-primary">{{ taux.toLocaleString('fr-FR') }} %</span>
                 </div>
                 <input
                   type="range" v-model.number="taux"
@@ -100,21 +100,21 @@
               <dl class="grid grid-cols-2 gap-4">
                 <div class="bg-white/10 rounded-xl p-4">
                   <dt class="text-white/70 text-xs uppercase tracking-wide mb-1">Montant</dt>
-                  <dd class="text-white text-lg font-black">{{ formatPrice(montant) }}</dd>
+                  <dd class="text-white text-lg font-bold">{{ formatPrice(montant) }}</dd>
                 </div>
                 <div class="bg-white/10 rounded-xl p-4">
                   <dt class="text-white/70 text-xs uppercase tracking-wide mb-1">Taux</dt>
-                  <dd class="text-white text-lg font-black">{{ taux.toLocaleString('fr-FR') }} %</dd>
+                  <dd class="text-white text-lg font-bold">{{ taux.toLocaleString('fr-FR') }} %</dd>
                 </div>
                 <div class="bg-white/10 rounded-xl p-4 col-span-2">
                   <dt class="text-white/70 text-xs uppercase tracking-wide mb-1">Intérêts</dt>
-                  <dd class="text-white text-lg font-black">+ {{ formatPrice(calculs.interet) }} FCFA</dd>
+                  <dd class="text-white text-lg font-bold">+ {{ formatPrice(calculs.interet) }} FCFA</dd>
                 </div>
               </dl>
 
-              <div class="mt-6 bg-white rounded-2xl p-6 shadow-lg">
+              <div class="mt-6 bg-white rounded-lg p-6 shadow-lg">
                 <p class="text-gray-500 text-xs uppercase tracking-widest mb-2">Vous percevrez</p>
-                <p class="text-3xl md:text-4xl font-black text-gray-900 leading-none">{{ formatPrice(calculs.total) }}</p>
+                <p class="text-3xl md:text-4xl font-bold text-gray-900 leading-none">{{ formatPrice(calculs.total) }}</p>
                 <p class="text-gray-500 text-sm mt-1">FCFA après {{ dureeMois }} mois</p>
               </div>
 
@@ -144,11 +144,11 @@
 
         <!-- Autres outils -->
         <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <RouterLink to="/simulateurs" class="group bg-white rounded-2xl shadow-md p-5 flex items-center justify-between hover:shadow-xl transition-all">
+          <RouterLink to="/simulateurs" class="group bg-white rounded-lg shadow-md p-5 flex items-center justify-between hover:shadow-xl transition-all">
             <span class="font-bold text-gray-900">Simuler un crédit</span>
             <span class="text-primary font-bold group-hover:translate-x-1 transition-transform">→</span>
           </RouterLink>
-          <RouterLink to="/services" class="group bg-white rounded-2xl shadow-md p-5 flex items-center justify-between hover:shadow-xl transition-all">
+          <RouterLink to="/services" class="group bg-white rounded-lg shadow-md p-5 flex items-center justify-between hover:shadow-xl transition-all">
             <span class="font-bold text-gray-900">Devenir client</span>
             <span class="text-primary font-bold group-hover:translate-x-1 transition-transform">→</span>
           </RouterLink>

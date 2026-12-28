@@ -12,12 +12,12 @@ const toggle = (index: number) => {
 
 <template>
   <section id="faq" class="bg-gray-50 py-10 md:py-14">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mx-0 w-full lg:px-10! px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-12 items-start">
         <!-- Intro : à gauche sur grand écran, au-dessus sur mobile -->
         <div class="lg:sticky lg:top-28 text-center lg:text-left">
-          <h2 class="text-gray-900 text-xl md:text-2xl font-black uppercase">
-            Foire aux <span class="text-primary">questions</span>
+          <h2 class="text-gray-900 text-xl md:text-2xl font-bold">
+            Foire aux questions
           </h2>
           <div class="w-12 h-1 bg-primary mx-auto lg:mx-0 mt-3 mb-3" />
           <p class="text-gray-600 text-sm leading-relaxed">

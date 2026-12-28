@@ -2,6 +2,17 @@
 
 Toutes les évolutions notables du site vitrine COFINA Togo.
 
+## [Non publié] — refonte en attente de validation
+### Modifié
+- Accueil, en-tête, menu et pied de page refaits sur le modèle des filiales Côte d'Ivoire et Sénégal.
+- « Nous connaître » : comité de direction, sous-menus, réseau du Groupe. Titres plus sobres, animations retirées.
+### Ajouté
+- Pages Actualités et FAQ, bloc Marchés financiers sur l'accueil.
+### Corrigé
+- Récupération des cours BRVM (bibliothèque manquante), lien LinkedIn.
+### Retiré
+- Visuels générés par IA, section Espace Premium de l'accueil.
+
 ## [1.0.2] - 2026-12-21
 
 ### Corrigé

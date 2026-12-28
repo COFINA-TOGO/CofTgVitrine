@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import mobilePersonDefault from  '../../assets/images/accueil/Adobe-Express-file-final.png';
+import mobilePersonDefault from  '../../assets/images/photos/conseil.jpg';
 import ScrollReveal from '../ScrollReveal.vue'
 
 defineProps({
@@ -13,8 +13,8 @@ defineProps({
 <template>
   <section class="relative overflow-hidden bg-white">
     <!-- Bannière Cofina Mobile+ : format compact, visuel posé sur le bord bas (pas de coupure flottante) -->
-    <div class="max-w-6xl mx-auto px-4 lg:px-8 py-12 md:py-16">
-      <div class="relative bg-primary rounded-3xl overflow-hidden shadow-xl">
+    <div class="mx-0 w-full lg:px-10! px-4 lg:px-8 py-12 md:py-16">
+      <div class="relative bg-primary rounded-lg overflow-hidden shadow-xl">
         <div class="absolute inset-0 opacity-10 pointer-events-none">
           <div class="absolute -top-24 -left-24 w-72 h-72 bg-white rounded-full blur-3xl" />
         </div>
@@ -66,11 +66,11 @@ defineProps({
           </ScrollReveal>
 
           <!-- Visuel : collé au bas de la bannière -->
-          <ScrollReveal animation="fade-right" :duration="900" :delay="150" class="hidden lg:block lg:col-span-2 self-end">
+          <ScrollReveal animation="fade-right" :duration="900" :delay="150" class="hidden lg:block lg:col-span-2 self-stretch">
             <img
               :src="mobilePersonImage"
               alt="Application Cofina Mobile+"
-              class="block w-full max-h-72 object-contain object-bottom"
+              class="block w-full h-72 object-cover object-center"
             >
           </ScrollReveal>
         </div>

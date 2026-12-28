@@ -73,7 +73,7 @@ const prevSlide = () => {
 
 <template>
   <section class="py-6 md:py-8 bg-gray-50 overflow-x-hidden">
-    <div class="max-w-350 mx-auto px-4 lg:px-8">
+    <div class="w-full lg:px-10! px-4 lg:px-8">
       <!-- Titre de la section -->
       <div class="text-center mb-12">
         <h2 class="text-gray-900 text-3xl md:text-4xl font-bold">
@@ -168,7 +168,7 @@ const prevSlide = () => {
     </div>
 
     <!-- Bandeau rouge : Devenir Cofinois -->
-     <!--  <div class="relative bg-gradient-to-r from-primary to-accent w-full shadow-2xl overflow-hidden"> -->
+     <!--  <div class="relative bg-gradient-to-r from-primary to-accent w-full shadow-md overflow-hidden"> -->
         <!-- Motif décoratif en arrière-plan -->
       <!--   <div class="absolute inset-0 opacity-10">
           <div class="absolute top-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2" />

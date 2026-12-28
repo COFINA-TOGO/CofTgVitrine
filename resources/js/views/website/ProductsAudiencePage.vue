@@ -7,8 +7,8 @@ import {
   useCatalog, audiences, categories, advantageLines, displayName,
   type AudienceSlug, type CategorySlug,
 } from '@/composables/useCatalog'
-import heroParticuliers from '../../assets/images/dcom/terrain-commercante-pagnes.jpg'
-import heroEntreprises from '../../assets/images/dcom/terrain-quincaillerie.jpg'
+import heroParticuliers from '../../assets/images/photos/accueil-client.jpg'
+import heroEntreprises from '../../assets/images/photos/commercante.jpg'
 
 const route = useRoute()
 const router = useRouter()
@@ -49,7 +49,7 @@ onMounted(() => {
     <section class="relative h-64 md:h-80 flex items-end overflow-hidden">
       <img :src="heroImage" :alt="audienceInfo.label" class="absolute inset-0 w-full h-full object-cover" :class="audience === 'entreprises' ? 'object-[center_10%]' : 'object-[center_22%]'" />
       <div class="absolute inset-0 bg-linear-to-r from-black/80 via-black/50 to-transparent" />
-      <div class="relative z-10 max-w-6xl mx-auto px-6 pb-10 w-full">
+      <div class="relative z-10 mx-0 w-full lg:px-10! px-6 pb-10 w-full">
         <nav class="text-white/70 text-sm mb-2 flex flex-wrap gap-1">
           <RouterLink to="/" class="hover:text-white">Accueil</RouterLink> »
           <RouterLink :to="{ name: 'services' }" class="hover:text-white">Nos Produits &amp; Services</RouterLink> »
@@ -61,16 +61,16 @@ onMounted(() => {
           <span v-else class="text-white">{{ audienceInfo.label }}</span>
           <template v-if="categoryInfo"> » <span class="text-white">{{ categoryInfo.label }}</span></template>
         </nav>
-        <h1 class="text-3xl md:text-5xl font-black text-white leading-tight">
-          <template v-if="categoryInfo">{{ categoryInfo.label }} <span class="text-primary">{{ audienceInfo.label }}</span></template>
-          <template v-else>Nos offres pour les <span class="text-primary">{{ audienceInfo.label }}</span></template>
+        <h1 class="text-3xl md:text-5xl font-bold text-white leading-tight">
+          <template v-if="categoryInfo">{{ categoryInfo.label }} {{ audienceInfo.label }}</template>
+          <template v-else>Nos offres pour les {{ audienceInfo.label }}</template>
         </h1>
       </div>
     </section>
 
     <!-- Bascule de profil -->
     <section class="bg-white border-b border-gray-100">
-      <div class="max-w-6xl mx-auto px-6 flex gap-2 overflow-x-auto">
+      <div class="mx-0 w-full lg:px-10! px-6 flex gap-2 overflow-x-auto">
         <RouterLink
           v-for="a in otherAudiences"
           :key="a.slug"
@@ -83,7 +83,7 @@ onMounted(() => {
       </div>
     </section>
 
-    <div class="max-w-6xl mx-auto px-6 py-10 md:py-14">
+    <div class="mx-0 w-full lg:px-10! px-6 py-10 md:py-14">
       <div v-if="loading" class="flex justify-center py-20">
         <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
       </div>
@@ -103,12 +103,12 @@ onMounted(() => {
             v-for="slug in availableCategories"
             :key="slug"
             :to="{ name: 'products-category', params: { audience, category: slug } }"
-            class="group bg-white rounded-2xl shadow-md hover:shadow-2xl border-t-4 border-primary p-6 md:p-8 flex flex-col transition-all duration-300 hover:-translate-y-1"
+            class="group bg-white rounded-lg shadow-md hover:shadow-md border-t-4 border-primary p-6 md:p-8 flex flex-col transition-all duration-300 hover:-translate-y-1"
           >
             <div class="w-14 h-14 rounded-xl bg-red-50 group-hover:bg-primary flex items-center justify-center mb-5 transition-colors">
               <component :is="categories[slug].icon" class="w-7 h-7 text-primary group-hover:text-white transition-colors" />
             </div>
-            <h2 class="text-2xl font-black text-gray-900 mb-2">{{ categories[slug].label }}</h2>
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">{{ categories[slug].label }}</h2>
             <p class="text-gray-600 text-base mb-2">{{ categories[slug].description(audienceInfo.label) }}</p>
             <p class="text-gray-400 text-sm mb-6 flex-1">
               {{ productsFor(audience, slug).length }} offre{{ productsFor(audience, slug).length > 1 ? 's' : '' }}
@@ -126,7 +126,7 @@ onMounted(() => {
       <div v-else class="grid grid-cols-1 lg:grid-cols-4 gap-8">
         <!-- Menu des catégories -->
         <aside class="lg:col-span-1">
-          <div class="bg-white rounded-2xl shadow-md p-3 lg:sticky lg:top-32 flex lg:flex-col gap-1 overflow-x-auto">
+          <div class="bg-white rounded-lg shadow-md p-3 lg:sticky lg:top-32 flex lg:flex-col gap-1 overflow-x-auto">
             <RouterLink
               v-for="slug in availableCategories"
               :key="slug"
@@ -151,12 +151,12 @@ onMounted(() => {
             <article
               v-for="product in products"
               :key="product.id"
-              class="bg-white rounded-2xl shadow-md hover:shadow-xl border border-gray-100 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1"
+              class="bg-white rounded-lg shadow-md hover:shadow-xl border border-gray-100 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1"
             >
               <div class="h-1.5 bg-primary" />
               <div class="p-6 flex flex-col flex-1">
                 <p class="text-xs font-bold uppercase tracking-wider text-primary/70 mb-1">{{ categoryInfo.label.replace(/s$/, '') }}</p>
-                <h2 class="text-xl font-black text-gray-900 mb-4">{{ displayName(product.name) }}</h2>
+                <h2 class="text-xl font-bold text-gray-900 mb-4">{{ displayName(product.name) }}</h2>
 
                 <ul v-if="advantageLines(product, category!).length" class="space-y-2 mb-6 flex-1">
                   <li
@@ -200,9 +200,9 @@ onMounted(() => {
 
     <!-- Bandeau Devenir client -->
     <section class="bg-primary">
-      <div class="max-w-6xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="mx-0 w-full lg:px-10! px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="text-center md:text-left">
-          <h2 class="text-white text-2xl md:text-3xl font-black">Besoin d'aide pour choisir ?</h2>
+          <h2 class="text-white text-2xl md:text-3xl font-bold">Besoin d'aide pour choisir ?</h2>
           <p class="text-white/90 mt-1">Nos chargé.e.s d’affaires vous orientent vers l'offre la plus adaptée à votre projet.</p>
         </div>
         <RouterLink

@@ -26,10 +26,10 @@ const steps = [
 
 <template>
   <section class="bg-gray-50 py-12 md:py-16">
-    <div class="max-w-6xl mx-auto px-4 lg:px-8">
+    <div class="mx-0 w-full lg:px-10! px-4 lg:px-8">
       <div class="text-center mb-10 md:mb-12">
-        <h2 class="text-gray-900 text-2xl md:text-3xl font-black">
-          Comment devenir client chez <span class="text-primary">COFINA Togo</span> ?
+        <h2 class="text-gray-900 text-2xl md:text-3xl font-bold">
+          Comment devenir client chez COFINA Togo ?
         </h2>
         <div class="w-16 h-1 bg-primary mx-auto mt-4 mb-4" />
         <p class="text-gray-600 text-sm md:text-base">
@@ -41,11 +41,11 @@ const steps = [
         <div
           v-for="(step, index) in steps"
           :key="index"
-          class="group relative bg-white rounded-2xl shadow-md hover:shadow-xl border border-gray-100 p-6 pt-8 flex flex-col items-center text-center transition-all duration-300 hover:-translate-y-1"
+          class="group relative bg-white rounded-lg shadow-md hover:shadow-xl border border-gray-100 p-6 pt-8 flex flex-col items-center text-center transition-all duration-300 hover:-translate-y-1"
           :class="{ 'sm:col-span-2 lg:col-span-1 sm:max-w-md sm:mx-auto lg:max-w-none': index === 2 }"
         >
           <span
-            class="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-primary text-white font-black text-lg flex items-center justify-center shadow-lg ring-4 ring-white"
+            class="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-primary text-white font-bold text-lg flex items-center justify-center shadow-lg ring-4 ring-white"
           >
             {{ index + 1 }}
           </span>

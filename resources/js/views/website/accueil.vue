@@ -1,53 +1,30 @@
 <script setup>
-
-import Herosectionenhanced from '../../components/Home-components/Herosectionenhanced.vue'
-import BecomeClient from '@/components/Home-components/BecomeClient.vue';
-import Solutions from '@/components/Home-components/Solutions.vue';
-import KeyFigures from '@/components/Home-components/KeyFigures.vue';
-import CTA from '@/components/Home-components/CTA.vue';
-import ProjectCta from '@/components/Home-components/ProjectCta.vue';
-import PremiumSpace from '@/components/Home-components/PremiumSpace.vue';
-import Blog from '@/components/Home-components/Blog.vue';
-import Faq from '@/components/Home-components/Faq.vue';
-import ScrollReveal from '@/components/ScrollReveal.vue';
+import Herosectionenhanced from '@/components/Home-components/Herosectionenhanced.vue'
+import AudienceEntry from '@/components/Home-components/AudienceEntry.vue'
+import ProductHighlights from '@/components/Home-components/ProductHighlights.vue'
+import Markets from '@/components/Home-components/Markets.vue'
+import BecomeClient from '@/components/Home-components/BecomeClient.vue'
+import CTA from '@/components/Home-components/CTA.vue'
+import ProjectCta from '@/components/Home-components/ProjectCta.vue'
+import Blog from '@/components/Home-components/Blog.vue'
+import KeyFigures from '@/components/Home-components/KeyFigures.vue'
 </script>
 
 <template>
-  <!-- Ordre : Hero → Devenir client → Produits & services → Chiffres clés → Cofina Mobile+
-       → Un projet en tête ? → Espace Premium → Actualités → FAQ -->
-  <div class="overflow-x-hidden">
+  <!-- Structure reprise des filiales Côte d'Ivoire et Sénégal -->
+  <div class="overflow-x-clip">
     <Herosectionenhanced />
-
-    <ScrollReveal animation="fade-up" :duration="500" :threshold="0.05">
-      <BecomeClient />
-    </ScrollReveal>
-
-    <ScrollReveal animation="fade-up" :duration="500" :threshold="0.05">
-      <Solutions />
-    </ScrollReveal>
-
-    <ScrollReveal animation="fade-zoom" :duration="600" :threshold="0.1">
-      <KeyFigures />
-    </ScrollReveal>
-
-    <ScrollReveal animation="fade-zoom" :duration="700">
-      <CTA />
-    </ScrollReveal>
-
-    <ScrollReveal animation="fade-up" :duration="500" :threshold="0.05">
-      <ProjectCta />
-    </ScrollReveal>
-
-    <ScrollReveal animation="fade-up" :duration="600" :threshold="0.05">
-      <PremiumSpace />
-    </ScrollReveal>
-
-    <ScrollReveal id="blog" animation="fade-up" :duration="700" :delay="100">
-      <Blog />
-    </ScrollReveal>
-
-    <ScrollReveal animation="fade-up" :duration="600">
-      <Faq />
-    </ScrollReveal>
+    <AudienceEntry />
+    <ProductHighlights />
+    <Markets />
+    <BecomeClient />
+    <section class="bg-primary text-white px-4 lg:px-10 py-8 flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-8">
+      <h2 class="text-xl lg:text-2xl font-bold shrink-0">Notre ambition</h2>
+      <p class="text-lg lg:text-2xl">« Être le modèle panafricain de la finance inclusive »</p>
+    </section>
+    <CTA />
+    <ProjectCta />
+    <Blog id="actualites" />
+    <KeyFigures />
   </div>
 </template>
