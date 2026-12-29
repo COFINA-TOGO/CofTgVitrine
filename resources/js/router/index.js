@@ -6,6 +6,7 @@ import AdminLayout from '../layouts/AdminLayout.vue'
 
 import accueil from '@/views/website/accueil.vue'
 import AboutPage from '@/views/website/AboutPage.vue'
+import ServicePage from '@/views/website/ServicePage.vue'
 import CareersPage from '@/views/website/CareersPage.vue'
 import SimulateurPretPage from '@/views/website/SimulateurPretPage.vue'
 import ProductsAudiencePage from '@/views/website/ProductsAudiencePage.vue'
@@ -78,7 +79,7 @@ const router = createRouter({
                 {
                     path: 'services',
                     name: 'services',
-                    component: ProductsAudiencePage,
+                    component: ServicePage,
                 },
                 {
                     path: 'services/:audience(particuliers|entreprises)',

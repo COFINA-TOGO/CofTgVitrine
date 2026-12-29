@@ -1,6 +1,6 @@
 {
   "node_modules/.pnpm/canvg@3.0.11/node_modules/canvg/lib/index.es.js": {
-    "file": "assets/index.es-C0_kv3KG.js",
+    "file": "assets/index.es-DlV-7ZYV.js",
     "name": "index.es",
     "src": "node_modules/.pnpm/canvg@3.0.11/node_modules/canvg/lib/index.es.js",
     "isDynamicEntry": true,
@@ -37,7 +37,7 @@
     "src": "public/images/Ellipse-removebg-preview.png"
   },
   "resources/css/app.css": {
-    "file": "assets/app-Bgn8da6J.css",
+    "file": "assets/app-ym1w6Mnh.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -190,7 +190,7 @@
     "src": "resources/js/assets/images/photos/equipe.jpg"
   },
   "resources/js/main.js": {
-    "file": "assets/main-CkbEIvvc.js",
+    "file": "assets/main-C4kFeu47.js",
     "name": "main",
     "src": "resources/js/main.js",
     "isEntry": true,
@@ -201,7 +201,7 @@
       "resources/js/views/website/PiPage.vue"
     ],
     "css": [
-      "assets/main-nX-g27Ly.css"
+      "assets/main-D0XNUSdh.css"
     ],
     "assets": [
       "assets/cofina-logo-couleur-ARTmK9HG.png",
@@ -246,7 +246,7 @@
     ]
   },
   "resources/js/views/website/PiPage.vue": {
-    "file": "assets/PiPage-f9x_unMs.js",
+    "file": "assets/PiPage-BBO8xnpa.js",
     "name": "PiPage",
     "src": "resources/js/views/website/PiPage.vue",
     "isDynamicEntry": true,

@@ -102,10 +102,10 @@ export function useCatalog() {
     return loaded
   }
 
-  const productsFor = (audience: AudienceSlug, category: CategorySlug) =>
+  const productsFor = (audience: AudienceSlug, category: CategorySlug, withPremium = false) =>
     services.value
       .filter(s => s.customer_type === audiences[audience].customerType && categoryOfService(s) === category)
-      .flatMap(s => (s.service_product || []).filter(p => p.section !== 'premium'))
+      .flatMap(s => (s.service_product || []).filter(p => withPremium || p.section !== 'premium'))
 
   const categoriesFor = (audience: AudienceSlug) =>
     (Object.keys(categories) as CategorySlug[]).filter(c => productsFor(audience, c).length > 0)
