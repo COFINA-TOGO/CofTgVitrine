@@ -39,7 +39,7 @@ export const menu: MenuItem[] = [
     ],
   },
   { label: 'Marchés financiers', to: '/marche-financier' },
-  { label: 'PI', to: '/pi' },
+  { label: 'SPI-PI', to: '/pi' },
   {
     label: 'Simulateurs',
     children: [

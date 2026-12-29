@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// PI-SPI : système de paiement instantané de la BCEAO. Faits repris de pispi.bceao.int ; aucun tarif affiché.
+// SPI-PI : système de paiement instantané de la BCEAO. Faits repris de pispi.bceao.int ; aucun tarif affiché.
 import { Zap, Clock, Network, AtSign } from 'lucide-vue-next'
 
 const atouts = [
@@ -19,10 +19,10 @@ const etapes = [
 <template>
   <main class="bg-white">
     <section class="bg-gray-900 text-white px-4 lg:px-10 py-12 lg:py-16">
-      <p class="text-accent font-bold mb-2">PI-SPI de la BCEAO</p>
-      <h1 class="text-3xl lg:text-5xl font-bold">PI, le paiement instantané</h1>
+      <p class="text-accent font-bold mb-2">SPI-PI de la BCEAO</p>
+      <h1 class="text-3xl lg:text-5xl font-bold">SPI-PI, le paiement instantané</h1>
       <p class="mt-4 max-w-2xl text-lg text-white/80">
-        COFINA Togo participe à PI, la plateforme de la Banque Centrale qui permet d’envoyer et de recevoir de l’argent instantanément.
+        COFINA Togo participe à SPI-PI, la plateforme de la Banque Centrale qui permet d’envoyer et de recevoir de l’argent instantanément.
       </p>
     </section>
 
@@ -36,7 +36,7 @@ const etapes = [
 
     <section class="px-4 lg:px-10 pb-14 grid lg:grid-cols-2 gap-10">
       <div>
-        <h2 class="text-2xl font-bold text-gray-900 mb-5">Comment payer avec PI ?</h2>
+        <h2 class="text-2xl font-bold text-gray-900 mb-5">Comment payer avec SPI-PI ?</h2>
         <ol class="space-y-4">
           <li v-for="(etape, i) in etapes" :key="etape" class="flex gap-3 text-gray-700">
             <span class="shrink-0 w-8 h-8 rounded-full bg-primary text-white font-bold flex items-center justify-center">{{ i + 1 }}</span>
@@ -45,14 +45,14 @@ const etapes = [
         </ol>
       </div>
       <div class="bg-gray-50 rounded-md p-6">
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">Activer PI sur votre compte</h2>
-        <p class="text-gray-700 mb-5">Nos équipes vous indiquent comment créer votre alias et utiliser PI avec votre compte COFINA.</p>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">Activer SPI-PI sur votre compte</h2>
+        <p class="text-gray-700 mb-5">Nos équipes vous indiquent comment créer votre alias et utiliser SPI-PI avec votre compte COFINA.</p>
         <div class="flex flex-wrap gap-3">
           <a href="tel:+22892686060" class="bg-primary hover:bg-secondary text-white font-bold px-6 py-3 rounded-md">+228 92 68 60 60</a>
           <RouterLink to="/contact#map" class="border-2 border-primary text-primary font-bold px-6 py-3 rounded-md">Trouver une agence</RouterLink>
         </div>
         <a href="https://pispi.bceao.int/foire-aux-questions" target="_blank" rel="noopener" class="inline-block mt-5 text-sm text-primary font-semibold hover:underline">
-          Questions fréquentes sur le site officiel PI-SPI
+          Questions fréquentes sur le site officiel SPI-PI
         </a>
       </div>
     </section>

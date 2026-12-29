@@ -11,11 +11,11 @@
 - [x] Marchés financiers mis en avant sur l'accueil (récupération des cours BRVM réparée).
 - [x] Espace Premium retiré de l'accueil et du menu, lien « Accès Premium ».
 - [x] Rubrique « Nous connaître » réorganisée avec le comité de direction (fiches provisoires).
-- [x] Retours sur la maquette : numéro dans le Flash info, Packs, Épargne et Crédits sur l'accueil, saisie dans les simulateurs, « Nos offres d'emploi », PI.
+- [x] Retours sur la maquette : numéro dans le Flash info, Packs, Épargne et Crédits sur l'accueil, saisie dans les simulateurs, « Nos offres d'emploi », SPI-PI.
 - [ ] Validation, puis mise en production : `composer install`, build, `php database/refonte/bannieres.php` et `annonce.php`, tâche quotidienne `php artisan brvm:scrape`.
 
 ## Phase 3 — Contenus à fournir par COFINA
-- [ ] PI : confirmer les modalités d’activation chez COFINA Togo (appli, agence) pour la page `/pi`.
+- [ ] SPI-PI : confirmer les modalités d’activation chez COFINA Togo (appli, agence) pour la page `/pi`.
 - [ ] CODIR : noms, fonctions et photos (`resources/js/data/codir.ts`).
 - [ ] Photos réelles de la filiale et confirmation des droits sur les photos utilisées (dont celles du site Côte d'Ivoire).
 - [ ] Corriger le texte de l'annonce défilante dans l'admin (« UMOA », « n° 002 », point final).

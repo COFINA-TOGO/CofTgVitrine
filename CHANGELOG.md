@@ -8,7 +8,7 @@ Toutes les évolutions notables du site vitrine COFINA Togo.
 - « Nous connaître » : comité de direction, sous-menus, réseau du Groupe. Titres plus sobres, animations retirées.
 ### Ajouté
 - Pages Actualités et FAQ, bloc Marchés financiers sur l'accueil.
-- Page PI (paiement instantané de la BCEAO) et bandeau sur l'accueil.
+- Page SPI-PI (paiement instantané de la BCEAO) et bandeau sur l'accueil.
 - Saisie au clavier et boutons − / + dans les simulateurs, à la place des curseurs.
 - Menu « Nos offres d'emploi » ; numéro du service client dans le Flash info.
 - Accueil, « Nos produits » : onglets Packs, Épargne et Crédits.
