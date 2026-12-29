@@ -39,6 +39,7 @@ export const menu: MenuItem[] = [
     ],
   },
   { label: 'Marchés financiers', to: '/marche-financier' },
+  { label: 'PI', to: '/pi' },
   {
     label: 'Simulateurs',
     children: [
@@ -48,7 +49,14 @@ export const menu: MenuItem[] = [
     ],
   },
   { label: 'Actualités', to: '/actualites' },
-  { label: 'Nous rejoindre', to: '/carrieres' },
+  {
+    label: 'Nous rejoindre',
+    to: '/carrieres',
+    children: [
+      { label: 'Nos offres d’emploi', to: '/carrieres' },
+      { label: 'Candidature spontanée', to: '/carrieres?onglet=spontanee' },
+    ],
+  },
   { label: 'Notre réseau', to: '/a-propos#reseau' },
   { label: 'Contact', to: '/contact' },
 ]

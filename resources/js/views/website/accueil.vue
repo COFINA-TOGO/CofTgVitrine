@@ -2,6 +2,7 @@
 import Herosectionenhanced from '@/components/Home-components/Herosectionenhanced.vue'
 import AudienceEntry from '@/components/Home-components/AudienceEntry.vue'
 import ProductHighlights from '@/components/Home-components/ProductHighlights.vue'
+import PiBand from '@/components/Home-components/PiBand.vue'
 import Markets from '@/components/Home-components/Markets.vue'
 import BecomeClient from '@/components/Home-components/BecomeClient.vue'
 import CTA from '@/components/Home-components/CTA.vue'
@@ -16,6 +17,7 @@ import KeyFigures from '@/components/Home-components/KeyFigures.vue'
     <Herosectionenhanced />
     <AudienceEntry />
     <ProductHighlights />
+    <PiBand />
     <Markets />
     <BecomeClient />
     <section class="bg-primary text-white px-4 lg:px-10 py-8 flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-8">

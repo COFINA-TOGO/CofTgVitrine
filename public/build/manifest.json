@@ -1,6 +1,6 @@
 {
   "node_modules/.pnpm/canvg@3.0.11/node_modules/canvg/lib/index.es.js": {
-    "file": "assets/index.es-BP-dHDeR.js",
+    "file": "assets/index.es-C0_kv3KG.js",
     "name": "index.es",
     "src": "node_modules/.pnpm/canvg@3.0.11/node_modules/canvg/lib/index.es.js",
     "isDynamicEntry": true,
@@ -37,7 +37,7 @@
     "src": "public/images/Ellipse-removebg-preview.png"
   },
   "resources/css/app.css": {
-    "file": "assets/app-DvIllEtp.css",
+    "file": "assets/app-Bgn8da6J.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -190,17 +190,18 @@
     "src": "resources/js/assets/images/photos/equipe.jpg"
   },
   "resources/js/main.js": {
-    "file": "assets/main-09wvXyX4.js",
+    "file": "assets/main-CkbEIvvc.js",
     "name": "main",
     "src": "resources/js/main.js",
     "isEntry": true,
     "dynamicImports": [
       "node_modules/.pnpm/html2canvas@1.4.1/node_modules/html2canvas/dist/html2canvas.esm.js",
       "node_modules/.pnpm/dompurify@3.3.2/node_modules/dompurify/dist/purify.es.mjs",
-      "node_modules/.pnpm/canvg@3.0.11/node_modules/canvg/lib/index.es.js"
+      "node_modules/.pnpm/canvg@3.0.11/node_modules/canvg/lib/index.es.js",
+      "resources/js/views/website/PiPage.vue"
     ],
     "css": [
-      "assets/main-D_r8z1c1.css"
+      "assets/main-nX-g27Ly.css"
     ],
     "assets": [
       "assets/cofina-logo-couleur-ARTmK9HG.png",
@@ -242,6 +243,15 @@
       "assets/layers-BWBAp2CZ.png",
       "assets/layers-2x-Bpkbi35X.png",
       "assets/marker-icon-hN30_KVU.png"
+    ]
+  },
+  "resources/js/views/website/PiPage.vue": {
+    "file": "assets/PiPage-f9x_unMs.js",
+    "name": "PiPage",
+    "src": "resources/js/views/website/PiPage.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/main.js"
     ]
   }
 }

@@ -5,7 +5,7 @@
     <section class="relative h-64 md:h-72 flex items-end overflow-hidden">
       <img src="@/assets/images/accueil/businessman-working-laptop.jpg" class="absolute inset-0 w-full h-full object-cover" alt="Simulateur de DAT COFINA Togo" />
       <div class="absolute inset-0 bg-linear-to-r from-black/85 via-black/55 to-transparent"></div>
-      <div class="relative z-10 max-w-5xl mx-auto px-6 pb-10 w-full">
+      <div class="relative z-10 w-full px-4 lg:px-10 pb-10 w-full">
         <nav class="text-white/70 text-sm mb-2">
           <RouterLink to="/" class="hover:text-white">Accueil</RouterLink> » <span class="text-white">Simulateur de DAT</span>
         </nav>
@@ -18,7 +18,7 @@
 
     <!-- Calculateur -->
     <section class="py-12 md:py-16">
-      <div class="max-w-5xl mx-auto px-4 lg:px-6">
+      <div class="w-full px-4 lg:px-10">
 
         <div class="bg-white rounded-lg shadow-md overflow-hidden">
           <div class="grid grid-cols-1 lg:grid-cols-5">
@@ -30,31 +30,7 @@
                 <p class="text-gray-500 text-sm mt-1">Les résultats se mettent à jour en temps réel.</p>
               </div>
 
-              <!-- Montant -->
-              <div class="space-y-3">
-                <label for="dat-montant" class="block text-sm font-bold text-gray-700">Montant du dépôt *</label>
-                <div class="relative">
-                  <input
-                    id="dat-montant"
-                    :value="formatPrice(montant)"
-                    inputmode="numeric"
-                    class="w-full pl-4 pr-20 py-4 rounded-xl border-2 border-gray-200 focus:border-primary focus:outline-none text-2xl font-bold text-gray-900"
-                    @input="onMontantInput"
-                    @blur="clampMontant"
-                  />
-                  <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 font-bold">FCFA</span>
-                </div>
-                <input
-                  type="range" v-model.number="montant"
-                  :min="MIN_MONTANT" :max="MAX_MONTANT" :step="100000"
-                  :style="sliderStyle(montant, MIN_MONTANT, MAX_MONTANT)"
-                  class="slider w-full"
-                  aria-label="Montant du dépôt"
-                />
-                <div class="flex justify-between text-xs text-gray-400 font-medium">
-                  <span>{{ formatCompact(MIN_MONTANT) }}</span><span>{{ formatCompact(MAX_MONTANT) }}</span>
-                </div>
-              </div>
+              <StepperField v-model="montant" label="Montant du dépôt *" unit="FCFA" :min="MIN_MONTANT" :max="MAX_MONTANT" :step="100000" />
 
               <!-- Durée -->
               <div class="space-y-3">
@@ -74,18 +50,8 @@
               </div>
 
               <!-- Taux -->
-              <div class="space-y-3">
-                <div class="flex justify-between items-end">
-                  <p class="text-sm font-bold text-gray-700">Taux annuel indicatif</p>
-                  <span class="text-2xl font-bold text-primary">{{ taux.toLocaleString('fr-FR') }} %</span>
-                </div>
-                <input
-                  type="range" v-model.number="taux"
-                  :min="1" :max="7" :step="0.25"
-                  :style="sliderStyle(taux, 1, 7)"
-                  class="slider w-full"
-                  aria-label="Taux annuel"
-                />
+              <div class="space-y-2">
+                <StepperField v-model="taux" label="Taux annuel indicatif" unit="%" :min="1" :max="7" :step="0.25" decimal />
                 <p class="text-xs text-gray-500">
                   Taux négociable,
                   <RouterLink to="/contact#contact-form" class="text-primary font-bold hover:underline">contactez-nous</RouterLink>.
@@ -162,6 +128,7 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue';
+import StepperField from '@/components/StepperField.vue';
 
 const MIN_MONTANT = 100000;
 const MAX_MONTANT = 50000000;
@@ -170,16 +137,6 @@ const durees = [6, 12, 18, 24, 36, 60];
 const montant = ref<number>(5000000);
 const dureeMois = ref<number>(12);
 const taux = ref<number>(4);
-
-// Saisie libre du montant (espaces de milliers acceptés)
-const onMontantInput = (event: Event) => {
-  const digits = (event.target as HTMLInputElement).value.replace(/\D/g, '');
-  montant.value = Math.min(Number(digits) || 0, MAX_MONTANT);
-};
-
-const clampMontant = () => {
-  montant.value = Math.max(MIN_MONTANT, Math.min(montant.value, MAX_MONTANT));
-};
 
 const calculs = computed(() => {
   if (!montant.value || !dureeMois.value) return { interet: 0, total: 0 };
@@ -190,11 +147,6 @@ const calculs = computed(() => {
   };
 });
 
-const sliderStyle = (value: number, min: number, max: number) => {
-  const pct = ((value - min) / (max - min)) * 100;
-  return `background: linear-gradient(to right, var(--color-primary) ${pct}%, #e5e7eb ${pct}%)`;
-};
-
 const formatPrice = (value: number) => new Intl.NumberFormat('fr-FR').format(value);
 
 const formatCompact = (value: number) => {
@@ -204,43 +156,3 @@ const formatCompact = (value: number) => {
 };
 
 </script>
-
-<style scoped>
-.slider {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 6px;
-  border-radius: 9999px;
-  outline: none;
-  cursor: pointer;
-  transition: opacity 0.2s;
-}
-
-.slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--color-primary);
-  cursor: pointer;
-  border: 3px solid white;
-  box-shadow: 0 2px 10px rgba(219, 0, 49, 0.45);
-  transition: transform 0.15s, box-shadow 0.15s;
-}
-
-.slider::-webkit-slider-thumb:hover {
-  transform: scale(1.2);
-  box-shadow: 0 4px 16px rgba(219, 0, 49, 0.55);
-}
-
-.slider::-moz-range-thumb {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--color-primary);
-  cursor: pointer;
-  border: 3px solid white;
-  box-shadow: 0 2px 10px rgba(219, 0, 49, 0.45);
-}
-</style>

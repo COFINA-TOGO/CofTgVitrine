@@ -38,7 +38,7 @@ const groups = computed(() =>
         <h3 class="font-bold text-secondary mb-3">Packs {{ group.name }}</h3>
         <ul class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <li v-for="product in group.products" :key="product.id">
-            <RouterLink :to="group.to" class="h-full min-h-28 flex flex-col justify-between border border-gray-200 border-t-4 border-t-primary rounded-md p-4 hover:bg-gray-50">
+            <RouterLink :to="`${group.to}?produit=${product.id}`" class="h-full min-h-28 flex flex-col justify-between border border-gray-200 border-t-4 border-t-primary rounded-md p-4 hover:bg-gray-50">
               <span class="font-bold text-gray-900">{{ displayName(product.name) }}</span>
               <span class="mt-4 text-xs font-semibold text-primary">En savoir plus</span>
             </RouterLink>

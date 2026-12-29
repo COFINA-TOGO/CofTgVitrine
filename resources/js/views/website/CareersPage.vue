@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref, onMounted, computed } from 'vue';
+import { ref, onMounted, computed, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import { PcCaseIcon, SendHorizonalIcon, CalendarIcon, BriefcaseIcon, XIcon } from 'lucide-vue-next';
 import CandidatureModal from '../../components/career/CandidatureModal.vue';
 import JobApplicationModal from '../../components/career/JobApplicationModal.vue';
@@ -18,6 +19,8 @@ interface JobOffer {
 }
 
 const activeTab = ref('offers');
+const route = useRoute();
+const router = useRouter();
 const isModalOpen = ref(false);
 const isJobApplicationModalOpen = ref(false);
 const isLoading = ref(true);
@@ -89,6 +92,13 @@ const applyToJob = (job: JobOffer) => {
   openJobApplication(job);
 };
 
+// Lien du menu « Candidature spontanée » : ouvre directement le formulaire
+watch(() => route.query.onglet, (onglet) => {
+  if (onglet !== 'spontanee') return;
+  isModalOpen.value = true;
+  router.replace({ query: {} });
+}, { immediate: true });
+
 onMounted(() => {
   fetchJobOffers();
 });
@@ -114,7 +124,7 @@ onMounted(() => {
           class="w-64 py-8 rounded-lg shadow-md transition-all flex flex-col items-center gap-2 group"
         >
           <span class="text-xl"><PcCaseIcon/></span>
-          <span class="font-bold text-lg uppercase">Nos offres</span>
+          <span class="font-bold text-lg uppercase">Nos offres d’emploi</span>
         </button>
 
         <button
